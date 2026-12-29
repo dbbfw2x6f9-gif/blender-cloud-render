@@ -1,0 +1,72 @@
+{
+ "title": "Brew Town Foam",
+ "fps": 30,
+ "shots": [
+  {
+   "id": "S01",
+   "f0": 1,
+   "f1": 70,
+   "vo": "In Brew Town, every honest word"
+  },
+  {
+   "id": "S02",
+   "f0": 71,
+   "f1": 147,
+   "vo": "made the foam on the giant barrel rise one layer higher."
+  },
+  {
+   "id": "S03",
+   "f0": 148,
+   "f1": 205,
+   "vo": "Everyone told the truth, except Leo,"
+  },
+  {
+   "id": "S04",
+   "f0": 206,
+   "f1": 276,
+   "vo": "who blamed his friend for breaking the festival sign."
+  },
+  {
+   "id": "S05",
+   "f0": 277,
+   "f1": 362,
+   "vo": "On Foam Festival Eve, the whole town started confessing secrets."
+  },
+  {
+   "id": "S06",
+   "f0": 363,
+   "f1": 425,
+   "vo": "Layer after layer,"
+  },
+  {
+   "id": "S07",
+   "f0": 426,
+   "f1": 491,
+   "vo": "the foam climbed past the clock tower, ready to flood the town!"
+  },
+  {
+   "id": "S08",
+   "f0": 492,
+   "f1": 565,
+   "vo": "Leo climbed up, took a deep breath,"
+  },
+  {
+   "id": "S09",
+   "f0": 566,
+   "f1": 638,
+   "vo": "and finally admitted he broke the sign and was sorry."
+  },
+  {
+   "id": "S10",
+   "f0": 639,
+   "f1": 733,
+   "vo": "Pop! The foam burst into golden bubbles, raining over Brew Town."
+  },
+  {
+   "id": "S11",
+   "f0": 734,
+   "f1": 900,
+   "vo": "The town was saved by Leo's first honest words."
+  }
+ ]
+}

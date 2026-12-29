@@ -1,0 +1,97 @@
+{
+ "fps": 30,
+ "duration": 30.0,
+ "vo": [
+  {
+   "file": "audio/narration-raw.mp3",
+   "t": 0.3,
+   "pitch": 3,
+   "tempo": 1.13
+  }
+ ],
+ "sfx": [
+  {
+   "f": 100,
+   "sound": "bloop",
+   "args": {
+    "f0": 520
+   },
+   "peak_db": -18
+  },
+  {
+   "f": 130,
+   "sound": "bloop",
+   "args": {
+    "f0": 680
+   },
+   "peak_db": -18
+  },
+  {
+   "f": 240,
+   "sound": "knock",
+   "peak_db": -16
+  },
+  {
+   "f": 300,
+   "sound": "bloop",
+   "args": {
+    "f0": 440
+   },
+   "peak_db": -20
+  },
+  {
+   "f": 330,
+   "sound": "bloop",
+   "args": {
+    "f0": 600
+   },
+   "peak_db": -20
+  },
+  {
+   "f": 400,
+   "sound": "slide_whistle",
+   "args": {
+    "seconds": 1.2,
+    "f0": 500,
+    "f1": 1100
+   },
+   "peak_db": -22,
+   "align": "start"
+  },
+  {
+   "f": 470,
+   "sound": "whoosh",
+   "peak_db": -16
+  },
+  {
+   "f": 520,
+   "sound": "knock",
+   "peak_db": -22
+  },
+  {
+   "f": 545,
+   "sound": "knock",
+   "peak_db": -22
+  },
+  {
+   "f": 645,
+   "sound": "pop",
+   "peak_db": -8
+  },
+  {
+   "f": 660,
+   "sound": "shimmer",
+   "peak_db": -16
+  },
+  {
+   "f": 740,
+   "sound": "ding",
+   "peak_db": -16
+  },
+  {
+   "f": 800,
+   "sound": "shimmer",
+   "peak_db": -20
+  }
+ ]
+}
