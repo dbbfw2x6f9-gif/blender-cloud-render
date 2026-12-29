@@ -1,0 +1,108 @@
+{
+ "title": "In This Town, Lost Things Walk Home",
+ "fps": 30,
+ "shots": [
+  {
+   "id": "S01",
+   "f0": 1,
+   "f1": 81,
+   "vo": "In this town, lost things walk home at midnight."
+  },
+  {
+   "id": "S02",
+   "f0": 82,
+   "f1": 137,
+   "vo": "Umbrellas hop. Shoes walk."
+  },
+  {
+   "id": "S03",
+   "f0": 138,
+   "f1": 187,
+   "vo": "The mayor's keys jingle home."
+  },
+  {
+   "id": "S04",
+   "f0": 188,
+   "f1": 246,
+   "vo": "Everyone says they know their owner's door."
+  },
+  {
+   "id": "S05",
+   "f0": 247,
+   "f1": 288,
+   "vo": "I'm Leo. I just moved here,"
+  },
+  {
+   "id": "S06",
+   "f0": 289,
+   "f1": 330,
+   "vo": "and I lost my red kite."
+  },
+  {
+   "id": "S07",
+   "f0": 331,
+   "f1": 394,
+   "vo": "I waited all night. It never came back."
+  },
+  {
+   "id": "S08",
+   "f0": 395,
+   "f1": 427,
+   "vo": "Next morning, it sat at Grandma Rose's door."
+  },
+  {
+   "id": "S09",
+   "f0": 428,
+   "f1": 460,
+   "vo": "(Rose opens the door)"
+  },
+  {
+   "id": "S10",
+   "f0": 461,
+   "f1": 503,
+   "vo": "She hugged it, crying."
+  },
+  {
+   "id": "S11",
+   "f0": 504,
+   "f1": 548,
+   "vo": "The mayor blamed me."
+  },
+  {
+   "id": "S12",
+   "f0": 549,
+   "f1": 598,
+   "vo": "Then everything walked to the wrong house!"
+  },
+  {
+   "id": "S13",
+   "f0": 599,
+   "f1": 645,
+   "vo": "Lost things don't find owners."
+  },
+  {
+   "id": "S14",
+   "f0": 646,
+   "f1": 692,
+   "vo": "They find who misses them most."
+  },
+  {
+   "id": "S15",
+   "f0": 693,
+   "f1": 749,
+   "vo": "Rose once had a kite just like mine."
+  },
+  {
+   "id": "S16",
+   "f0": 750,
+   "f1": 781,
+   "vo": "We flew it together."
+  },
+  {
+   "id": "S17",
+   "f0": 782,
+   "f1": 900,
+   "vo": "Subscribe, before your socks walk away!"
+  }
+ ]
+}
