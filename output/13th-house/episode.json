@@ -1,0 +1,281 @@
+{
+  "episode": "MAPLE-13",
+  "previous": null,
+  "ending": "standalone",
+  "target_runtime_s": 174,
+  "output": {
+    "aspect_ratio": "9:16",
+    "resolution": "1080x1920",
+    "fps": 60
+  },
+  "opening_comparison": [
+    {
+      "approach": "Evidence",
+      "first_image": "Leo's delivery sheet shows 13 addresses; the town behind it has 12 houses.",
+      "question": "Where is the thirteenth address?",
+      "score": {
+        "muted_clarity": 2,
+        "personal_stakes": 2,
+        "honest_payoff": 2
+      },
+      "selected": true
+    },
+    {
+      "approach": "Confrontation",
+      "first_image": "The whole street freezes as Leo asks for the missing house.",
+      "question": "Why does everyone deny the address?",
+      "score": {
+        "muted_clarity": 2,
+        "personal_stakes": 1,
+        "honest_payoff": 2
+      },
+      "selected": false
+    },
+    {
+      "approach": "Consequence",
+      "first_image": "At dawn, Leo finds Mia's house gone and a photograph in his hand.",
+      "question": "Who has vanished, and why does only Leo remember?",
+      "score": {
+        "muted_clarity": 2,
+        "personal_stakes": 2,
+        "honest_payoff": 1
+      },
+      "selected": false
+    }
+  ],
+  "cast": {
+    "Leo": {
+      "outfit": "Red cap, yellow hoodie, delivery bag",
+      "voice": "young boy, Mandarin Chinese",
+      "knows": [
+        "His delivery sheet has 13 addresses although Maple Town has 12 houses",
+        "The blue house and its residents return after Mia's camera flash",
+        "Mia is missing the next morning; he still has her photograph"
+      ]
+    },
+    "Mia": {
+      "outfit": "Purple twin tails, carries an old camera",
+      "voice": "teenage girl, Mandarin Chinese",
+      "knows": [
+        "A blue house once stood at the end of the street",
+        "The childhood photograph shows her outside that house",
+        "The mayor's removed nameplates cause residents to be forgotten"
+      ]
+    },
+    "Mayor": {
+      "outfit": "Black suit, white flower on lapel, permanent smile",
+      "voice": "calm adult man, Mandarin Chinese",
+      "knows": [
+        "Removing a resident's nameplate makes the town forget them"
+      ]
+    },
+    "Residents": {
+      "outfit": "Maple Town neighbors in square, blocky silhouettes",
+      "voice": "unison chorus",
+      "knows": [
+        "Before the camera flash: there is no thirteenth house",
+        "After the flash: they remember the erased residents"
+      ]
+    }
+  },
+  "relationships": [
+    "Leo is the new delivery boy in Maple Town",
+    "Mia is Leo's neighbor and guide to the erased blue house",
+    "The mayor controls which residents the town remembers"
+  ],
+  "location": "Maple Town: a square, blocky neighborhood with twelve visible houses; the erased blue house appears at the end of the street after 9 PM",
+  "props": [
+    "Leo's delivery sheet listing 13 addresses",
+    "13 newspapers",
+    "Mia's old photograph of the blue house",
+    "Mia's old camera",
+    "Residents' nameplates",
+    "A newly made LEO nameplate",
+    "House number sign showing 12"
+  ],
+  "opening": "I have 13 newspapers. My town only has 12 houses.",
+  "shots": [
+    {
+      "stem": "shot01",
+      "duration_s": 7,
+      "speaker": "Leo",
+      "line": "我有十三份报纸，可镇上只有十二栋房子。",
+      "camera": "Extreme close-up of the delivery sheet; tilt to Leo, then reveal the twelve square houses behind him.",
+      "reaction": "Leo recounts the addresses, confused."
+    },
+    {
+      "stem": "shot02",
+      "duration_s": 8,
+      "speaker": "Narrator",
+      "line": "第十三个地址，写在街尾。",
+      "camera": "Over Leo's shoulder toward the last numbered house; the street ends at an empty lot.",
+      "reaction": "Leo looks from the list to the empty lot."
+    },
+    {
+      "stem": "shot03",
+      "duration_s": 8,
+      "speaker": "Leo",
+      "line": "请问，第十三户怎么走？",
+      "camera": "Medium two-shot of Leo asking a neighbor; keep the delivery sheet in frame.",
+      "reaction": "The neighbor's smile holds unnaturally still."
+    },
+    {
+      "stem": "shot04",
+      "duration_s": 8,
+      "speaker": "Narrator",
+      "line": "整条街，同时停下了动作。",
+      "camera": "Wide portrait composition; neighbors freeze mid-step, mid-wave, and mid-window close.",
+      "reaction": "Leo is the only person still moving."
+    },
+    {
+      "stem": "shot05",
+      "duration_s": 8,
+      "speaker": "Residents",
+      "line": "没有第十三户。",
+      "camera": "Slow push across identical smiling resident faces, ending on Leo.",
+      "reaction": "Leo lowers the list; the chorus ends on the same frame."
+    },
+    {
+      "stem": "shot06",
+      "duration_s": 9,
+      "speaker": "Mia",
+      "line": "我给你看一张旧照片。",
+      "camera": "Mia steps into a two-shot and raises her old camera photograph toward Leo.",
+      "reaction": "Leo's attention shifts from the list to the photograph."
+    },
+    {
+      "stem": "shot07",
+      "duration_s": 8,
+      "speaker": "Mia",
+      "line": "街尾以前有一栋蓝色小屋，门口站着小时候的我。",
+      "camera": "Insert on the faded photo: blue house, bright window, young Mia at the door.",
+      "reaction": "Leo recognizes the empty lot shown in the background."
+    },
+    {
+      "stem": "shot08",
+      "duration_s": 8,
+      "speaker": "Narrator",
+      "line": "晚上九点，十二户人家同时熄灯。",
+      "camera": "Clock insert at 9:00, then a high wide shot as house windows go dark in sequence.",
+      "reaction": "Leo and Mia wait until the last window goes black."
+    },
+    {
+      "stem": "shot09",
+      "duration_s": 9,
+      "speaker": "Leo",
+      "line": "现在走。",
+      "camera": "Low tracking two-shot as Leo and Mia slip past the final dark house.",
+      "reaction": "Mia signals Leo to stop at the street's end."
+    },
+    {
+      "stem": "shot10",
+      "duration_s": 9,
+      "speaker": "Mia",
+      "line": "那扇窗里有人。",
+      "camera": "Reveal the blue house appearing in the empty lot; push toward its single lit window.",
+      "reaction": "Leo and Mia recoil, then approach together."
+    },
+    {
+      "stem": "shot11",
+      "duration_s": 8,
+      "speaker": "Narrator",
+      "line": "屋里挂满了居民的名牌。",
+      "camera": "Interior pan across rows of nameplates, including empty outlines where plates were removed.",
+      "reaction": "Mia recognizes names; Leo finds a plate still swinging."
+    },
+    {
+      "stem": "shot12",
+      "duration_s": 8,
+      "speaker": "Mia",
+      "line": "镇长摘掉谁的名字，全镇就会把谁忘掉。",
+      "camera": "Insert on a missing nameplate, then rack focus to Mia and Leo.",
+      "reaction": "Leo realizes the empty spaces match the erased homes."
+    },
+    {
+      "stem": "shot13",
+      "duration_s": 10,
+      "speaker": "Mayor",
+      "line": "你们不该来这里。",
+      "camera": "Silhouette of the smiling mayor in the doorway; white lapel flower catches the light.",
+      "reaction": "Leo and Mia turn toward the entrance."
+    },
+    {
+      "stem": "shot14",
+      "duration_s": 8,
+      "speaker": "Mayor",
+      "line": "这是我刚做好的名牌。",
+      "camera": "Close-up of the mayor holding a fresh LEO nameplate; cut to Leo's face.",
+      "reaction": "Leo backs away; Mia raises her camera."
+    },
+    {
+      "stem": "shot15",
+      "duration_s": 8,
+      "speaker": "Mia",
+      "line": "看镜头！",
+      "camera": "Tight shot of Mia's thumb pressing the old camera shutter.",
+      "reaction": "Leo shields his eyes; the mayor's smile finally falters."
+    },
+    {
+      "stem": "shot16",
+      "duration_s": 12,
+      "speaker": "Narrator",
+      "line": "一道闪光，照亮了所有被遗忘的人。",
+      "camera": "Four-frame impact flash, damped camera pulse, and faces reappearing in the photo's reflected light.",
+      "reaction": "The mayor drops the LEO plate; residents remember."
+    },
+    {
+      "stem": "shot17",
+      "duration_s": 11,
+      "speaker": "Residents",
+      "line": "我想起来了！",
+      "camera": "Tracking reveal as vanished houses return one by one along the street.",
+      "reaction": "Residents rush outside and call to the people they remember."
+    },
+    {
+      "stem": "shot18",
+      "duration_s": 9,
+      "speaker": "Narrator",
+      "line": "天亮后一切如常，可米娅的家不见了。",
+      "camera": "Golden-hour wide: Leo stands beside an empty lot where Mia's house should be.",
+      "reaction": "Leo searches the doorway, then looks down at the photograph."
+    },
+    {
+      "stem": "shot19",
+      "duration_s": 10,
+      "speaker": "Leo",
+      "line": "米娅……",
+      "camera": "Close-up of Mia still visible in the old photograph; pull focus to the street sign reading 12.",
+      "reaction": "Leo holds the photo as the town behind him carries on normally."
+    },
+    {
+      "stem": "shot20",
+      "duration_s": 8,
+      "speaker": "Narrator",
+      "line": "门牌数，又变回了十二。",
+      "camera": "Final still on the number 12, then Leo's hand closing around the photograph.",
+      "reaction": "Fade to black; leave the mystery of Mia's disappearance unresolved."
+    }
+  ],
+  "resolved": [
+    "The thirteenth address belonged to an erased blue house at the end of the street",
+    "The mayor used residents' nameplates to make the town forget them",
+    "Mia's camera flash restored the forgotten residents and their missing houses"
+  ],
+  "next_state": {
+    "Leo": [
+      "Remembers Mia and has the only surviving photograph of her",
+      "Knows the town's house count has returned to twelve"
+    ],
+    "Residents": [
+      "Remember people and houses restored by the camera flash",
+      "Do not appear to remember Mia after her house disappears"
+    ],
+    "Mayor": [
+      "His attempt to erase Leo was interrupted by Mia's photograph"
+    ]
+  },
+  "open_questions": [
+    "Why did Mia's house disappear after the camera restored the other erased homes?",
+    "Does anyone besides Leo remember Mia?"
+  ]
+}
