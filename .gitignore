@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+episodes/*/three/frames/
+episodes/*/render/
+render.log

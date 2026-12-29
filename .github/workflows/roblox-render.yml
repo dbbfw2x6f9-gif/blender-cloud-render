@@ -1,0 +1,89 @@
+name: Roblox Animation Render（方块人动画渲染）
+
+# 手动启动：仓库页 Actions -> 本 workflow -> Run workflow。
+# 默认渲染 Skill 自带示例场景（验证链路）；新集项目放进 episodes/<name>/
+# （含 three/、captions.json、audio/soundtrack.wav）后，把 project_path
+# 填为 episodes/<name> 即可渲染该集，不用改 workflow。
+# 固定升级参数：720x1280 / 24fps / libx264 preset slow crf 18 high profile
+# faststart / AAC 192k 48kHz（编码参数在 skill 的 encoders.py/render.py）。
+# 实现方式：?scale=0.6666667 让引擎直接以 720x1280 画布渲染（不放大）；
+# ?outfps=24 把原 30fps 帧号时间轴均匀重采样为 24fps，时长不变、音画同步。
+on:
+  workflow_dispatch:
+    inputs:
+      project_path:
+        description: 项目路径（默认 Skill 示例场景；新集填 episodes/<name>）
+        type: string
+        default: skill/bang-animation-roblox/assets/starter
+      look:
+        description: 画风（flat 快 / cinematic 质感好但慢）
+        type: choice
+        options: [flat, cinematic]
+        default: flat
+
+concurrency:
+  group: roblox-render-${{ inputs.project_path }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg + Pillow（字幕测宽）
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pil
+
+      - name: Install Chrome
+        uses: browser-actions/setup-chrome@v1
+        id: chrome
+
+      - name: Prepare project layout
+        id: prep
+        run: |
+          SRC="${{ inputs.project_path }}"
+          if [ -d "$SRC/three" ]; then
+            PROJ="$SRC"
+          else
+            mkdir -p project
+            cp -r "$SRC" project/three
+            PROJ="project"
+          fi
+          mkdir -p "$PROJ/render"
+          echo "proj=$PROJ" >> "$GITHUB_OUTPUT"
+          echo "project: $PROJ"
+
+      - name: Render 720x1280 24fps
+        run: |
+          LOOK=""
+          if [ "${{ inputs.look }}" = "flat" ]; then LOOK="look=flat&"; fi
+          python3 skill/bang-animation-roblox/assets/scripts/render.py \
+            "${{ steps.prep.outputs.proj }}/three" \
+            --browser "${{ steps.chrome.outputs.chrome-path }}" \
+            --gpu off --encoder cpu \
+            --query "${LOOK}scale=0.6666667&outfps=24" \
+            --out "${{ steps.prep.outputs.proj }}/render/film-720x1280-24fps.mp4" \
+            2>&1 | tee render.log
+
+      - name: Show result
+        if: always()
+        run: |
+          ls -lh "${{ steps.prep.outputs.proj }}/render/" || true
+          cat "${{ steps.prep.outputs.proj }}/render/"*.json || true
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size \
+            "${{ steps.prep.outputs.proj }}/render/film-720x1280-24fps.mp4" || true
+
+      - name: Upload MP4 + render log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: roblox-720x1280-24fps
+          path: |
+            ${{ steps.prep.outputs.proj }}/render/*.mp4
+            ${{ steps.prep.outputs.proj }}/render/*.json
+            render.log
+          if-no-files-found: warn
+          retention-days: 30

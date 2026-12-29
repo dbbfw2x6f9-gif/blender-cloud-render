@@ -1,11 +1,19 @@
 name: Blender Cloud Render
 
+# 升级参数：720x1280 / 24fps（24 帧 = 1 秒）/ Cycles 64 samples + denoising
+# 合成：libx264 preset slow crf 18 profile high level 4.1 yuv420p faststart
+
 on:
   workflow_dispatch:
+
+concurrency:
+  group: blender-render
+  cancel-in-progress: false
 
 jobs:
   render:
     runs-on: ubuntu-latest
+    timeout-minutes: 120
 
     steps:
       - name: Install Blender
@@ -45,11 +53,12 @@ jobs:
 
           s = bpy.context.scene
           s.render.engine = 'CYCLES'
-          s.cycles.samples = 8
-          s.render.resolution_x = 360
-          s.render.resolution_y = 640
+          s.cycles.samples = 64
+          s.cycles.use_denoising = True
+          s.render.resolution_x = 720
+          s.render.resolution_y = 1280
           s.render.resolution_percentage = 100
-          s.render.fps = 12
+          s.render.fps = 24
           s.frame_start = 1
           s.frame_end = 24
           s.render.image_settings.file_format = 'PNG'
@@ -62,13 +71,15 @@ jobs:
 
       - name: Export MP4
         run: |
-          ffmpeg -framerate 12 \
+          ffmpeg -framerate 24 \
           -i /tmp/frames/frame%04d.png \
-          -c:v libx264 -pix_fmt yuv420p \
+          -c:v libx264 -preset slow -crf 18 \
+          -profile:v high -level 4.1 -pix_fmt yuv420p \
+          -movflags +faststart -r 24 \
           render.mp4
 
       - name: Upload video
         uses: actions/upload-artifact@v4
         with:
-          name: Blender-Video
+          name: Blender-Video-720x1280-24fps
           path: render.mp4
