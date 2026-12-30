@@ -81,14 +81,10 @@
    "signs": [
     {
      "color": "#4ade80",
-     "pos": [
-      2.5,
-      -9,
-      6.8
-     ],
      "show": "w0",
-     "size": 0.75,
-     "text": "HOME 100m"
+     "size": 0.55,
+     "text": "HOME 100m",
+     "over": "leo"
     }
    ],
    "text": "In this town, never look back while walking at night."
@@ -167,14 +163,10 @@
    "signs": [
     {
      "color": "#4ade80",
-     "pos": [
-      2.5,
-      -9,
-      6.8
-     ],
      "show": "w0",
-     "size": 0.75,
-     "text": "HOME 100m"
+     "size": 0.55,
+     "text": "HOME 100m",
+     "over": "leo"
     }
    ],
    "text": "Every time you do, home moves one street farther away.",
@@ -273,25 +265,17 @@
     {
      "color": "#4ade80",
      "hide": "w10",
-     "pos": [
-      2.5,
-      -9,
-      6.8
-     ],
      "show": "w0",
-     "size": 0.75,
-     "text": "HOME 100m"
+     "size": 0.55,
+     "text": "HOME 100m",
+     "over": "leo"
     },
     {
      "color": "#ef4444",
-     "pos": [
-      2.5,
-      -9,
-      6.8
-     ],
      "show": "w10",
-     "size": 0.83,
-     "text": "HOME 200m"
+     "size": 0.6,
+     "text": "HOME 200m",
+     "over": "leo"
     }
    ],
    "text": "Leo was almost home, so he peeked. One hundred meters became two hundred.",
@@ -374,25 +358,17 @@
     {
      "color": "#ef4444",
      "hide": "w3",
-     "pos": [
-      2.5,
-      -9,
-      6.8
-     ],
      "show": "w0",
-     "size": 0.83,
-     "text": "HOME 200m"
+     "size": 0.6,
+     "text": "HOME 200m",
+     "over": "leo"
     },
     {
      "color": "#ef4444",
-     "pos": [
-      2.5,
-      -9,
-      6.8
-     ],
      "show": "w3",
-     "size": 0.95,
-     "text": "HOME 500m"
+     "size": 0.65,
+     "text": "HOME 500m",
+     "over": "leo"
     }
    ],
    "text": "He peeked again. Five hundred."
@@ -488,14 +464,10 @@
    "signs": [
     {
      "color": "#ef4444",
-     "pos": [
-      2.5,
-      -9,
-      6.8
-     ],
      "show": "w0",
-     "size": 0.95,
-     "text": "HOME 500m"
+     "size": 0.65,
+     "text": "HOME 500m",
+     "over": "leo"
     }
    ],
    "text": "Then Grandma walked past him, backwards, and reached home in ten seconds.",
@@ -585,25 +557,17 @@
     {
      "color": "#ef4444",
      "hide": "w9",
-     "pos": [
-      2.5,
-      -9,
-      6.8
-     ],
      "show": "w0",
-     "size": 0.95,
-     "text": "HOME 500m"
+     "size": 0.65,
+     "text": "HOME 500m",
+     "over": "leo"
     },
     {
      "color": "#ef4444",
-     "pos": [
-      2.5,
-      -9,
-      6.8
-     ],
      "show": "w9",
-     "size": 0.95,
-     "text": "STILL 500m"
+     "size": 0.65,
+     "text": "STILL 500m",
+     "over": "leo"
     }
    ],
    "text": "Leo turned around and walked backwards too. He is still walking.",
