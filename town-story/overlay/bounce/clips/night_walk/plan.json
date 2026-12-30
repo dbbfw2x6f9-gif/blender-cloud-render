@@ -1,0 +1,621 @@
+{
+ "beats": [
+  {
+   "do": [
+    {
+     "at": "w0",
+     "do": "run",
+     "to": [
+      -4,
+      -1
+     ],
+     "who": "leo"
+    },
+    {
+     "at": "w5",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      -4,
+      -1
+     ]
+    },
+    {
+     "at": "w7",
+     "do": "face",
+     "face": "shock",
+     "who": "jax"
+    },
+    {
+     "at": "w8",
+     "do": "face",
+     "face": "sus",
+     "who": "leo"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "place": {
+    "grandma": [
+     12,
+     0,
+     0
+    ],
+    "jax": [
+     5,
+     -2,
+     0
+    ],
+    "leo": [
+     -4,
+     -6,
+     0
+    ],
+    "nora": [
+     0.5,
+     -3,
+     0
+    ]
+   },
+   "set": "playground",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "follow": true,
+     "height": "chest",
+     "on": "leo",
+     "size": "medium"
+    },
+    {
+     "at": "w5",
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "close"
+    }
+   ],
+   "signs": [
+    {
+     "color": "#4ade80",
+     "pos": [
+      -4,
+      -9,
+      6.4
+     ],
+     "show": "w0",
+     "size": 1.2,
+     "text": "HOME 100m"
+    }
+   ],
+   "text": "In this town, never look back while walking at night."
+  },
+  {
+   "do": [
+    {
+     "at": "w3",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      -4,
+      -9
+     ]
+    },
+    {
+     "at": "w5",
+     "do": "point",
+     "who": "jax",
+     "xy": [
+      -4,
+      -9
+     ]
+    },
+    {
+     "at": "w7",
+     "do": "face",
+     "face": "shock",
+     "who": "leo"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "place": {
+    "grandma": [
+     12,
+     0,
+     0
+    ],
+    "jax": [
+     5,
+     -2,
+     0
+    ],
+    "leo": [
+     -4,
+     -1,
+     0
+    ],
+    "nora": [
+     0.5,
+     -3,
+     0
+    ]
+   },
+   "set": "playground",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "height": "chest",
+     "on": "nora",
+     "size": "medium"
+    },
+    {
+     "at": "w5",
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "medium"
+    }
+   ],
+   "signs": [
+    {
+     "color": "#4ade80",
+     "pos": [
+      -4,
+      -9,
+      6.4
+     ],
+     "show": "w0",
+     "size": 1.2,
+     "text": "HOME 100m"
+    }
+   ],
+   "text": "Every time you do, home moves one street farther away.",
+   "not_shown": {
+    "street": "HOME distance sign and houses show the street home",
+    "home": "HOME 100m sign and houses in background"
+   }
+  },
+  {
+   "do": [
+    {
+     "at": "w5",
+     "do": "look",
+     "turn": 65,
+     "who": "leo"
+    },
+    {
+     "at": "w6",
+     "do": "face",
+     "face": "shock",
+     "who": "leo"
+    },
+    {
+     "at": "w6",
+     "do": "hop",
+     "who": "leo"
+    },
+    {
+     "at": "w9",
+     "do": "face",
+     "face": "shock",
+     "who": "nora"
+    },
+    {
+     "at": "w10",
+     "do": "point",
+     "who": "jax",
+     "xy": [
+      -4,
+      -9
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "place": {
+    "grandma": [
+     12,
+     0,
+     0
+    ],
+    "jax": [
+     5,
+     -2,
+     0
+    ],
+    "leo": [
+     -4,
+     -1,
+     0
+    ],
+    "nora": [
+     0.5,
+     -3,
+     0
+    ]
+   },
+   "set": "playground",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "medium"
+    },
+    {
+     "at": "w5",
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "close"
+    },
+    {
+     "at": "w10",
+     "az": 0,
+     "height": "chest",
+     "on": "nora",
+     "size": "medium"
+    }
+   ],
+   "signs": [
+    {
+     "color": "#4ade80",
+     "hide": "w10",
+     "pos": [
+      -4,
+      -9,
+      6.4
+     ],
+     "show": "w0",
+     "size": 1.2,
+     "text": "HOME 100m"
+    },
+    {
+     "color": "#ef4444",
+     "pos": [
+      -4,
+      -9,
+      6.4
+     ],
+     "show": "w10",
+     "size": 1.3,
+     "text": "HOME 200m"
+    }
+   ],
+   "text": "Leo was almost home, so he peeked. One hundred meters became two hundred.",
+   "not_shown": {
+    "home": "HOME sign changes 100m to 200m on screen"
+   }
+  },
+  {
+   "do": [
+    {
+     "at": "w2",
+     "do": "look",
+     "turn": -65,
+     "who": "leo"
+    },
+    {
+     "at": "w3",
+     "do": "face",
+     "face": "scream",
+     "who": "leo"
+    },
+    {
+     "at": "w3",
+     "do": "face",
+     "face": "shock",
+     "who": "nora"
+    },
+    {
+     "at": "w3",
+     "do": "face",
+     "face": "shock",
+     "who": "jax"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "place": {
+    "grandma": [
+     12,
+     0,
+     0
+    ],
+    "jax": [
+     5,
+     -2,
+     0
+    ],
+    "leo": [
+     -4,
+     -1,
+     0
+    ],
+    "nora": [
+     0.5,
+     -3,
+     0
+    ]
+   },
+   "set": "playground",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "close"
+    },
+    {
+     "at": "w3",
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "wide"
+    }
+   ],
+   "signs": [
+    {
+     "color": "#ef4444",
+     "hide": "w3",
+     "pos": [
+      -4,
+      -9,
+      6.4
+     ],
+     "show": "w0",
+     "size": 1.3,
+     "text": "HOME 200m"
+    },
+    {
+     "color": "#ef4444",
+     "pos": [
+      -4,
+      -9,
+      6.4
+     ],
+     "show": "w3",
+     "size": 1.5,
+     "text": "HOME 500m"
+    }
+   ],
+   "text": "He peeked again. Five hundred."
+  },
+  {
+   "do": [
+    {
+     "at": "w2",
+     "dist": 7,
+     "do": "backwards",
+     "dur": 2.4,
+     "who": "grandma"
+    },
+    {
+     "at": "w4",
+     "do": "face",
+     "face": "shock",
+     "who": "leo"
+    },
+    {
+     "at": "w6",
+     "do": "wave",
+     "who": "grandma"
+    },
+    {
+     "at": "w8",
+     "do": "point",
+     "who": "leo",
+     "xy": [
+      0.5,
+      -7.5
+     ]
+    },
+    {
+     "at": "w10",
+     "do": "face",
+     "face": "joy",
+     "who": "nora"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "place": {
+    "grandma": [
+     0.5,
+     -0.5,
+     0
+    ],
+    "jax": [
+     9.5,
+     -2,
+     0
+    ],
+    "leo": [
+     -4,
+     -1,
+     0
+    ],
+    "nora": [
+     5,
+     -3,
+     0
+    ]
+   },
+   "set": "playground",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "medium"
+    },
+    {
+     "at": "w2",
+     "az": 0,
+     "follow": true,
+     "height": "chest",
+     "on": "grandma",
+     "size": "medium"
+    },
+    {
+     "at": "w10",
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "close"
+    }
+   ],
+   "signs": [
+    {
+     "color": "#ef4444",
+     "pos": [
+      -4,
+      -9,
+      6.4
+     ],
+     "show": "w0",
+     "size": 1.5,
+     "text": "HOME 500m"
+    }
+   ],
+   "text": "Then Grandma walked past him, backwards, and reached home in ten seconds.",
+   "not_shown": {
+    "home": "HOME 500m sign on screen",
+    "walked": "grandma walks backwards past Leo"
+   }
+  },
+  {
+   "do": [
+    {
+     "at": "w1",
+     "do": "face",
+     "face": "grin",
+     "who": "leo"
+    },
+    {
+     "at": "w4",
+     "dist": 6,
+     "do": "backwards",
+     "dur": 2.6,
+     "who": "leo"
+    },
+    {
+     "at": "w8",
+     "do": "wave",
+     "who": "leo"
+    },
+    {
+     "at": "w9",
+     "do": "face",
+     "face": "joy",
+     "who": "nora"
+    },
+    {
+     "at": "w9",
+     "do": "hop",
+     "who": "jax"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "night",
+   "place": {
+    "grandma": [
+     0.5,
+     -7.5,
+     0
+    ],
+    "jax": [
+     5,
+     -2,
+     0
+    ],
+    "leo": [
+     -4,
+     -1,
+     0
+    ],
+    "nora": [
+     0.5,
+     -3,
+     0
+    ]
+   },
+   "set": "playground",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "follow": true,
+     "height": "chest",
+     "on": "leo",
+     "size": "medium"
+    },
+    {
+     "at": "w6",
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "wide"
+    }
+   ],
+   "signs": [
+    {
+     "color": "#ef4444",
+     "hide": "w9",
+     "pos": [
+      -4,
+      -9,
+      6.4
+     ],
+     "show": "w0",
+     "size": 1.5,
+     "text": "HOME 500m"
+    },
+    {
+     "color": "#ef4444",
+     "pos": [
+      -4,
+      -9,
+      6.4
+     ],
+     "show": "w9",
+     "size": 1.5,
+     "text": "STILL 500m"
+    }
+   ],
+   "text": "Leo turned around and walked backwards too. He is still walking.",
+   "not_shown": {
+    "walked": "Leo walks backwards toward home"
+   }
+  }
+ ],
+ "cast": {
+  "grandma": "grandma",
+  "jax": "jax",
+  "leo": "red",
+  "nora": "nora"
+ }
+}
