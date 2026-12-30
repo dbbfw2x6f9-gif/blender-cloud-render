@@ -1,0 +1,843 @@
+{
+ "beats": [
+  {
+   "do": [
+    {
+     "at": "w0",
+     "do": "run",
+     "to": [
+      -4,
+      0.5
+     ],
+     "who": "leo"
+    },
+    {
+     "at": "w6",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      -4,
+      0.5
+     ]
+    },
+    {
+     "at": "w7",
+     "do": "point",
+     "who": "jax",
+     "xy": [
+      -4,
+      0.5
+     ]
+    },
+    {
+     "at": "w9",
+     "do": "face",
+     "face": "shock",
+     "who": "leo"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "day",
+   "place": {
+    "grandma": [
+     -14,
+     0,
+     0
+    ],
+    "jax": [
+     5,
+     0.5,
+     0
+    ],
+    "leo": [
+     -4,
+     -4,
+     0
+    ],
+    "nora": [
+     0.5,
+     -1,
+     0
+    ],
+    "scientist": [
+     14,
+     0,
+     0
+    ]
+   },
+   "set": "school_front",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "follow": true,
+     "height": "chest",
+     "on": "leo",
+     "size": "medium"
+    },
+    {
+     "at": "w6",
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "close"
+    }
+   ],
+   "text": "In this town, everyone has a countdown floating over their head.",
+   "signs": [
+    {
+     "text": "5:03",
+     "over": "nora",
+     "show": "w0",
+     "color": "#facc15"
+    },
+    {
+     "text": "1:47",
+     "over": "jax",
+     "show": "w0",
+     "color": "#facc15"
+    },
+    {
+     "text": "0:10",
+     "over": "leo",
+     "show": "w6",
+     "color": "#ef4444",
+     "size": 1.3
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "at": "w5",
+     "do": "face",
+     "face": "shock",
+     "who": "nora"
+    },
+    {
+     "at": "w5",
+     "do": "face",
+     "face": "shock",
+     "who": "jax"
+    },
+    {
+     "at": "w6",
+     "do": "walk",
+     "to": [
+      9.5,
+      0
+     ],
+     "who": "scientist"
+    },
+    {
+     "at": "w11",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      -4,
+      0.5
+     ]
+    },
+    {
+     "at": "w11",
+     "do": "point",
+     "who": "jax",
+     "xy": [
+      -4,
+      0.5
+     ]
+    },
+    {
+     "at": "w11",
+     "do": "face",
+     "face": "shock",
+     "who": "leo"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "day",
+   "place": {
+    "grandma": [
+     -14,
+     0,
+     0
+    ],
+    "jax": [
+     5,
+     0.5,
+     0
+    ],
+    "leo": [
+     -4,
+     0.5,
+     0
+    ],
+    "nora": [
+     0.5,
+     -1,
+     0
+    ],
+    "scientist": [
+     9.5,
+     -4,
+     0
+    ]
+   },
+   "set": "school_front",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "medium"
+    },
+    {
+     "at": "w6",
+     "az": 0,
+     "height": "chest",
+     "on": "scientist",
+     "size": "medium"
+    },
+    {
+     "at": "w11",
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "close"
+    }
+   ],
+   "text": "Nobody knows what happens at zero. This morning, Leo's countdown said ten seconds.",
+   "signs": [
+    {
+     "text": "0:10",
+     "over": "leo",
+     "show": "w0",
+     "color": "#ef4444",
+     "size": 1.3
+    },
+    {
+     "text": "5:03",
+     "over": "nora",
+     "show": "w0",
+     "color": "#facc15"
+    },
+    {
+     "text": "1:47",
+     "over": "jax",
+     "show": "w0",
+     "color": "#facc15"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "at": "w0",
+     "do": "face",
+     "face": "sus",
+     "who": "leo"
+    },
+    {
+     "at": "w2",
+     "dist": 3,
+     "do": "backwards",
+     "dur": 1.2,
+     "who": "nora"
+    },
+    {
+     "at": "w2",
+     "dist": 3,
+     "do": "backwards",
+     "dur": 1.2,
+     "who": "jax"
+    },
+    {
+     "at": "w5",
+     "do": "hold",
+     "item": "homework",
+     "until": "w7",
+     "who": "scientist"
+    },
+    {
+     "at": "w6",
+     "do": "point",
+     "who": "scientist",
+     "xy": [
+      0,
+      -4
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "day",
+   "place": {
+    "grandma": [
+     -14,
+     0,
+     0
+    ],
+    "jax": [
+     9,
+     -1,
+     0
+    ],
+    "leo": [
+     0,
+     -4,
+     0
+    ],
+    "nora": [
+     4.5,
+     -2,
+     0
+    ],
+    "scientist": [
+     13,
+     0.5,
+     0
+    ]
+   },
+   "set": "playground",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "medium"
+    },
+    {
+     "at": "w2",
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "wide"
+    },
+    {
+     "at": "w5",
+     "az": 0,
+     "height": "chest",
+     "on": "scientist",
+     "size": "medium"
+    }
+   ],
+   "text": "His friends backed away. The scientist took notes.",
+   "signs": [
+    {
+     "text": "0:07",
+     "over": "leo",
+     "show": "w0",
+     "color": "#ef4444",
+     "size": 1.3
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "at": "w0",
+     "do": "face",
+     "face": "shock",
+     "who": "leo"
+    },
+    {
+     "at": "w0",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      0,
+      -4
+     ]
+    },
+    {
+     "at": "w1",
+     "do": "point",
+     "who": "jax",
+     "xy": [
+      0,
+      -4
+     ]
+    },
+    {
+     "at": "w2",
+     "do": "point",
+     "who": "scientist",
+     "xy": [
+      0,
+      -4
+     ]
+    },
+    {
+     "at": "w2",
+     "do": "hop",
+     "who": "leo"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "day",
+   "place": {
+    "grandma": [
+     -14,
+     0,
+     0
+    ],
+    "jax": [
+     9,
+     -4,
+     0
+    ],
+    "leo": [
+     0,
+     -4,
+     0
+    ],
+    "nora": [
+     4.5,
+     -5,
+     0
+    ],
+    "scientist": [
+     13,
+     0.5,
+     0
+    ]
+   },
+   "set": "playground",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "close"
+    },
+    {
+     "at": "w1",
+     "az": 0,
+     "height": "chest",
+     "on": "nora",
+     "size": "medium"
+    },
+    {
+     "at": "w2",
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "close"
+    }
+   ],
+   "text": "Three... two... one...",
+   "signs": [
+    {
+     "text": "3",
+     "over": "leo",
+     "show": "w0",
+     "hide": "w1",
+     "color": "#ef4444",
+     "size": 1.6
+    },
+    {
+     "text": "2",
+     "over": "leo",
+     "show": "w1",
+     "hide": "w2",
+     "color": "#ef4444",
+     "size": 1.6
+    },
+    {
+     "text": "1",
+     "over": "leo",
+     "show": "w2",
+     "color": "#ef4444",
+     "size": 1.6
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "at": "w1",
+     "do": "face",
+     "face": "scream",
+     "who": "leo"
+    },
+    {
+     "at": "w3",
+     "do": "jump",
+     "dy": -3.5,
+     "height": 3,
+     "who": "leo"
+    },
+    {
+     "at": "w3",
+     "do": "sfx",
+     "gain": 0.7,
+     "name": "whoosh"
+    },
+    {
+     "at": "w5",
+     "do": "fall_back",
+     "who": "leo"
+    },
+    {
+     "at": "w4",
+     "do": "face",
+     "face": "shock",
+     "who": "nora"
+    },
+    {
+     "at": "w4",
+     "do": "face",
+     "face": "shock",
+     "who": "jax"
+    },
+    {
+     "at": "w7",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      0,
+      -7.5
+     ]
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "day",
+   "place": {
+    "grandma": [
+     -14,
+     0,
+     0
+    ],
+    "jax": [
+     9,
+     -4,
+     0
+    ],
+    "leo": [
+     0,
+     -4,
+     0
+    ],
+    "nora": [
+     4.5,
+     -5,
+     0
+    ],
+    "scientist": [
+     13,
+     0.5,
+     0
+    ]
+   },
+   "set": "playground",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "follow": true,
+     "height": "chest",
+     "on": "leo",
+     "size": "medium"
+    },
+    {
+     "at": "w3",
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "wide"
+    },
+    {
+     "at": "w7",
+     "az": 0,
+     "height": "chest",
+     "on": "nora",
+     "size": "medium"
+    }
+   ],
+   "text": "Leo sneezed so hard he flew backwards into the sandbox.",
+   "not_shown": {
+    "flew": "jump backwards into the sandbox shows the flight"
+   },
+   "signs": [
+    {
+     "text": "0",
+     "over": "leo",
+     "show": "w0",
+     "hide": "w3",
+     "color": "#ef4444",
+     "size": 1.6
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "at": "w0",
+     "do": "sit",
+     "on": "floor",
+     "until": "w6",
+     "who": "leo"
+    },
+    {
+     "at": "w4",
+     "do": "point",
+     "who": "nora",
+     "xy": [
+      0,
+      -7.5
+     ]
+    },
+    {
+     "at": "w4",
+     "do": "point",
+     "who": "jax",
+     "xy": [
+      0,
+      -7.5
+     ]
+    },
+    {
+     "at": "w6",
+     "do": "stand",
+     "face": "happy",
+     "who": "leo"
+    },
+    {
+     "at": "w9",
+     "do": "nod",
+     "who": "scientist"
+    },
+    {
+     "at": "w10",
+     "do": "face",
+     "face": "joy",
+     "who": "nora"
+    },
+    {
+     "at": "w11",
+     "do": "hop",
+     "who": "jax"
+    },
+    {
+     "at": "w12",
+     "do": "wave",
+     "who": "leo"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "day",
+   "place": {
+    "grandma": [
+     -14,
+     0,
+     0
+    ],
+    "jax": [
+     9,
+     -4,
+     0
+    ],
+    "leo": [
+     0,
+     -7.5,
+     0
+    ],
+    "nora": [
+     4.5,
+     -5,
+     0
+    ],
+    "scientist": [
+     13,
+     0.5,
+     0
+    ]
+   },
+   "set": "playground",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "medium"
+    },
+    {
+     "at": "w4",
+     "az": 0,
+     "height": "chest",
+     "on": "leo",
+     "size": "close"
+    },
+    {
+     "at": "w10",
+     "az": 0,
+     "height": "chest",
+     "on": "nora",
+     "size": "medium"
+    }
+   ],
+   "text": "Then a brand new countdown appeared: twenty-four hours. It was just a sneeze timer.",
+   "signs": [
+    {
+     "text": "24:00",
+     "over": "leo",
+     "show": "w4",
+     "color": "#4ade80",
+     "size": 1.3
+    },
+    {
+     "text": "5:03",
+     "over": "nora",
+     "show": "w0",
+     "color": "#facc15"
+    },
+    {
+     "text": "1:47",
+     "over": "jax",
+     "show": "w0",
+     "color": "#facc15"
+    }
+   ]
+  },
+  {
+   "do": [
+    {
+     "at": "w0",
+     "do": "walk",
+     "to": [
+      9.5,
+      0
+     ],
+     "who": "grandma"
+    },
+    {
+     "at": "w1",
+     "do": "face",
+     "face": "grin",
+     "who": "grandma"
+    },
+    {
+     "at": "w3",
+     "do": "face",
+     "face": "shock",
+     "who": "leo"
+    },
+    {
+     "at": "w3",
+     "do": "face",
+     "face": "shock",
+     "who": "nora"
+    },
+    {
+     "at": "w3",
+     "do": "point",
+     "who": "jax",
+     "xy": [
+      9.5,
+      0
+     ]
+    },
+    {
+     "at": "w4",
+     "do": "face",
+     "face": "shock",
+     "who": "grandma"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "day",
+   "place": {
+    "grandma": [
+     9.5,
+     -4,
+     0
+    ],
+    "jax": [
+     5,
+     -2,
+     0
+    ],
+    "leo": [
+     -4,
+     -5,
+     0
+    ],
+    "nora": [
+     0.5,
+     -3,
+     0
+    ],
+    "scientist": [
+     -9,
+     -2,
+     0
+    ]
+   },
+   "set": "playground",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "follow": true,
+     "height": "chest",
+     "on": "grandma",
+     "size": "medium"
+    },
+    {
+     "at": "w3",
+     "az": 0,
+     "height": "chest",
+     "on": "grandma",
+     "size": "close"
+    }
+   ],
+   "text": "And Grandma's said three seconds.",
+   "signs": [
+    {
+     "text": "24:00",
+     "over": "leo",
+     "show": "w0",
+     "color": "#4ade80"
+    },
+    {
+     "text": "0:03",
+     "over": "grandma",
+     "show": "w3",
+     "color": "#ef4444",
+     "size": 1.3
+    }
+   ]
+  }
+ ],
+ "cast": {
+  "grandma": "grandma",
+  "jax": "jax",
+  "leo": "red",
+  "nora": "nora",
+  "scientist": "scientist"
+ }
+}
