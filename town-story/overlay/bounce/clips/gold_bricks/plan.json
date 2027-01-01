@@ -1,0 +1,509 @@
+{
+ "cast": {
+  "leo": "red",
+  "nora": "nora",
+  "jax": "jax"
+ },
+ "beats": [
+  {
+   "text": "In this town, every honest compliment drops a gold brick at your feet.",
+   "set": "sunny_street",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -13,
+     -2,
+     0
+    ],
+    "nora": [
+     -17,
+     -3,
+     0
+    ],
+    "jax": [
+     -6,
+     -3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      -13,
+      -8
+     ],
+     "at": "w7"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "shock",
+     "at": "w8"
+    },
+    {
+     "who": "jax",
+     "do": "point",
+     "xy": [
+      -13,
+      -8
+     ],
+     "at": "w9"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "GOLD!",
+     "over": "leo",
+     "show": "w7",
+     "color": "#facc15",
+     "size": 0.7
+    }
+   ]
+  },
+  {
+   "text": "Leo told Mayor Tony, \"Nice suit, sir!\" Clang! One gold brick landed on the sidewalk.",
+   "set": "sunny_street",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -9,
+     -2,
+     0
+    ],
+    "nora": [
+     -13,
+     -3,
+     0
+    ],
+    "jax": [
+     -5,
+     -3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "wave",
+     "at": "w4"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w7"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "joy",
+     "at": "w8"
+    },
+    {
+     "who": "nora",
+     "do": "point",
+     "xy": [
+      -9,
+      -8
+     ],
+     "at": "w9"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "CLANG!",
+     "over": "leo",
+     "show": "w7",
+     "color": "#facc15",
+     "size": 0.7
+    }
+   ]
+  },
+  {
+   "text": "He told the sheriff, \"Cool hat!\" Clang! Another brick. The prisoner whispered, \"Try me next.\"",
+   "set": "sunny_street",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     14,
+     -2,
+     0
+    ],
+    "nora": [
+     13,
+     -3,
+     0
+    ],
+    "jax": [
+     21,
+     -3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      19,
+      -7
+     ],
+     "at": "w3"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w6"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "shock",
+     "at": "w10"
+    },
+    {
+     "who": "jax",
+     "do": "point",
+     "xy": [
+      11,
+      -7
+     ],
+     "at": "w11"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w6",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "ANOTHER!",
+     "over": "leo",
+     "show": "w6",
+     "color": "#facc15",
+     "size": 0.65
+    }
+   ]
+  },
+  {
+   "text": "At the cafe, Leo praised the coffee. At the burger shop, he praised the rooftop burger.",
+   "set": "sunny_street",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     -21,
+     -2,
+     0
+    ],
+    "nora": [
+     -17,
+     -3,
+     0
+    ],
+    "jax": [
+     -24,
+     -4,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      -27,
+      -14
+     ],
+     "at": "w4"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w6"
+    },
+    {
+     "who": "leo",
+     "do": "walk",
+     "to": [
+      -4,
+      -2
+     ],
+     "at": "w7"
+    },
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      0,
+      -14
+     ],
+     "at": "w12"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "joy",
+     "at": "w13"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    },
+    {
+     "at": "w9",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0,
+     "follow": true
+    }
+   ],
+   "signs": [
+    {
+     "text": "CLANG!",
+     "over": "leo",
+     "show": "w6",
+     "hide": "w9",
+     "color": "#facc15",
+     "size": 0.65
+    },
+    {
+     "text": "CLANG!",
+     "over": "leo",
+     "show": "w12",
+     "color": "#facc15",
+     "size": 0.65
+    }
+   ]
+  },
+  {
+   "text": "Soon Leo had enough gold to buy the yellow supercar. But the bank shook his head. \"Compliments are not cash.\"",
+   "set": "sunny_street",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     17,
+     -1,
+     0
+    ],
+    "nora": [
+     14,
+     -3,
+     0
+    ],
+    "jax": [
+     6,
+     0,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      2,
+      8
+     ],
+     "at": "w7"
+    },
+    {
+     "who": "jax",
+     "do": "point",
+     "xy": [
+      2,
+      8
+     ],
+     "at": "w8"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w16"
+    },
+    {
+     "who": "nora",
+     "do": "face",
+     "face": "sus",
+     "at": "w17"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "jax",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w10",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "NOT CASH",
+     "over": "leo",
+     "show": "w16",
+     "color": "#ef4444",
+     "size": 0.65
+    }
+   ]
+  },
+  {
+   "text": "Then the prisoner smiled. \"Nice bricks, kid.\" Clang! Leo was rich... in compliments.",
+   "set": "sunny_street",
+   "look": "day",
+   "life": [
+    0,
+    0
+   ],
+   "place": {
+    "leo": [
+     8,
+     -2,
+     0
+    ],
+    "nora": [
+     5,
+     -3,
+     0
+    ],
+    "jax": [
+     14,
+     -3,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "wave",
+     "at": "w4"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w7"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "joy",
+     "at": "w8"
+    },
+    {
+     "who": "nora",
+     "do": "wave",
+     "at": "w10"
+    },
+    {
+     "who": "jax",
+     "do": "hop",
+     "at": "w11"
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w7",
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ],
+   "signs": [
+    {
+     "text": "RICH!",
+     "over": "leo",
+     "show": "w7",
+     "color": "#facc15",
+     "size": 0.75
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+  "use": "sunny replica-asset street ep01: cafe, burger shop, central bank, replica characters at scale 2.5, supercar",
+  "look": "day",
+  "surface": "concrete",
+  "ambience": [
+    "amb_street",
+    30
+  ],
+  "stage": [
+    -24,
+    -4,
+    24,
+    1
+  ],
+  "regions": [
+    [
+      [
+        -200,
+        1.7,
+        200,
+        60
+      ],
+      "concrete"
+    ],
+    [
+      [
+        -200,
+        -60,
+        200,
+        -12
+      ],
+      "grass"
+    ]
+  ],
+  "lanes": [],
+  "spots": []
+}

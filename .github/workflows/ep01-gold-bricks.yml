@@ -1,0 +1,181 @@
+name: EP01 Gold Bricks Render
+# EP01 gold_bricks episode render (sunny_street set). Same pipeline as
+# town-story.yml; triggers when this episode's paths change.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "town-story/overlay/bounce/render/cross_bridge.py"
+      - "town-story/overlay/bounce/render/setlib/sunny_street.py"
+      - "town-story/overlay/bounce/render/setlib/sunny_street.json"
+      - "town-story/overlay/bounce/clips/gold_bricks/**"
+      - ".github/workflows/ep01-gold-bricks.yml"
+
+env:
+  CLIP: gold_bricks
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: overlay-repo
+      - uses: actions/checkout@v4
+        with:
+          repository: CocajolaOffical/town-story-engine
+          path: engine
+      - name: Apply overlay, generate cast and font
+        run: |
+          cp -r overlay-repo/town-story/overlay/. engine/
+          mkdir -p engine/assets/fonts
+          curl -fsSL "https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf" \
+            -o engine/assets/fonts/NotoSansSC-Variable.ttf
+      - name: System libs (ffmpeg for voice prep)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+      - run: pip install -r engine/requirements.txt
+      - name: Generate 12 new cast members
+        working-directory: engine
+        run: python tools/make_new_cast.py
+      - name: Synthesize narration and timings
+        working-directory: engine
+        run: python make_video.py voice "$CLIP" --target 30
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ env.CLIP }}
+          path: |
+            engine/bounce/clips/${{ env.CLIP }}/timings.json
+            engine/bounce/clips/${{ env.CLIP }}/audio/vo.wav
+          retention-days: 3
+
+  render-seg:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seg: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: overlay-repo
+      - uses: actions/checkout@v4
+        with:
+          repository: CocajolaOffical/town-story-engine
+          path: engine
+      - name: Apply overlay, generate cast and font
+        run: |
+          cp -r overlay-repo/town-story/overlay/. engine/
+          mkdir -p engine/assets/fonts
+          curl -fsSL "https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf" \
+            -o engine/assets/fonts/NotoSansSC-Variable.ttf
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-${{ env.CLIP }}
+          path: /tmp/voice
+      - name: Place timings
+        run: |
+          mkdir -p engine/bounce/clips/$CLIP/audio
+          cp /tmp/voice/timings.json engine/bounce/clips/$CLIP/timings.json
+          cp /tmp/voice/audio/vo.wav engine/bounce/clips/$CLIP/audio/vo.wav
+      - name: System libs (headless EEVEE + ffmpeg)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1-mesa-dri ffmpeg
+      - name: Cache Blender 4.5.3
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-4.5.3-linux-x64
+      - name: Download Blender
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender
+          for url in \
+            https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz \
+            https://mirrors.tuna.tsinghua.edu.cn/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz \
+            https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz; do
+            echo "trying $url"
+            if curl -fsSL --retry 3 --retry-delay 5 "$url" -o /tmp/blender.tar.xz; then break; fi
+          done
+          tar -xJf /tmp/blender.tar.xz -C ~/blender --strip-components=1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+      - run: pip install -r engine/requirements.txt
+      - name: Generate 12 new cast members
+        working-directory: engine
+        run: python tools/make_new_cast.py
+      - name: Render segment ${{ matrix.seg }} (720x1280, lean, 24fps)
+        working-directory: engine
+        env:
+          SEG: ${{ matrix.seg }}
+          BLENDER: /home/runner/blender/blender
+        run: |
+          python bounce/run.py bounce/clips/$CLIP/story.py \
+            --fps 24 --res 720x1280 --samples 8 --lean --sheet-only \
+            --out bounce/clips/$CLIP/segs/${{ matrix.seg }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ matrix.seg }}
+          path: engine/bounce/clips/${{ env.CLIP }}/segs/${{ matrix.seg }}
+          retention-days: 3
+
+  join:
+    needs: render-seg
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: overlay-repo
+      - uses: actions/checkout@v4
+        with:
+          repository: CocajolaOffical/town-story-engine
+          path: engine
+      - name: Apply overlay and font
+        run: |
+          cp -r overlay-repo/town-story/overlay/. engine/
+          mkdir -p engine/assets/fonts
+          curl -fsSL "https://github.com/google/fonts/raw/main/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf" \
+            -o engine/assets/fonts/NotoSansSC-Variable.ttf
+      - uses: actions/download-artifact@v4
+        with:
+          name: voice-${{ env.CLIP }}
+          path: /tmp/voice
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: seg-*
+          path: /tmp/segs
+      - name: Place voice and segment frames
+        run: |
+          mkdir -p engine/bounce/clips/$CLIP/audio engine/bounce/clips/$CLIP/segs
+          cp /tmp/voice/timings.json engine/bounce/clips/$CLIP/timings.json
+          cp /tmp/voice/audio/vo.wav engine/bounce/clips/$CLIP/audio/vo.wav
+          for d in /tmp/segs/seg-*; do
+            n=$(basename "$d" | sed 's/seg-//')
+            mkdir -p engine/bounce/clips/$CLIP/segs/$n
+            cp -r "$d"/. engine/bounce/clips/$CLIP/segs/$n/
+          done
+          ls engine/bounce/clips/$CLIP/segs/*/frames/*.png | wc -l
+      - name: System libs
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: engine/requirements.txt
+      - run: pip install -r engine/requirements.txt
+      - name: Composite captions, narration, SFX, music
+        working-directory: engine
+        run: python bounce/tools/story_render.py bounce/clips/$CLIP --only-post --res 720x1280
+      - uses: actions/upload-artifact@v4
+        with:
+          name: town-story-${{ env.CLIP }}
+          path: engine/bounce/clips/${{ env.CLIP }}/out.mp4
+          retention-days: 30
