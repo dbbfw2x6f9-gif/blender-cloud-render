@@ -564,6 +564,7 @@ def main():
         scene.eevee.use_shadows = False  # lean: blob shadows instead (mesa software GL)
         scene.eevee.use_raytracing = False
         scene.eevee.use_fast_gi = False
+        scene.eevee.use_gtao = False  # Owen speed standard: AO off
         scene.eevee.shadow_ray_count = 1
         scene.eevee.shadow_step_count = 4
     w, h = (int(v) for v in args.res.split('x'))
@@ -633,6 +634,7 @@ def main():
     bpy.ops.object.camera_add()
     cam = bpy.context.object; scene.camera = cam
     cam.data.lens = 38; cam.data.sensor_width = 36
+    cam.data.dof.use_dof = False  # Owen speed standard: no depth of field
 
     total = int(DUR * FPS)
     if args.stills:
