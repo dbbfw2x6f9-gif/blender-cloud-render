@@ -1,0 +1,37 @@
+{
+ "cast": {"leo": "red", "nora": "nora"},
+ "beats": [
+  {
+   "text": "In this town, the new sunny street finally opened.",
+   "set": "sunny_assets",
+   "look": "day",
+   "life": [0, 0],
+   "place": {"leo": [-3, -2, 0], "nora": [3, -2.5, 0]},
+   "do": [
+    {"who": "leo", "do": "point", "xy": [0, -14], "at": "w6"},
+    {"who": "nora", "do": "face", "face": "joy", "at": "w7"}
+   ],
+   "shots": [
+    {"at": 0, "on": "leo", "size": "wide", "height": "chest", "az": 0},
+    {"at": "w5", "on": "nora", "size": "medium", "height": "chest", "az": 0}
+   ]
+  },
+  {
+   "text": "Leo waved at the mayor, the sheriff, and one very fancy car.",
+   "set": "sunny_assets",
+   "look": "day",
+   "life": [0, 0],
+   "place": {"leo": [-3, -2, 0], "nora": [3, -2.5, 0]},
+   "do": [
+    {"who": "leo", "do": "wave", "at": "w1"},
+    {"who": "leo", "do": "point", "xy": [7, 7.5], "at": "w8"},
+    {"who": "nora", "do": "hop", "at": "w9"},
+    {"who": "nora", "do": "face", "face": "grin", "at": "w9"}
+   ],
+   "shots": [
+    {"at": 0, "on": "leo", "size": "medium", "height": "chest", "az": 0},
+    {"at": "w7", "on": "leo", "size": "wide", "height": "chest", "az": 0}
+   ]
+  }
+ ]
+}

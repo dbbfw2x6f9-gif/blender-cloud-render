@@ -1,0 +1,10 @@
+{
+  "use": "sunny replica-asset street: cafe, burger shop, central bank, replica characters, supercar (asset verification set)",
+  "look": "day",
+  "surface": "concrete",
+  "ambience": ["amb_street", 30],
+  "stage": [-18, -4, 18, 1],
+  "regions": [[[-200, 1.7, 200, 60], "concrete"], [[-200, -60, 200, -12], "grass"]],
+  "lanes": [],
+  "spots": []
+}
