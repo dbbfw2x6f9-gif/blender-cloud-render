@@ -123,7 +123,13 @@ export function hoodieFront({ color = '#EE5A04', cord = '#F4F4F2', badge = 'none
     stroke(x, cord, 0.02 * W, path);
     fill(x, '#9AA0A6', (p) => p.roundRect(x0 + s * 0.004 * W - 0.012 * W, 0.395 * H, 0.024 * W, 0.04 * H, 0.008 * W));
   }
-  if (badge && badge !== 'none' && !badge.startsWith('#')) patch(x, badge, 0.74 * W, 0.32 * H, 0.075 * W, badgeColor || shade(color, -0.3), shade(color, 0.3));
+  if (badge === 'moon') {   // yellow crescent printed straight on the chest (R6 reference hoodie)
+    x.save(); x.translate(0.3 * W, 0.34 * H); x.rotate(0.5);
+    fill(x, badgeColor || '#FFD91A', (p) => p.arc(0, 0, 0.085 * W, 0, Math.PI * 2));
+    fill(x, color, (p) => p.arc(0.045 * W, -0.02 * W, 0.072 * W, 0, Math.PI * 2));
+    x.restore();
+  }
+  else if (badge && badge !== 'none' && !badge.startsWith('#')) patch(x, badge, 0.74 * W, 0.32 * H, 0.075 * W, badgeColor || shade(color, -0.3), shade(color, 0.3));
   else if (badge && badge.startsWith('#')) patch(x, 'bolt', 0.74 * W, 0.32 * H, 0.075 * W, badge, shade(color, 0.3));   // old API: a colour = bolt
   // kangaroo pocket
   const pocket = (p) => { p.moveTo(0.25 * W, 0.62 * H); p.lineTo(0.75 * W, 0.62 * H); p.lineTo(0.84 * W, 0.79 * H);
@@ -250,10 +256,7 @@ export function faceSheet({ ink = '#141414', mouth = '#4A1020', tongue = '#FF6F8
         stroke(x, ink, L * 0.7, (p) => { p.moveTo(px, py); p.lineTo(px + Math.cos(a) * 0.045, py + Math.sin(a) * 0.045); });
       }
     }
-    if (hi && eyes !== 'dot') {
-      fill(x, '#FFFFFF', (p) => p.ellipse(cx + rx * 0.28 + look[0], cy - ry * 0.38 + look[1], rx * 0.34, ry * 0.3, -0.5, 0, Math.PI * 2));
-      fill(x, '#FFFFFF', (p) => p.arc(cx - rx * 0.25 + look[0], cy + ry * 0.35 + look[1], rx * 0.12, 0, Math.PI * 2));
-    }
+    // R6 sticker face: plain solid black oval eyes, no anime highlights (周嘉 2027-01-02 reference)
   };
   const openMouth = (path, tongueY, tongueRx = 0.1) => {
     x.save(); x.translate(0, MY); fill(x, mouth, path); x.beginPath(); path(x); x.clip();
@@ -265,8 +268,12 @@ export function faceSheet({ ink = '#141414', mouth = '#4A1020', tongue = '#FF6F8
       eye(0.31, 0.6, 0.075, 0.115); eye(0.69, 0.6, 0.075, 0.115);
       mouthLine((p) => { p.moveTo(0.33, 0.86); p.quadraticCurveTo(0.5, 1.0, 0.67, 0.86); }); },
     () => { brow(0.14, 0.27, 0.27, 0.17, 0.4, 0.25); brow(0.6, 0.25, 0.73, 0.17, 0.86, 0.27);
-      eye(0.31, 0.58, 0.09, 0.12); eye(0.69, 0.58, 0.09, 0.12);
-      openMouth((p) => p.ellipse(0.5, 0.93, 0.075, 0.09, 0, 0, Math.PI * 2), 0.99, 0.07); },
+      eye(0.31, 0.58, 0.075, 0.115); eye(0.69, 0.58, 0.075, 0.115);
+      // wide D-shaped open mouth, solid black with a white teeth line (reference shocked face)
+      x.save(); x.translate(0, MY);
+      fill(x, '#0A0A0A', (p) => { p.moveTo(0.37, 1.02); p.lineTo(0.63, 1.02); p.bezierCurveTo(0.63, 0.86, 0.57, 0.78, 0.5, 0.78); p.bezierCurveTo(0.43, 0.78, 0.37, 0.86, 0.37, 1.02); p.closePath(); });
+      fill(x, '#FFFFFF', (p) => p.rect(0.395, 0.985, 0.21, 0.022));
+      x.restore(); },
     () => { brow(0.16, 0.35, 0.28, 0.32, 0.4, 0.34, L * 1.1); brow(0.6, 0.31, 0.72, 0.22, 0.86, 0.26, L * 1.1);
       eye(0.31, 0.6, 0.07, 0.105, [0.02, 0]); eye(0.69, 0.6, 0.07, 0.105, [0.02, 0]);
       mouthLine((p) => { p.moveTo(0.3, 0.91); p.quadraticCurveTo(0.56, 0.99, 0.75, 0.86); p.moveTo(0.72, 0.83); p.lineTo(0.78, 0.88); }); },
