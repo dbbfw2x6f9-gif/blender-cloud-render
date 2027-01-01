@@ -559,7 +559,7 @@ def main():
         scene.cycles.use_denoising = False
     if args.engine != 'workbench':
         scene.eevee.taa_render_samples = 8
-        scene.eevee.use_shadows = True
+        scene.eevee.use_shadows = False  # lean: blob shadows instead (mesa software GL)
         scene.eevee.use_raytracing = False
         scene.eevee.use_fast_gi = False
         scene.eevee.shadow_ray_count = 1
@@ -608,6 +608,16 @@ def main():
             bpy.context.view_layer.objects.active = objs[0]
             bpy.ops.object.join()
     print('OBJECTS_AFTER_MERGE', len(bpy.data.objects))
+    blob_m = mat('blob_shadow', '#0a0812', 1.0)
+    blob_m.blend_method = 'BLEND'
+    blob_m.node_tree.nodes["Principled BSDF"].inputs["Alpha"].default_value = 0.42
+    for c in chars.values():
+        bpy.ops.mesh.primitive_circle_add(location=(0.35, 0.3, 0.03), radius=1.55, vertices=28)
+        blob = bpy.context.object; blob.name = c['name'] + '_blob'
+        blob.data.materials.append(blob_m)
+        blob.parent = c['root']
+        blob.matrix_parent_inverse = Matrix.Identity(4)
+        blob.location = (0.35, 0.3, 0.03)
     # hand mugs
     gary_mug = make_mug(0.95)
     gary_mug.parent = chars['gary']['joints']['wristR']
