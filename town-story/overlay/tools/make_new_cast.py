@@ -37,6 +37,9 @@ NEW = [
     ("musician",  "the musician kid",   "kai",       (275, 0.9, 0.95),  (None, 0.25, 0.3), "#6B4430", "grin",    "milo",      1.00),
     ("lifeguard", "the lifeguard kid",  "ben",       (0,   1.0, 1.05),  (230, 0.9, 0.7),   "#E0AC86", "grin",    "jax",       1.00),
     ("skater",    "the skater kid",     "remy",      (175, 0.9, 0.95),  (None, 0.25, 0.3), "#8D5A3B", "smug",    "red",       1.00),
+    ("eli",       "the boy who forgets", "theo",      (175, 0.9, 1.0),  (215, 0.75, 0.9),  "#F5CDB0", "neutral", "ben",       1.00),
+    ("neighbor",  "the neighbour",       "dad",       (25,  0.7, 0.6),  (None, 0.25, 0.35), "#E0AC86", "sus",     "gary",      1.15),
+    ("old_eli",   "Eli many years on",   "gary",      (175, 0.4, 0.8),  (215, 0.4, 0.7),   "#EDBE98", "sad",     "gary",      1.05),
 ]
 
 

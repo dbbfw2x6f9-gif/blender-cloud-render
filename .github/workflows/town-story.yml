@@ -11,11 +11,11 @@ on:
     inputs:
       clip:
         description: Clip folder name under bounce/clips
-        default: night_walk
+        default: memory_notes
         required: true
       segments:
         description: Segment indexes as JSON list
-        default: "[0,1,2,3,4,5]"
+        default: "[0,1,2,3,4,5,6]"
         required: true
   push:
     paths:
@@ -23,7 +23,7 @@ on:
       - ".github/workflows/town-story.yml"
 
 env:
-  CLIP: ${{ inputs.clip || 'night_walk' }}
+  CLIP: ${{ inputs.clip || 'memory_notes' }}
 
 jobs:
   prepare:
@@ -70,7 +70,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seg: ${{ fromJSON(inputs.segments || '[0,1,2,3,4,5]') }}
+        seg: ${{ fromJSON(inputs.segments || '[0,1,2,3,4,5,6]') }}
     steps:
       - uses: actions/checkout@v4
         with:

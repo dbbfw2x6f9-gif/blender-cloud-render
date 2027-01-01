@@ -1,0 +1,576 @@
+{
+ "beats": [
+  {
+   "do": [
+    {
+     "at": "w0",
+     "do": "run",
+     "to": [
+      -3,
+      0
+     ],
+     "who": "eli"
+    },
+    {
+     "at": "w6",
+     "do": "face",
+     "face": "sus",
+     "who": "eli"
+    },
+    {
+     "at": "w7",
+     "do": "look",
+     "turn": 45,
+     "who": "eli"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "room",
+   "place": {
+    "eli": [
+     -7,
+     -3,
+     0
+    ],
+    "neighbor": [
+     13,
+     3,
+     0
+    ],
+    "old_eli": [
+     -13,
+     3,
+     0
+    ]
+   },
+   "set": "memory_bedroom",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "follow": true,
+     "height": "chest",
+     "on": "eli",
+     "size": "medium"
+    },
+    {
+     "at": "w6",
+     "az": 0,
+     "height": "chest",
+     "on": "eli",
+     "size": "medium"
+    }
+   ],
+   "signs": [
+    {
+     "color": "#facc15",
+     "over": "eli",
+     "show": "w7",
+     "size": 0.6,
+     "text": "DAY 1",
+     "z": 6.6
+    }
+   ],
+   "text": "In this town, everyone forgets one thing every morning."
+  },
+  {
+   "do": [
+    {
+     "at": "w5",
+     "do": "look",
+     "who": "eli",
+     "nod": 38
+    },
+    {
+     "at": "w7",
+     "do": "hold",
+     "item": "homework",
+     "who": "eli"
+    },
+    {
+     "at": "w10",
+     "do": "face",
+     "face": "shock",
+     "who": "eli"
+    },
+    {
+     "at": "w12",
+     "do": "look",
+     "turn": -40,
+     "who": "eli"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "room",
+   "place": {
+    "eli": [
+     -4.5,
+     -1,
+     0
+    ],
+    "neighbor": [
+     13,
+     3,
+     0
+    ],
+    "old_eli": [
+     -13,
+     3,
+     0
+    ]
+   },
+   "set": "memory_bedroom",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "height": "chest",
+     "on": "eli",
+     "size": "medium"
+    },
+    {
+     "at": "w7",
+     "az": 0,
+     "height": "chest",
+     "on": "eli",
+     "size": "medium"
+    }
+   ],
+   "signs": [
+    {
+     "color": "#facc15",
+     "over": "eli",
+     "show": "w0",
+     "size": 0.6,
+     "text": "DAY 1",
+     "z": 6.6
+    }
+   ],
+   "text": "Eli woke up and found a note under his bed, in his own handwriting.",
+   "not_shown": {
+    "bed": "custom memory_bedroom set with a modelled bed and notes underneath"
+   }
+  },
+  {
+   "do": [
+    {
+     "at": "w3",
+     "do": "wave",
+     "who": "neighbor"
+    },
+    {
+     "at": "w4",
+     "do": "face",
+     "face": "grin",
+     "who": "neighbor"
+    },
+    {
+     "at": "w5",
+     "do": "point",
+     "who": "eli",
+     "xy": [
+      5.5,
+      -6.5
+     ]
+    },
+    {
+     "at": "w5",
+     "do": "face",
+     "face": "shock",
+     "who": "eli"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "day",
+   "place": {
+    "eli": [
+     -3.5,
+     0.5,
+     0
+    ],
+    "neighbor": [
+     5.5,
+     -5.8,
+     0
+    ],
+    "old_eli": [
+     -13,
+     3,
+     0
+    ]
+   },
+   "set": "memory_yard",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "height": "chest",
+     "on": "eli",
+     "size": "medium"
+    },
+    {
+     "at": "w3",
+     "az": 0,
+     "height": "chest",
+     "on": "neighbor",
+     "size": "wide"
+    }
+   ],
+   "signs": [
+    {
+     "color": "#ef4444",
+     "over": "neighbor",
+     "show": "w3",
+     "size": 0.6,
+     "text": "NEIGHBOR",
+     "z": 6.6
+    }
+   ],
+   "text": "Day one: do not trust the neighbor."
+  },
+  {
+   "do": [
+    {
+     "at": "w3",
+     "do": "point",
+     "who": "eli",
+     "xy": [
+      -2.5,
+      -10.5
+     ]
+    },
+    {
+     "at": "w5",
+     "dist": 2,
+     "do": "backwards",
+     "dur": 0.7,
+     "who": "eli"
+    },
+    {
+     "at": "w5",
+     "do": "face",
+     "face": "scream",
+     "who": "eli"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "room",
+   "place": {
+    "eli": [
+     -2.5,
+     -1,
+     0
+    ],
+    "neighbor": [
+     13,
+     3,
+     0
+    ],
+    "old_eli": [
+     -13,
+     3,
+     0
+    ]
+   },
+   "set": "memory_hall",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "height": "chest",
+     "on": "eli",
+     "size": "medium"
+    },
+    {
+     "at": "w3",
+     "az": 0,
+     "height": "chest",
+     "on": "eli",
+     "size": "medium"
+    }
+   ],
+   "signs": [
+    {
+     "color": "#facc15",
+     "over": "eli",
+     "show": "w0",
+     "size": 0.6,
+     "text": "DAY 2",
+     "z": 6.6
+    }
+   ],
+   "text": "Day two: do not open the basement."
+  },
+  {
+   "do": [
+    {
+     "at": "w0",
+     "do": "hold",
+     "item": "homework",
+     "who": "eli"
+    },
+    {
+     "at": "w2",
+     "do": "face",
+     "face": "shock",
+     "who": "eli"
+    },
+    {
+     "at": "w4",
+     "do": "look",
+     "turn": 55,
+     "who": "eli"
+    },
+    {
+     "at": "w6",
+     "do": "look",
+     "turn": -55,
+     "who": "eli"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "room",
+   "place": {
+    "eli": [
+     -3,
+     0,
+     0
+    ],
+    "neighbor": [
+     13,
+     3,
+     0
+    ],
+    "old_eli": [
+     -13,
+     3,
+     0
+    ]
+   },
+   "set": "memory_bedroom",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "height": "chest",
+     "on": "eli",
+     "size": "medium"
+    },
+    {
+     "at": "w4",
+     "az": 0,
+     "height": "chest",
+     "on": "eli",
+     "size": "medium"
+    }
+   ],
+   "signs": [
+    {
+     "color": "#ef4444",
+     "over": "eli",
+     "show": "w0",
+     "size": 0.6,
+     "text": "DAY 3",
+     "z": 6.6
+    }
+   ],
+   "text": "Day three: do not trust yesterday's me."
+  },
+  {
+   "do": [
+    {
+     "at": "w1",
+     "do": "run",
+     "to": [
+      -5.5,
+      0
+     ],
+     "who": "eli"
+    },
+    {
+     "at": "w4",
+     "do": "look",
+     "who": "eli",
+     "nod": 38
+    },
+    {
+     "at": "w7",
+     "do": "face",
+     "face": "scream",
+     "who": "eli"
+    },
+    {
+     "at": "w8",
+     "do": "hop",
+     "who": "eli"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "room",
+   "place": {
+    "eli": [
+     -7,
+     -3,
+     0
+    ],
+    "neighbor": [
+     13,
+     3,
+     0
+    ],
+    "old_eli": [
+     -13,
+     3,
+     0
+    ]
+   },
+   "set": "memory_bedroom",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "follow": true,
+     "height": "chest",
+     "on": "eli",
+     "size": "medium"
+    },
+    {
+     "at": "w6",
+     "az": 0,
+     "height": "chest",
+     "on": "eli",
+     "size": "wide"
+    }
+   ],
+   "signs": [
+    {
+     "color": "#ef4444",
+     "over": "eli",
+     "show": "w9",
+     "size": 0.6,
+     "text": "HUNDREDS",
+     "z": 6.6
+    }
+   ],
+   "text": "Then he looked under the bed again. There were hundreds of notes.",
+   "not_shown": {
+    "bed": "custom memory_bedroom set, notes spilling from under the modelled bed"
+   }
+  },
+  {
+   "do": [
+    {
+     "at": "w1",
+     "do": "wave",
+     "who": "old_eli"
+    },
+    {
+     "at": "w2",
+     "do": "face",
+     "face": "shock",
+     "who": "eli"
+    },
+    {
+     "at": "w3",
+     "do": "point",
+     "who": "eli",
+     "xy": [
+      3.5,
+      -2.5
+     ]
+    },
+    {
+     "at": "w4",
+     "do": "face",
+     "face": "sad",
+     "who": "old_eli"
+    },
+    {
+     "at": "w5",
+     "do": "nod",
+     "who": "old_eli"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "look": "room",
+   "place": {
+    "eli": [
+     -3,
+     0,
+     0
+    ],
+    "neighbor": [
+     13,
+     3,
+     0
+    ],
+    "old_eli": [
+     3.5,
+     -2.5,
+     0
+    ]
+   },
+   "set": "memory_bedroom",
+   "shots": [
+    {
+     "at": 0,
+     "az": 0,
+     "height": "chest",
+     "on": "eli",
+     "size": "medium"
+    },
+    {
+     "at": "w1",
+     "az": 0,
+     "height": "chest",
+     "on": "old_eli",
+     "size": "medium"
+    },
+    {
+     "at": "w5",
+     "az": 0,
+     "height": "chest",
+     "on": "eli",
+     "size": "wide"
+    }
+   ],
+   "signs": [
+    {
+     "color": "#ef4444",
+     "over": "old_eli",
+     "show": "w2",
+     "size": 0.6,
+     "text": "YEARS",
+     "z": 6.6
+    }
+   ],
+   "text": "He had been writing them for years."
+  }
+ ],
+ "cast": {
+  "eli": "eli",
+  "neighbor": "neighbor",
+  "old_eli": "old_eli"
+ }
+}
