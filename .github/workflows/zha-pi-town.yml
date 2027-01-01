@@ -1,0 +1,142 @@
+name: Zha Pi Town Rules Render（扎啤小镇规则 Blender）
+
+# 《扎啤小镇规则》v2: Owen locked FBX model cast (rigid parts, no skeleton)
+# ported to Blender EEVEE. Segments render in parallel, join composites
+# captions + narration/SFX/music. Mode "stills" renders QC stills only.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: stills (QC precheck) or render (full video)
+        type: choice
+        options: [stills, render]
+        default: stills
+      segments:
+        description: Segment indexes as JSON list (render mode)
+        default: "[0,1,2,3,4,5]"
+        required: true
+
+env:
+  CLIP: town-story/overlay/bounce/clips/zha_pi_town
+  TOTAL_FRAMES: 745
+
+jobs:
+  stills:
+    if: inputs.mode == 'stills'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: System libs (headless EEVEE)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1-mesa-dri
+      - name: Cache Blender 4.5.3
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-4.5.3-linux-x64
+      - name: Download Blender
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender
+          for url in \
+            https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz \
+            https://mirrors.tuna.tsinghua.edu.cn/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz \
+            https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz; do
+            echo "trying $url"
+            if curl -fsSL --retry 3 --retry-delay 5 "$url" -o /tmp/blender.tar.xz; then break; fi
+          done
+          tar -xJf /tmp/blender.tar.xz -C ~/blender --strip-components=1
+      - name: Render QC stills
+        run: |
+          ~/blender/blender -b --python $CLIP/render_blender.py -- \
+            --out /tmp/stills --stills 0.4,1.4,2.4,3.4,5.2,7.8,10.6,13.3,15.8,18.2,20.3,22.9,25.2,26.4,29.6
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zha-pi-stills
+          path: /tmp/stills
+          retention-days: 14
+
+  render-seg:
+    if: inputs.mode == 'render'
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        seg: ${{ fromJSON(inputs.segments) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: System libs (headless EEVEE)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq libegl1 libgl1-mesa-dri
+      - name: Cache Blender 4.5.3
+        id: blender-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: blender-4.5.3-linux-x64
+      - name: Download Blender
+        if: steps.blender-cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/blender
+          for url in \
+            https://mirrors.ocf.berkeley.edu/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz \
+            https://mirrors.tuna.tsinghua.edu.cn/blender/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz \
+            https://download.blender.org/release/Blender4.5/blender-4.5.3-linux-x64.tar.xz; do
+            echo "trying $url"
+            if curl -fsSL --retry 3 --retry-delay 5 "$url" -o /tmp/blender.tar.xz; then break; fi
+          done
+          tar -xJf /tmp/blender.tar.xz -C ~/blender --strip-components=1
+      - name: Render segment ${{ matrix.seg }}
+        run: |
+          SEG=${{ matrix.seg }}
+          PER=$(( (TOTAL_FRAMES + 5) / 6 ))
+          A=$(( SEG * PER + 1 ))
+          B=$(( (SEG + 1) * PER ))
+          if [ $B -gt $TOTAL_FRAMES ]; then B=$TOTAL_FRAMES; fi
+          echo "frames $A-$B"
+          ~/blender/blender -b --python $CLIP/render_blender.py -- \
+            --out /tmp/seg --frames $A-$B
+          ls /tmp/seg | wc -l
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zha-seg-${{ matrix.seg }}
+          path: /tmp/seg
+          retention-days: 7
+
+  join:
+    if: inputs.mode == 'render'
+    needs: render-seg
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: zha-seg-*
+          path: /tmp/segs
+      - name: System libs
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - name: Composite captions, narration, music (loudnorm -14 LUFS)
+        run: |
+          mkdir -p /tmp/frames
+          for d in /tmp/segs/zha-seg-*; do cp "$d"/*.png /tmp/frames/; done
+          ls /tmp/frames | wc -l
+          ffmpeg -y -v error -i $CLIP/assets/audio/mix-raw.mp3 \
+            -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=-20.29:measured_TP=-3.21:measured_LRA=4.10:measured_thresh=-31.38:offset=1.27:linear=true" \
+            -ar 48000 /tmp/mix.wav
+          B=(0 3.97 6.52 9.19 12.10 14.62 17.07 19.36 21.68 24.40 27.64 31.04)
+          INPUTS=(-framerate 24 -i /tmp/frames/f%04d.png)
+          FILTER="[0:v]format=yuv420p[v0]"
+          for i in $(seq 0 10); do
+            INPUTS+=(-i $CLIP/assets/overlays/ov$(printf %02d $i).png)
+            FILTER+=";[v$i][$((i+1)):v]overlay=0:0:enable='between(t,${B[$i]},${B[$((i+1))]})'[v$((i+1))]"
+          done
+          ffmpeg -y -v error "${INPUTS[@]}" -i /tmp/mix.wav -filter_complex "$FILTER" \
+            -map "[v11]" -map 12:a -c:v libx264 -pix_fmt yuv420p -crf 19 -preset medium \
+            -r 24 -c:a aac -b:a 160k -t 31.04 -movflags +faststart /tmp/out.mp4
+          ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate \
+            -show_entries format=duration,size -of default=noprint_wrappers=1 /tmp/out.mp4
+          ffmpeg -i /tmp/out.mp4 -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | tail -14
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zha-pi-town-rules-v2
+          path: /tmp/out.mp4
+          retention-days: 30
