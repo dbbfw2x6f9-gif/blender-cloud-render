@@ -81,21 +81,21 @@ export function createAvatarKit(engine) {
     };
     const root = piv(name, [0, 0, 0], engine.SET);       // root = between the feet, on the floor
     root.scale.setScalar(o.scale);
-    const hips = piv(name + '_hips', [0, 0, 1.85 * S], root);
+    const hips = piv(name + '_hips', [0, 0, 2 * S], root);   // standard R6 body (周嘉 2027-01-02: v1 proportions, v3 head/face/hair kept)
     const P = { root, hips, scale: o.scale };
     for (const [sd, sx] of [['L', 1], ['R', -1]]) {        // L = character's left (+x when facing -y)
-      const lp = piv(name + '_leg_' + sd, [(sx * 1.08 * S) / 2, 0, 0], hips);
-      part(uvBlockGeo(1.08 * S - 0.002, 1.05 * S, 1.85 * S), leg, [0, 0, -0.925 * S], lp);
+      const lp = piv(name + '_leg_' + sd, [(sx * 1 * S) / 2, 0, 0], hips);
+      part(uvBlockGeo(1 * S - 0.002, 1 * S, 2 * S), leg, [0, 0, -1 * S], lp);          // leg 1x2x1 studs
       P['leg_' + sd] = lp;
     }
-    part(uvBlockGeo(2.2 * S, 1.1 * S, 1.9 * S), [side, side, back, front, side, side], [0, 0, 0.95 * S], hips);
-    const aw = 1.28 * S;                                          // R6 arm: full 1x1 stud cross-section, right angles
+    part(uvBlockGeo(2 * S, 1 * S, 2 * S), [side, side, back, front, side, side], [0, 0, 1 * S], hips);   // torso 2x2x1
+    const aw = 1 * S;                                             // R6 arm: full 1x1 stud cross-section, right angles
     for (const [sd, sx] of [['L', 1], ['R', -1]]) {        // shoulder pivot; arm hangs down -z
-      const sp = piv(name + '_arm_' + sd, [sx * (1.1 * S + aw / 2), 0, 1.42 * S], hips);
-      part(uvBlockGeo(aw - 0.002, 1.15 * S, 1.9 * S), [arm, arm, arm, arm, arm, skinM], [0, 0, -0.45 * S], sp);
+      const sp = piv(name + '_arm_' + sd, [sx * (1 * S + aw / 2), 0, 1.5 * S], hips);
+      part(uvBlockGeo(aw - 0.002, 1 * S, 2 * S), [arm, arm, arm, arm, arm, skinM], [0, 0, -0.5 * S], sp);   // arm 1x2x1
       P['arm_' + sd] = sp;
     }
-    const neck = piv(name + '_neck', [0, 0, 1.9 * S + 0.004], hips);
+    const neck = piv(name + '_neck', [0, 0, 2 * S + 0.004], hips);
     // Classic Roblox head: 0.75x torso width, 0.7x torso height, rounded corners (r ~12% of width),
     // chin softly tapered in the lower third (vertex taper, no extra geometry).
     const hw = 1.7 * S, hh = 1.45 * S, hd = 1.3 * S, hz = hh / 2, half = hw / 2;
