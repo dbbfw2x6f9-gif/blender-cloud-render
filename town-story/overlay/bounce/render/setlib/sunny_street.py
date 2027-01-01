@@ -42,13 +42,13 @@ def build(rng, lk):
     B.build()
 
     # buildings along the back of the sidewalk, fronts toward +y (camera side)
-    CB.spawn_asset("yunjing_cafe", loc=(-27.0, -17.5, 0.06), rot_z=math.pi, scale=S)
+    CB.spawn_asset("yunjing_cafe", loc=(-25.0, -17.5, 0.06), rot_z=math.pi, scale=S)
     CB.spawn_asset("yunjing_burger_shop", loc=(0.0, -17.5, 0.06), rot_z=math.pi, scale=S)
-    CB.spawn_asset("yunjing_central_bank", loc=(26.0, -18.5, 0.06), rot_z=math.pi, scale=S)
+    CB.spawn_asset("yunjing_central_bank", loc=(24.0, -18.5, 0.06), rot_z=math.pi, scale=S)
     # replica characters standing on the sidewalk, facing the camera
-    CB.spawn_asset("larp_blue_star_hero", loc=(-19.0, -6.5, 0.06), rot_z=math.pi - 0.14, scale=SC)
+    CB.spawn_asset("larp_blue_star_hero", loc=(-16.0, -6.5, 0.06), rot_z=math.pi - 0.14, scale=SC)
     CB.spawn_asset("tony_musk_mayor", loc=(-11.0, -7.0, 0.06), rot_z=math.pi + 0.10, scale=SC)
     CB.spawn_asset("orange_prisoner", loc=(11.0, -7.0, 0.06), rot_z=math.pi - 0.10, scale=SC)
     CB.spawn_asset("smalltown_sheriff", loc=(17.5, -6.5, 0.06), rot_z=math.pi + 0.14, scale=SC)
     # supercar parked on the road, nose toward -x
-    CB.spawn_asset("supercar_lamborghini", loc=(2.0, 8.5, 0.03), rot_z=-math.pi / 2, scale=S)
+    CB.spawn_asset("supercar_lamborghini", loc=(21.0, 8.5, 0.03), rot_z=-math.pi / 2, scale=S)
