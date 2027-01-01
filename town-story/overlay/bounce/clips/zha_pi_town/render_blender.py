@@ -171,6 +171,14 @@ def build_character(name):
         if o.parent is None:
             o.parent = hair_root
             o.matrix_parent_inverse = Matrix.Identity(4)
+    hair_meshes = [o for o in hair_objs if o.type == 'MESH']
+    if len(hair_meshes) > 1:
+        bpy.ops.object.select_all(action='DESELECT')
+        for o in hair_meshes:
+            o.select_set(True)
+        bpy.context.view_layer.objects.active = hair_meshes[0]
+        bpy.ops.object.join()
+        hair_objs = [hair_meshes[0]]
     hair_root.parent = empties['neck']
     hair_root.matrix_parent_inverse = empties['neck'].matrix_world.inverted()
     hair_root.matrix_world = empties['neck'].matrix_world.copy()
@@ -550,8 +558,12 @@ def main():
         scene.cycles.device = 'CPU'
         scene.cycles.use_denoising = False
     if args.engine != 'workbench':
-        scene.eevee.taa_render_samples = 16
+        scene.eevee.taa_render_samples = 8
         scene.eevee.use_shadows = True
+        scene.eevee.use_raytracing = False
+        scene.eevee.use_fast_gi = False
+        scene.eevee.shadow_ray_count = 1
+        scene.eevee.shadow_step_count = 4
     w, h = (int(v) for v in args.res.split('x'))
     scene.render.resolution_x = w; scene.render.resolution_y = h
     scene.render.resolution_percentage = 100
@@ -576,6 +588,26 @@ def main():
 
     props = build_set()
     chars = {n: build_character(n) for n in ('remy', 'mayor', 'gary')}
+    animated = {props['hero_lid'], props['shadow'], props['ring'], props['name_plate']}
+    animated.update(props['bubbles']); animated.update(props['hero_table'])
+    animated.update(props['hero_mug'].children_recursive)
+    animated.update(props['hanging_mug'].children_recursive)
+    by_mat = {}
+    for o in list(bpy.data.objects):
+        if o.type != 'MESH' or o in animated:
+            continue
+        if o.name.startswith(('remy_', 'mayor_', 'gary_')):
+            continue
+        key = o.data.materials[0].name if o.data.materials else ''
+        by_mat.setdefault(key, []).append(o)
+    for objs in by_mat.values():
+        if len(objs) > 1:
+            bpy.ops.object.select_all(action='DESELECT')
+            for o in objs:
+                o.select_set(True)
+            bpy.context.view_layer.objects.active = objs[0]
+            bpy.ops.object.join()
+    print('OBJECTS_AFTER_MERGE', len(bpy.data.objects))
     # hand mugs
     gary_mug = make_mug(0.95)
     gary_mug.parent = chars['gary']['joints']['wristR']
