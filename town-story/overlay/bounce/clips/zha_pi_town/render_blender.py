@@ -241,8 +241,10 @@ def build_set():
     box('door_frame', (0, 10.82, 2.8), (3.1, 0.3, 5.6), frame)
     box('door', (0, 10.7, 2.6), (2.6, 0.16, 5.2), mat('door', '#54331a', 0.9))
     box('door_win', (0, 10.6, 3.9), (1.5, 0.1, 1.7), win)
-    sign = box('sign', (0, 10.55, 9.7), (11.5, 0.4, 2.9),
-               mat('sign', '#ffffff', 0.7, tex='scene/sign.jpg', emit='#ff9a2e', emit_strength=0.35))
+    box('sign_back', (0, 10.62, 9.7), (11.5, 0.35, 2.9), mat('sign_back', '#3d2410', 0.85))
+    plane('sign', (0, 10.42, 9.7), (11.5, 2.9),
+          mat('sign', '#ffffff', 0.7, tex='scene/sign.jpg', emit='#ff9a2e', emit_strength=0.5),
+          rot=(math.radians(90), 0, 0))
     # side buildings
     for i, col in enumerate(['#5e4a63', '#6e5540', '#46536e', '#71584a']):
         sx = 1 if i % 2 else -1
@@ -483,7 +485,7 @@ def char_state(name, t):
 
 # camera shots per segment: (from_pos, to_pos, from_look, to_look)
 SHOTS = [
-    ((-3.4, -15.5, 5.4), (-1.6, -13.8, 5.0), (0.2, 2.6, 3.2), (0.2, 1.6, 3.1)),
+    ((-3.0, -13.2, 5.2), (-1.4, -11.8, 4.9), (0.2, 2.4, 3.3), (0.2, 1.4, 3.2)),
     ((-5.6, -11.5, 5.0), (-4.6, -10.2, 4.7), (0.0, 0.8, 3.1), (0.1, 0.8, 3.0)),
     ((-3.4, -11.0, 6.0), (-2.6, -9.6, 5.6), (0.3, -0.2, 3.6), (0.4, -0.2, 3.7)),
     ((5.8, -12.5, 5.4), (4.9, -11.2, 5.1), (-2.0, 2.2, 3.2), (-2.4, 2.6, 3.1)),
