@@ -117,16 +117,16 @@ export function hoodieFront({ color = '#EE5A04', cord = '#F4F4F2', badge = 'none
   stroke(x, shade(color, -0.18), 0.022 * W, (p) => p.ellipse(W / 2, -0.02 * H, 0.21 * W, 0.12 * H, 0, 0, Math.PI));
   // hood strings
   for (const s of [-1, 1]) {
-    const x0 = W / 2 + s * 0.07 * W;
-    const path = (p) => { p.moveTo(x0, 0.07 * H); p.bezierCurveTo(x0 + s * 0.006 * W, 0.2 * H, x0 - s * 0.012 * W, 0.3 * H, x0 + s * 0.004 * W, 0.4 * H); };
-    stroke(x, 'rgba(0,0,0,0.3)', 0.03 * W, path);
-    stroke(x, cord, 0.02 * W, path);
-    fill(x, '#9AA0A6', (p) => p.roundRect(x0 + s * 0.004 * W - 0.012 * W, 0.395 * H, 0.024 * W, 0.04 * H, 0.008 * W));
+    const x0 = W / 2 + s * 0.085 * W;
+    const path = (p) => { p.moveTo(x0, 0.06 * H); p.lineTo(x0, 0.5 * H); };
+    stroke(x, 'rgba(0,0,0,0.25)', 0.042 * W, path);
+    stroke(x, cord, 0.032 * W, path);
+    fill(x, '#9AA0A6', (p) => p.roundRect(x0 - 0.016 * W, 0.5 * H, 0.032 * W, 0.045 * H, 0.008 * W));
   }
   if (badge === 'moon') {   // yellow crescent printed straight on the chest (R6 reference hoodie)
-    x.save(); x.translate(0.3 * W, 0.34 * H); x.rotate(0.5);
-    fill(x, badgeColor || '#FFD91A', (p) => p.arc(0, 0, 0.085 * W, 0, Math.PI * 2));
-    fill(x, color, (p) => p.arc(0.045 * W, -0.02 * W, 0.072 * W, 0, Math.PI * 2));
+    x.save(); x.translate(0.235 * W, 0.4 * H); x.rotate(0.45);
+    fill(x, badgeColor || '#FFD91A', (p) => p.arc(0, 0, 0.115 * W, 0, Math.PI * 2));
+    fill(x, color, (p) => p.arc(0.062 * W, -0.026 * W, 0.098 * W, 0, Math.PI * 2));
     x.restore();
   }
   else if (badge && badge !== 'none' && !badge.startsWith('#')) patch(x, badge, 0.74 * W, 0.32 * H, 0.075 * W, badgeColor || shade(color, -0.3), shade(color, 0.3));
@@ -135,9 +135,9 @@ export function hoodieFront({ color = '#EE5A04', cord = '#F4F4F2', badge = 'none
   const pocket = (p) => { p.moveTo(0.25 * W, 0.62 * H); p.lineTo(0.75 * W, 0.62 * H); p.lineTo(0.84 * W, 0.79 * H);
     p.lineTo(0.84 * W, 0.91 * H); p.lineTo(0.16 * W, 0.91 * H); p.lineTo(0.16 * W, 0.79 * H); p.closePath(); };
   x.save(); x.shadowColor = 'rgba(0,0,0,0.25)'; x.shadowBlur = 0.02 * W; x.shadowOffsetY = 0.006 * W;
-  fill(x, shade(color, -0.04), pocket); x.restore();
-  stroke(x, shade(color, -0.3), 0.006 * W, pocket);
-  stroke(x, shade(color, -0.42), 0.018 * W, (p) => { p.moveTo(0.25 * W, 0.62 * H); p.lineTo(0.16 * W, 0.79 * H); p.moveTo(0.75 * W, 0.62 * H); p.lineTo(0.84 * W, 0.79 * H); });
+  fill(x, shade(color, -0.015), pocket); x.restore();
+  stroke(x, shade(color, -0.1), 0.005 * W, pocket);
+  stroke(x, shade(color, -0.14), 0.01 * W, (p) => { p.moveTo(0.25 * W, 0.62 * H); p.lineTo(0.16 * W, 0.79 * H); p.moveTo(0.75 * W, 0.62 * H); p.lineTo(0.84 * W, 0.79 * H); });
   stroke(x, shade(color, -0.25), 0.004 * W, (p) => { p.moveTo(0.27 * W, 0.64 * H); p.lineTo(0.73 * W, 0.64 * H); }, [0.012 * W, 0.009 * W]);
   ribbing(x, 0, 0.93 * H, W, 0.07 * H, color, W);
   return c;
@@ -199,7 +199,7 @@ export function jeansSneakers({ denim = '#355C99', shoe = '#F6F6F4', stripe = '#
     stroke(x, r() < 0.5 ? 'rgba(255,255,255,0.13)' : 'rgba(0,0,0,0.12)', 0.012 * h,
       (p) => { p.moveTo(x0, y); p.quadraticCurveTo(x0 + len / 2, y + 0.012 * h * (r() - 0.5) * 2, x0 + len, y); });
   }
-  for (const sx of [0.07, 0.93]) stroke(x, '#E0A24A', 0.005 * w, (p) => { p.moveTo(sx * w, 0); p.lineTo(sx * w, hem); }, [0.018 * w, 0.012 * w]);
+  for (const sx of [0.07, 0.93]) stroke(x, 'rgba(255,255,255,0.10)', 0.005 * w, (p) => { p.moveTo(sx * w, 0); p.lineTo(sx * w, hem); }, [0.018 * w, 0.012 * w]);
   x.restore();
   vignette(x, w, hem, 0.12);
   grain(x, w, h, 10, seed);
@@ -211,9 +211,9 @@ export function jeansSneakers({ denim = '#355C99', shoe = '#F6F6F4', stripe = '#
   fill(x, '#FFFFFF', (p) => p.roundRect(0.3 * w, hem - 0.005 * h, 0.4 * w, 0.06 * h, 0.03 * w));      // tongue
   for (let i = 0; i < 4; i++) {                                                                      // laces
     const y = hem + 0.012 * h + i * 0.022 * h;
-    stroke(x, '#B9BEC4', 0.022 * w, (p) => { p.moveTo(0.32 * w, y); p.lineTo(0.68 * w, y + 0.014 * h); p.moveTo(0.68 * w, y); p.lineTo(0.32 * w, y + 0.014 * h); });
+    stroke(x, 'rgba(150,158,166,0.55)', 0.018 * w, (p) => { p.moveTo(0.32 * w, y); p.lineTo(0.68 * w, y + 0.014 * h); p.moveTo(0.68 * w, y); p.lineTo(0.32 * w, y + 0.014 * h); });
     stroke(x, '#FFFFFF', 0.012 * w, (p) => { p.moveTo(0.32 * w, y); p.lineTo(0.68 * w, y + 0.014 * h); p.moveTo(0.68 * w, y); p.lineTo(0.32 * w, y + 0.014 * h); });
-    for (const ex of [0.3, 0.7]) fill(x, '#55595E', (p) => p.arc(ex * w, y + 0.007 * h, 0.014 * w, 0, Math.PI * 2));
+    
   }
   x.fillStyle = '#FFFFFF'; x.fillRect(0, 0.93 * h, w, 0.07 * h);                                     // sole
   x.fillStyle = stripe; x.fillRect(0, 0.945 * h, w, 0.016 * h);
@@ -235,9 +235,9 @@ export function faceSheet({ ink = '#141414', mouth = '#4A1020', tongue = '#FF6F8
   wrinkles = false } = {}) {
   const cw = cell, ch = Math.round(cell / 0.884);
   const [c, x] = mk(cw * 4, ch * 2);
-  const L = 0.04;                                               // line width
-  const BY = 0.0, MY = 0.03, EY = 0.035;                        // brow / mouth / eye offsets (cell widths)
-  const BW = { normal: 1.45, thick: 2.3, thin: 0.85, flat: 1.45 }[brows] || 1.45;
+  const L = 0.017;                                              // line width (thin sticker lines, reference)
+  const BY = 0.0, MY = 0.0, EY = 0.0;                           // brow / mouth / eye offsets (cell widths)
+  const BW = { normal: 1.35, thick: 2.0, thin: 0.8, flat: 1.35 }[brows] || 1.0;
   const gx = (cx) => cx + (cx < 0.5 ? -eyeGap : eyeGap);
   const brow = (x0, y0, xm, ym, x1, y1, wdt = L) => {
     if (brows === 'none') return;
@@ -246,87 +246,90 @@ export function faceSheet({ ink = '#141414', mouth = '#4A1020', tongue = '#FF6F8
   };
   const mouthLine = (fn) => { x.save(); x.translate(0, MY); stroke(x, ink, L, fn); x.restore(); };
   const SHAPE = { oval: [1, 1], round: [1.12, 0.9], wide: [1.3, 0.85], narrow: [1.1, 0.55], dot: [0.45, 0.32] }[eyes] || [1, 1];
-  const eye = (cx, cy, rx, ry, look = [0, 0], hi = true) => {
-    rx *= 1.3 * SHAPE[0] * eyeSize; ry *= 1.3 * SHAPE[1] * eyeSize; cy += EY; cx = gx(cx);
+  const eye = (cx, cy, rx = 0.037, ry = 0.06, look = [0, 0], hi = true, under = false) => {
+    rx *= SHAPE[0] * eyeSize; ry *= SHAPE[1] * eyeSize; cy += EY; cx = gx(cx);
     fill(x, ink, (p) => p.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2));
+    if (under) stroke(x, ink, L * 0.8, (p) => { p.moveTo(cx - rx * 0.95, cy + ry + 0.028); p.quadraticCurveTo(cx, cy + ry + 0.052, cx + rx * 0.95, cy + ry + 0.028); });
     if (lashes && hi) {                                       // three little lashes on the outer top of each eye
       const out = cx < 0.5 ? -1 : 1;
       for (let k = 0; k < 3; k++) {
         const a = -Math.PI / 2 + out * (0.55 + k * 0.32), px = cx + Math.cos(a) * rx, py = cy + Math.sin(a) * ry;
-        stroke(x, ink, L * 0.7, (p) => { p.moveTo(px, py); p.lineTo(px + Math.cos(a) * 0.045, py + Math.sin(a) * 0.045); });
+        stroke(x, ink, L * 0.7, (p) => { p.moveTo(px, py); p.lineTo(px + Math.cos(a) * 0.03, py + Math.sin(a) * 0.03); });
       }
     }
     // R6 sticker face: plain solid black oval eyes, no anime highlights (周嘉 2027-01-02 reference)
   };
-  const openMouth = (path, tongueY, tongueRx = 0.1) => {
+  const openMouth = (path, tongueY, tongueRx = 0.07) => {
     x.save(); x.translate(0, MY); fill(x, mouth, path); x.beginPath(); path(x); x.clip();
-    fill(x, tongue, (p) => p.ellipse(0.5, tongueY, tongueRx, 0.07, 0, 0, Math.PI * 2)); x.restore();
+    fill(x, tongue, (p) => p.ellipse(0.5, tongueY, tongueRx, 0.045, 0, 0, Math.PI * 2)); x.restore();
     x.save(); x.translate(0, MY); stroke(x, ink, L * 0.85, path); x.restore();
   };
+  // Compact feature layout (reference): brows y~0.30, eyes cx 0.405/0.595 cy 0.45 (small narrow ovals,
+  // ~6% of head width), mouth centred y 0.66..0.90. Features sit centre-low with tight spacing.
   const E = [
-    () => { brow(0.15, 0.33, 0.27, 0.26, 0.39, 0.32); brow(0.61, 0.32, 0.73, 0.26, 0.85, 0.33);
-      eye(0.31, 0.6, 0.075, 0.115); eye(0.69, 0.6, 0.075, 0.115);
-      mouthLine((p) => { p.moveTo(0.33, 0.86); p.quadraticCurveTo(0.5, 1.0, 0.67, 0.86); }); },
-    () => { brow(0.14, 0.27, 0.27, 0.17, 0.4, 0.25); brow(0.6, 0.25, 0.73, 0.17, 0.86, 0.27);
-      eye(0.31, 0.58, 0.075, 0.115); eye(0.69, 0.58, 0.075, 0.115);
-      // wide D-shaped open mouth, solid black with a white teeth line (reference shocked face)
+    () => { brow(0.345, 0.315, 0.405, 0.285, 0.465, 0.31); brow(0.535, 0.31, 0.595, 0.285, 0.655, 0.315);
+      eye(0.405, 0.45); eye(0.595, 0.45);
+      mouthLine((p) => { p.moveTo(0.415, 0.72); p.quadraticCurveTo(0.5, 0.815, 0.585, 0.72); }); },
+    () => { brow(0.34, 0.30, 0.405, 0.262, 0.47, 0.295); brow(0.53, 0.295, 0.595, 0.262, 0.66, 0.30);
+      eye(0.405, 0.45, 0.037, 0.062, [0, 0], true, true); eye(0.595, 0.45, 0.037, 0.062, [0, 0], true, true);
+      // big D-shaped open mouth, solid black, white teeth line at the bottom (reference shocked face):
+      // width ~22% of head width, height ~18% of head height
       x.save(); x.translate(0, MY);
-      fill(x, '#0A0A0A', (p) => { p.moveTo(0.37, 1.02); p.lineTo(0.63, 1.02); p.bezierCurveTo(0.63, 0.86, 0.57, 0.78, 0.5, 0.78); p.bezierCurveTo(0.43, 0.78, 0.37, 0.86, 0.37, 1.02); p.closePath(); });
-      fill(x, '#FFFFFF', (p) => p.rect(0.395, 0.985, 0.21, 0.022));
+      fill(x, '#0A0A0A', (p) => { p.moveTo(0.355, 0.895); p.lineTo(0.645, 0.895); p.bezierCurveTo(0.645, 0.745, 0.58, 0.672, 0.5, 0.672); p.bezierCurveTo(0.42, 0.672, 0.355, 0.745, 0.355, 0.895); p.closePath(); });
+      fill(x, '#FFFFFF', (p) => p.rect(0.378, 0.858, 0.244, 0.021));
       x.restore(); },
-    () => { brow(0.16, 0.35, 0.28, 0.32, 0.4, 0.34, L * 1.1); brow(0.6, 0.31, 0.72, 0.22, 0.86, 0.26, L * 1.1);
-      eye(0.31, 0.6, 0.07, 0.105, [0.02, 0]); eye(0.69, 0.6, 0.07, 0.105, [0.02, 0]);
-      mouthLine((p) => { p.moveTo(0.3, 0.91); p.quadraticCurveTo(0.56, 0.99, 0.75, 0.86); p.moveTo(0.72, 0.83); p.lineTo(0.78, 0.88); }); },
-    () => { brow(0.14, 0.35, 0.28, 0.28, 0.4, 0.25); brow(0.6, 0.25, 0.72, 0.28, 0.86, 0.35);
-      eye(0.31, 0.62, 0.068, 0.1, [-0.01, 0.02]); eye(0.69, 0.62, 0.068, 0.1, [-0.01, 0.02]);
-      mouthLine((p) => { p.moveTo(0.36, 0.96); p.quadraticCurveTo(0.5, 0.84, 0.64, 0.96); }); },
-    () => { brow(0.15, 0.36, 0.27, 0.3, 0.39, 0.35); brow(0.61, 0.35, 0.73, 0.3, 0.85, 0.36);
-      stroke(x, ink, L, (p) => { p.moveTo(0.18, 0.6); p.quadraticCurveTo(0.3, 0.7, 0.42, 0.6); p.moveTo(0.58, 0.6); p.quadraticCurveTo(0.7, 0.7, 0.82, 0.6); });
-      mouthLine((p) => { p.moveTo(0.41, 0.93); p.quadraticCurveTo(0.5, 0.99, 0.59, 0.93); }); },
-    () => { brow(0.14, 0.28, 0.27, 0.2, 0.4, 0.27); brow(0.6, 0.27, 0.73, 0.2, 0.86, 0.28);
-      stroke(x, ink, L, (p) => { p.moveTo(0.18, 0.6); p.quadraticCurveTo(0.3, 0.48, 0.42, 0.6); p.moveTo(0.58, 0.6); p.quadraticCurveTo(0.7, 0.48, 0.82, 0.6); });
-      openMouth((p) => { p.moveTo(0.29, 0.8); p.lineTo(0.71, 0.8); p.bezierCurveTo(0.7, 0.98, 0.6, 1.06, 0.5, 1.06); p.bezierCurveTo(0.4, 1.06, 0.3, 0.98, 0.29, 0.8); p.closePath(); }, 1.02, 0.13); },
-    () => { brow(0.14, 0.28, 0.28, 0.3, 0.42, 0.37, L * 1.25); brow(0.58, 0.37, 0.72, 0.3, 0.86, 0.28, L * 1.25);
-      for (const [cx, s] of [[0.31, 1], [0.69, -1]]) {         // eyes half covered by slanted lids
-        x.save(); x.beginPath(); const q = gx(cx); x.moveTo(q - 0.12, 0.53 - s * 0.03); x.lineTo(q + 0.12, 0.53 + s * 0.03); x.lineTo(q + 0.12, 0.8); x.lineTo(q - 0.12, 0.8); x.clip();
-        eye(cx, 0.62, 0.075, 0.1, [0.005, 0.03]); x.restore();
-        stroke(x, ink, L * 0.9, (p) => { p.moveTo(gx(cx) - 0.085, 0.53 - s * 0.03); p.lineTo(gx(cx) + 0.085, 0.53 + s * 0.03); });
+    () => { brow(0.345, 0.325, 0.405, 0.305, 0.465, 0.32); brow(0.535, 0.295, 0.595, 0.26, 0.66, 0.285);
+      eye(0.405, 0.45, 0.035, 0.056); eye(0.595, 0.45, 0.035, 0.056);
+      mouthLine((p) => { p.moveTo(0.405, 0.76); p.quadraticCurveTo(0.53, 0.82, 0.625, 0.71); }); },
+    () => { brow(0.34, 0.30, 0.405, 0.275, 0.465, 0.27); brow(0.535, 0.27, 0.595, 0.275, 0.66, 0.30);
+      eye(0.405, 0.465, 0.034, 0.054); eye(0.595, 0.465, 0.034, 0.054);
+      mouthLine((p) => { p.moveTo(0.43, 0.8); p.quadraticCurveTo(0.5, 0.725, 0.57, 0.8); }); },
+    () => { brow(0.345, 0.325, 0.405, 0.3, 0.465, 0.32); brow(0.535, 0.32, 0.595, 0.3, 0.655, 0.325);
+      stroke(x, ink, L, (p) => { p.moveTo(0.36, 0.455); p.quadraticCurveTo(0.405, 0.505, 0.45, 0.455); p.moveTo(0.55, 0.455); p.quadraticCurveTo(0.595, 0.505, 0.64, 0.455); });
+      mouthLine((p) => { p.moveTo(0.455, 0.765); p.quadraticCurveTo(0.5, 0.805, 0.545, 0.765); }); },
+    () => { brow(0.34, 0.295, 0.405, 0.265, 0.47, 0.29); brow(0.53, 0.29, 0.595, 0.265, 0.66, 0.295);
+      stroke(x, ink, L * 1.1, (p) => { p.moveTo(0.36, 0.465); p.quadraticCurveTo(0.405, 0.405, 0.45, 0.465); p.moveTo(0.55, 0.465); p.quadraticCurveTo(0.595, 0.405, 0.64, 0.465); });
+      openMouth((p) => { p.moveTo(0.39, 0.68); p.lineTo(0.61, 0.68); p.bezierCurveTo(0.605, 0.82, 0.56, 0.885, 0.5, 0.885); p.bezierCurveTo(0.44, 0.885, 0.395, 0.82, 0.39, 0.68); p.closePath(); }, 0.855, 0.075); },
+    () => { brow(0.34, 0.285, 0.405, 0.31, 0.47, 0.345, L * 1.2); brow(0.53, 0.345, 0.595, 0.31, 0.66, 0.285, L * 1.2);
+      for (const [cx, sg] of [[0.405, 1], [0.595, -1]]) {    // eyes half covered by slanted lids
+        x.save(); x.beginPath(); const q = gx(cx); x.moveTo(q - 0.06, 0.425 - sg * 0.018); x.lineTo(q + 0.06, 0.425 + sg * 0.018); x.lineTo(q + 0.06, 0.56); x.lineTo(q - 0.06, 0.56); x.clip();
+        eye(cx, 0.465, 0.036, 0.056); x.restore();
+        stroke(x, ink, L, (p) => { p.moveTo(gx(cx) - 0.05, 0.425 - sg * 0.018); p.lineTo(gx(cx) + 0.05, 0.425 + sg * 0.018); });
       }
-      openMouth((p) => { p.moveTo(0.3, 0.84); p.quadraticCurveTo(0.52, 0.86, 0.74, 0.8); p.bezierCurveTo(0.7, 0.98, 0.58, 1.03, 0.5, 1.03); p.bezierCurveTo(0.4, 1.03, 0.31, 0.96, 0.3, 0.84); p.closePath(); }, 1.0, 0.12); },
-    () => { brow(0.14, 0.3, 0.27, 0.2, 0.41, 0.2); brow(0.59, 0.2, 0.73, 0.2, 0.86, 0.3);
-      eye(0.31, 0.6, 0.1, 0.12, [0, 0], false); eye(0.69, 0.6, 0.1, 0.12, [0, 0], false);
-      if (eyes !== 'dot') for (const cx of [0.31, 0.69]) fill(x, '#FFFFFF', (p) => p.arc(gx(cx) + 0.02, 0.56 + EY, 0.02 * eyeSize, 0, Math.PI * 2));
-      openMouth((p) => { p.moveTo(0.27, 0.9); p.bezierCurveTo(0.33, 0.8, 0.4, 0.86, 0.45, 0.82); p.bezierCurveTo(0.5, 0.79, 0.55, 0.84, 0.6, 0.81);
-        p.bezierCurveTo(0.66, 0.78, 0.71, 0.84, 0.73, 0.9); p.bezierCurveTo(0.72, 1.02, 0.62, 1.01, 0.5, 1.02); p.bezierCurveTo(0.38, 1.03, 0.28, 1.02, 0.27, 0.9); p.closePath(); }, 1.03, 0.15); },
+      openMouth((p) => { p.moveTo(0.395, 0.71); p.quadraticCurveTo(0.52, 0.72, 0.625, 0.685); p.bezierCurveTo(0.605, 0.83, 0.555, 0.87, 0.5, 0.87); p.bezierCurveTo(0.445, 0.87, 0.4, 0.82, 0.395, 0.71); p.closePath(); }, 0.845, 0.07); },
+    () => { brow(0.34, 0.29, 0.405, 0.255, 0.47, 0.26); brow(0.53, 0.26, 0.595, 0.255, 0.66, 0.29);
+      eye(0.405, 0.45, 0.042, 0.066, [0, 0], false, true); eye(0.595, 0.45, 0.042, 0.066, [0, 0], false, true);
+      openMouth((p) => { p.moveTo(0.385, 0.765); p.bezierCurveTo(0.42, 0.7, 0.46, 0.74, 0.5, 0.715); p.bezierCurveTo(0.54, 0.7, 0.58, 0.74, 0.615, 0.765);
+        p.bezierCurveTo(0.61, 0.855, 0.56, 0.85, 0.5, 0.855); p.bezierCurveTo(0.44, 0.85, 0.39, 0.855, 0.385, 0.765); p.closePath(); }, 0.84, 0.08); },
   ];
   const extras = () => {                                         // the same on all 8 expressions
-    if (blush) for (const bx of [0.17, 0.83]) fill(x, typeof blush === 'string' ? blush : 'rgba(255,110,130,0.35)', (p) => p.ellipse(bx, 0.84, 0.08, 0.045, 0, 0, 7));
+    if (blush) for (const bx of [0.27, 0.73]) fill(x, typeof blush === 'string' ? blush : 'rgba(255,110,130,0.35)', (p) => p.ellipse(bx, 0.64, 0.055, 0.032, 0, 0, 7));
     if (freckles) for (const sx of [-1, 1]) for (const [dx, dy] of [[0, 0], [0.04, 0.025], [-0.035, 0.03], [0.015, 0.06]])
-      fill(x, 'rgba(120,60,30,0.55)', (p) => p.arc(0.5 + sx * (0.3 + dx), 0.8 + dy, 0.011, 0, 7));
+      fill(x, 'rgba(120,60,30,0.55)', (p) => p.arc(0.5 + sx * (0.17 + dx), 0.6 + dy, 0.008, 0, 7));
     if (wrinkles) {
       for (const sx of [-1, 1]) {
-        const ex = 0.5 + sx * (0.31 + eyeGap) + sx * 0.14;
-        stroke(x, 'rgba(20,20,20,0.55)', L * 0.45, (p) => { p.moveTo(ex, 0.6); p.lineTo(ex + sx * 0.05, 0.57); p.moveTo(ex, 0.64); p.lineTo(ex + sx * 0.05, 0.66); });
-        stroke(x, 'rgba(20,20,20,0.45)', L * 0.45, (p) => { p.moveTo(0.5 + sx * 0.2, 0.82); p.quadraticCurveTo(0.5 + sx * 0.23, 0.9, 0.5 + sx * 0.2, 0.97); });
+        const ex = 0.5 + sx * (0.095 + eyeGap) + sx * 0.075;
+        stroke(x, 'rgba(20,20,20,0.55)', L * 0.45, (p) => { p.moveTo(ex, 0.44); p.lineTo(ex + sx * 0.035, 0.42); p.moveTo(ex, 0.475); p.lineTo(ex + sx * 0.035, 0.49); });
+        stroke(x, 'rgba(20,20,20,0.45)', L * 0.45, (p) => { p.moveTo(0.5 + sx * 0.13, 0.66); p.quadraticCurveTo(0.5 + sx * 0.15, 0.73, 0.5 + sx * 0.13, 0.79); });
       }
     }
     if (mustache !== 'none') {
-      const my = 0.835;
-      if (mustache === 'thin') stroke(x, ink, L * 0.8, (p) => { p.moveTo(0.36, my + 0.015); p.quadraticCurveTo(0.5, my - 0.03, 0.64, my + 0.015); });
-      if (mustache === 'bushy') for (const sx of [-1, 1]) fill(x, ink, (p) => p.ellipse(0.5 + sx * 0.075, my, 0.09, 0.04, sx * -0.2, 0, 7));
+      const my = 0.655;
+      if (mustache === 'thin') stroke(x, ink, L * 0.8, (p) => { p.moveTo(0.41, my + 0.01); p.quadraticCurveTo(0.5, my - 0.02, 0.59, my + 0.01); });
+      if (mustache === 'bushy') for (const sx of [-1, 1]) fill(x, ink, (p) => p.ellipse(0.5 + sx * 0.05, my, 0.06, 0.028, sx * -0.2, 0, 7));
       if (mustache === 'handlebar') for (const sx of [-1, 1]) {
-        fill(x, ink, (p) => p.ellipse(0.5 + sx * 0.07, my, 0.075, 0.03, 0, 0, 7));
-        stroke(x, ink, L * 0.9, (p) => { p.moveTo(0.5 + sx * 0.13, my); p.quadraticCurveTo(0.5 + sx * 0.2, my + 0.01, 0.5 + sx * 0.2, my - 0.05); });
+        fill(x, ink, (p) => p.ellipse(0.5 + sx * 0.048, my, 0.052, 0.022, 0, 0, 7));
+        stroke(x, ink, L * 0.9, (p) => { p.moveTo(0.5 + sx * 0.09, my); p.quadraticCurveTo(0.5 + sx * 0.14, my + 0.008, 0.5 + sx * 0.14, my - 0.035); });
       }
     }
     if (glasses !== 'none') {
-      const r = 0.135 * Math.max(0.9, eyeSize);
-      for (const cx0 of [0.31, 0.69]) {
-        const cx = gx(cx0), cy = 0.6 + EY;
+      const r = 0.085 * Math.max(0.9, eyeSize);
+      for (const cx0 of [0.405, 0.595]) {
+        const cx = gx(cx0), cy = 0.45 + EY;
         if (glasses === 'round') stroke(x, ink, L * 0.7, (p) => p.arc(cx, cy, r, 0, 7));
         else stroke(x, ink, L * 0.7, (p) => p.roundRect(cx - r * 1.05, cy - r * 0.85, r * 2.1, r * 1.7, 0.03));
       }
-      stroke(x, ink, L * 0.7, (p) => { p.moveTo(gx(0.31) + r, 0.6 + EY - 0.02); p.quadraticCurveTo(0.5, 0.6 + EY - 0.05, gx(0.69) - r, 0.6 + EY - 0.02); });
+      stroke(x, ink, L * 0.7, (p) => { p.moveTo(gx(0.405) + r, 0.45 + EY - 0.015); p.quadraticCurveTo(0.5, 0.45 + EY - 0.035, gx(0.595) - r, 0.45 + EY - 0.015); });
     }
   };
   E.forEach((draw, i) => {
