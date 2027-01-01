@@ -257,7 +257,7 @@
      0
     ],
     "nora": [
-     -14,
+     -11,
      -3,
      0
     ],
@@ -310,19 +310,17 @@
    "shots": [
     {
      "at": 0,
-     "on": "leo",
+     "on": "nora",
      "size": "wide",
      "height": "chest",
-     "az": 0,
-     "follow": true
+     "az": 0
     },
     {
      "at": "w9",
-     "on": "leo",
+     "on": "nora",
      "size": "wide",
      "height": "chest",
-     "az": 0,
-     "follow": true
+     "az": 0
     }
    ],
    "signs": [
@@ -363,8 +361,8 @@
      0
     ],
     "jax": [
-     19,
-     0,
+     30,
+     -4,
      0
     ]
    },
@@ -377,15 +375,6 @@
       8
      ],
      "at": "w7"
-    },
-    {
-     "who": "jax",
-     "do": "point",
-     "xy": [
-      21,
-      8
-     ],
-     "at": "w8"
     },
     {
      "who": "leo",
@@ -403,7 +392,7 @@
    "shots": [
     {
      "at": 0,
-     "on": "jax",
+     "on": "leo",
      "size": "wide",
      "height": "chest",
      "az": 0
