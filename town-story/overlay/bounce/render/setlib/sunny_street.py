@@ -51,4 +51,4 @@ def build(rng, lk):
     CB.spawn_asset("orange_prisoner", loc=(11.0, -7.0, 0.06), rot_z=math.pi - 0.10, scale=SC)
     CB.spawn_asset("smalltown_sheriff", loc=(17.5, -6.5, 0.06), rot_z=math.pi + 0.14, scale=SC)
     # supercar parked on the road, nose toward -x
-    CB.spawn_asset("supercar_lamborghini", loc=(21.0, 8.5, 0.03), rot_z=-math.pi / 2, scale=S)
+    CB.spawn_asset("supercar_lamborghini", loc=(26.0, 8.5, 0.03), rot_z=-math.pi / 2, scale=S)
