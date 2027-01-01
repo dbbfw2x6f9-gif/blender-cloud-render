@@ -147,6 +147,10 @@ def main():
     ap.add_argument('--cpu-blur', type=int, default=1, help='motion blur samples on the CPU fallback (GPU uses the scene\'s 5); '
                     '1 = about 5x faster on SwiftShader')
     ap.add_argument('--query', default='', help='extra URL query for the scene page, e.g. "look=flat&scale=0.5" (local deployment patch)')
+    ap.add_argument('--frames-only', action='store_true', help='render frames only, skip encode (parallel shard)')
+    ap.add_argument('--encode-only', action='store_true', help='skip browser, encode existing frames in three/frames (merge job)')
+    ap.add_argument('--frame-ext', default='png', help='frame file extension for --encode-only')
+    ap.add_argument('--fps', type=float, default=24, help='fps for --encode-only')
     a = ap.parse_args()
 
     three = os.path.abspath(a.three)
@@ -158,65 +162,75 @@ def main():
             if f.startswith('f_') and f.endswith('.png'):
                 os.remove(os.path.join(frames, f))
 
-    spec = importlib.util.spec_from_file_location('project_serve', os.path.join(three, 'serve.py'))
-    serve_mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(serve_mod)                           # its argument parsing runs only under __main__
-    state = {'gpu_mode': a.gpu}
-    srv, state = serve_mod.serve(a.port, frames, state, quiet=True)
-    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    if a.encode_only:
+        import glob as _glob
+        idx = sorted(int(os.path.basename(f)[2:-4]) for f in _glob.glob(os.path.join(frames, 'f_*.%s' % a.frame_ext)))
+        assert idx and idx == list(range(1, len(idx) + 1)), 'frames not contiguous from 1: %s...' % idx[:5]
+        first, last, fps, count = 1, len(idx), a.fps, len(idx)
+        t0 = time.time(); t_frames = 0; used = 'encode-only (parallel shards)'; st = {'renderer': 'shards'}
+    else:
+      spec = importlib.util.spec_from_file_location('project_serve', os.path.join(three, 'serve.py'))
+      serve_mod = importlib.util.module_from_spec(spec)
+      spec.loader.exec_module(serve_mod)                           # its argument parsing runs only under __main__
+      state = {'gpu_mode': a.gpu}
+      srv, state = serve_mod.serve(a.port, frames, state, quiet=True)
+      threading.Thread(target=srv.serve_forever, daemon=True).start()
 
-    browser = find_browser(a.browser)
-    sub = os.path.basename(three)
-    url = 'http://127.0.0.1:%d/%s/index.html?scene=%s&export=%s' % (a.port, sub, a.scene, a.frames)
-    print('browser:', browser, flush=True)
-    t0 = time.time()
-    attempts = [True, False] if a.gpu == 'auto' else [a.gpu == 'on']
-    used, res, info = None, None, None
-    base = url.rsplit('&export=', 1)[0]
-    for gpu in attempts:
-        print('rendering on the %s...' % ('GPU' if gpu else 'CPU (SwiftShader, slower)'), flush=True)
-        frames_arg, resumes = a.frames, (99 if 'outfps' in a.query else 0)  # outfps resampling: no mid-range resume
-        while True:
-            u = base + '&export=' + frames_arg + ('' if gpu else '&mb=%d' % a.cpu_blur) + (('&' + a.query) if a.query else '')
-            res = run_browser(browser, u, gpu, state, stall_s=120 if gpu else 900)
-            st = state.get('status') or {}
-            if st.get('renderer') and info is None:
-                info = dict(st)                                    # first, last, fps, renderer of the whole range
-            got = state.get('last')
-            # a failure after frames arrived (dropped connection, lost context) resumes from the next frame
-            # in the same mode; only a renderer that never started is a reason to change mode
-            if res != 'done' and got and info and got < info['last'] and resumes < 3:
-                resumes += 1
-                frames_arg = '%d-%d' % (got + 1, info['last'])
-                print('  stopped at frame %d (%s): resuming from %d' % (got, res, got + 1), flush=True)
-                continue
-            break
-        if res == 'done':
-            used = 'CPU (software WebGL)' if (info or st).get('software') else 'GPU'
-            print('  renderer: %s (%s)' % ((info or st).get('renderer', '?'), used), flush=True)
-            break
-        if a.gpu == 'on':
-            sys.exit('GPU render failed (%s) and --gpu on forbids the CPU fallback' % res)
-        if gpu:
-            print('  no usable GPU (%s): falling back to the CPU' % res, flush=True)
-            info = None
-    srv.shutdown()
-    if res != 'done':
-        sys.exit('render failed: %s' % res)
-    st = info
-    first, last, fps = st['first'], st['last'], st.get('fps', 30)
-    t_frames = time.time() - t0
-    count = last - first + 1
-    missing = [i for i in range(first, last + 1) if not os.path.exists(os.path.join(frames, 'f_%04d.png' % i))]
-    if missing:                                                    # ffmpeg would silently stop at the first gap
-        sys.exit('frames missing after the render: %s%s' % (missing[:10], ' ...' if len(missing) > 10 else ''))
+      browser = find_browser(a.browser)
+      sub = os.path.basename(three)
+      url = 'http://127.0.0.1:%d/%s/index.html?scene=%s&export=%s' % (a.port, sub, a.scene, a.frames)
+      print('browser:', browser, flush=True)
+      t0 = time.time()
+      attempts = [True, False] if a.gpu == 'auto' else [a.gpu == 'on']
+      used, res, info = None, None, None
+      base = url.rsplit('&export=', 1)[0]
+      for gpu in attempts:
+          print('rendering on the %s...' % ('GPU' if gpu else 'CPU (SwiftShader, slower)'), flush=True)
+          frames_arg, resumes = a.frames, (99 if 'outfps' in a.query else 0)  # outfps resampling: no mid-range resume
+          while True:
+              u = base + '&export=' + frames_arg + ('' if gpu else '&mb=%d' % a.cpu_blur) + (('&' + a.query) if a.query else '')
+              res = run_browser(browser, u, gpu, state, stall_s=120 if gpu else 900)
+              st = state.get('status') or {}
+              if st.get('renderer') and info is None:
+                  info = dict(st)                                    # first, last, fps, renderer of the whole range
+              got = state.get('last')
+              # a failure after frames arrived (dropped connection, lost context) resumes from the next frame
+              # in the same mode; only a renderer that never started is a reason to change mode
+              if res != 'done' and got and info and got < info['last'] and resumes < 3:
+                  resumes += 1
+                  frames_arg = '%d-%d' % (got + 1, info['last'])
+                  print('  stopped at frame %d (%s): resuming from %d' % (got, res, got + 1), flush=True)
+                  continue
+              break
+          if res == 'done':
+              used = 'CPU (software WebGL)' if (info or st).get('software') else 'GPU'
+              print('  renderer: %s (%s)' % ((info or st).get('renderer', '?'), used), flush=True)
+              break
+          if a.gpu == 'on':
+              sys.exit('GPU render failed (%s) and --gpu on forbids the CPU fallback' % res)
+          if gpu:
+              print('  no usable GPU (%s): falling back to the CPU' % res, flush=True)
+              info = None
+      srv.shutdown()
+      if res != 'done':
+          sys.exit('render failed: %s' % res)
+      st = info
+      first, last, fps = st['first'], st['last'], st.get('fps', 30)
+      t_frames = time.time() - t0
+      count = last - first + 1
+      missing = [i for i in range(first, last + 1) if not os.path.exists(os.path.join(frames, 'f_%04d.%s' % (i, a.frame_ext)))]
+      if missing:                                                    # ffmpeg would silently stop at the first gap
+          sys.exit('frames missing after the render: %s%s' % (missing[:10], ' ...' if len(missing) > 10 else ''))
 
+    if a.frames_only:
+        print('frames-only done: %d frames %d-%d in %.0f s' % (count, first, last, t_frames), flush=True)
+        return
     # ---------------------------------------------------------------- encode: frames + soundtrack + subtitles, one pass
     name, enc_args, enc_gpu = encoders.pick(a.encoder)
     print('encoding with %s (%s)...' % (name, 'GPU' if enc_gpu else 'CPU'), flush=True)
     os.makedirs(os.path.dirname(out), exist_ok=True)
     off = (first - 1) / fps
-    cmd = ['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-start_number', str(first), '-i', os.path.join(frames, 'f_%04d.png')]
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-framerate', str(fps), '-start_number', str(first), '-i', os.path.join(frames, 'f_%%04d.%s' % a.frame_ext)]
     audio = os.path.join(proj, 'audio', 'soundtrack.wav')
     if os.path.exists(audio) and not a.no_audio:
         cmd += ['-ss', '%.3f' % off, '-i', audio, '-map', '0:v', '-map', '1:a', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000']

@@ -1,13 +1,12 @@
 name: Roblox Animation Render（方块人动画渲染）
 
 # 手动启动：仓库页 Actions -> 本 workflow -> Run workflow。
-# 默认渲染 Skill 自带示例场景（验证链路）；新集项目放进 episodes/<name>/
-# （含 three/、captions.json、audio/soundtrack.wav）后，把 project_path
-# 填为 episodes/<name> 即可渲染该集，不用改 workflow。
-# 固定升级参数：720x1280 / 24fps / libx264 preset slow crf 18 high profile
-# faststart / AAC 192k 48kHz（编码参数在 skill 的 encoders.py/render.py）。
-# 实现方式：?scale=0.6666667 让引擎直接以 720x1280 画布渲染（不放大）；
-# ?outfps=24 把原 30fps 帧号时间轴均匀重采样为 24fps，时长不变、音画同步。
+# 默认渲染 Skill 自带示例场景；新集放 episodes/<name>/（含 three/、
+# captions.json、audio/soundtrack.wav），project_path 填 episodes/<name>。
+# 提速方案（2027-01-02 周嘉定）：720x1280 / 24fps（outfps 重采样 30fps
+# 时间轴）/ flat 时关 GTAO（ao=0）、关景深（look=flat 关 cinematic 层）、
+# 不要阴影（shadows=0）/ matrix 分片并行渲染帧段，merge job 合成字幕音频。
+# 编码：libx264 preset slow crf 18 high profile faststart / AAC 192k 48kHz。
 on:
   workflow_dispatch:
     inputs:
@@ -16,23 +15,72 @@ on:
         type: string
         default: skill/bang-animation-roblox/assets/starter
       look:
-        description: 画风（flat 快 / cinematic 质感好但慢）
+        description: 画风（flat 快：关GTAO/景深/阴影；cinematic 质感好但慢）
         type: choice
         options: [flat, cinematic]
         default: flat
+      shards:
+        description: 并行分片数（1=单机）
+        type: number
+        default: 4
+      total_frames:
+        description: 时间轴总帧数（0=自动从 scene.js 读取）
+        type: number
+        default: 0
 
 concurrency:
   group: roblox-render-${{ inputs.project_path }}
   cancel-in-progress: false
 
 jobs:
-  render:
+  prep:
     runs-on: ubuntu-latest
-    timeout-minutes: 350
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      proj: ${{ steps.plan.outputs.proj }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plan shards（分片计划）
+        id: plan
+        run: |
+          python3 - <<'PY'
+          import json, math, os, re
+          src = "${{ inputs.project_path }}"
+          proj = src if os.path.isdir(os.path.join(src, "three")) else "project"
+          scene = os.path.join(src, "three", "scene.js") if proj == src else os.path.join(src, "scene.js")
+          total = int("${{ inputs.total_frames }}")
+          if not total:
+              txt = open(scene, encoding="utf-8").read()
+              total = max(int(m) for m in re.findall(r"last:\s*(\d+)", txt))
+          shards = max(1, int("${{ inputs.shards }}"))
+          # 分片时间轴长度取 5 的倍数，保证 24fps 输出帧数与全局映射对齐
+          size = math.ceil(total / shards / 5) * 5
+          plan, outstart = [], 1
+          a = 1
+          while a <= total:
+              b = min(total, a + size - 1)
+              cnt = round((b - a + 1) * 24 / 30)
+              plan.append({"idx": len(plan), "a": a, "b": b, "outstart": outstart})
+              outstart += cnt
+              a = b + 1
+          print("total", total, "shards", plan, "out frames", outstart - 1)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matrix=" + json.dumps({"include": plan}) + "\n")
+              f.write("proj=" + proj + "\n")
+          PY
+
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prep.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install ffmpeg + Pillow（字幕测宽）
+      - name: Install ffmpeg + Pillow
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg python3-pil
@@ -41,40 +89,103 @@ jobs:
         uses: browser-actions/setup-chrome@v1
         id: chrome
 
-      - name: Prepare project layout
-        id: prep
+      - name: Prepare project layout + sync engine
         run: |
           SRC="${{ inputs.project_path }}"
-          if [ -d "$SRC/three" ]; then
-            PROJ="$SRC"
-          else
+          PROJ="${{ needs.prep.outputs.proj }}"
+          if [ "$PROJ" = "project" ]; then
             mkdir -p project
             cp -r "$SRC" project/three
-            PROJ="project"
           fi
+          # 引擎以 skill starter 为准同步，保证每集都带最新提速参数
+          cp skill/bang-animation-roblox/assets/starter/lib/engine.js "$PROJ/three/lib/engine.js"
           mkdir -p "$PROJ/render"
-          echo "proj=$PROJ" >> "$GITHUB_OUTPUT"
-          echo "project: $PROJ"
 
-      - name: Render 720x1280 24fps
+      - name: Render shard ${{ matrix.idx }} frames ${{ matrix.a }}-${{ matrix.b }}
         run: |
+          PROJ="${{ needs.prep.outputs.proj }}"
           LOOK=""
-          if [ "${{ inputs.look }}" = "flat" ]; then LOOK="look=flat&"; fi
+          if [ "${{ inputs.look }}" = "flat" ]; then LOOK="look=flat&ao=0&shadows=0&"; fi
           python3 skill/bang-animation-roblox/assets/scripts/render.py \
-            "${{ steps.prep.outputs.proj }}/three" \
+            "$PROJ/three" \
             --browser "${{ steps.chrome.outputs.chrome-path }}" \
             --gpu off --encoder cpu \
-            --query "${LOOK}scale=0.6666667&outfps=24" \
-            --out "${{ steps.prep.outputs.proj }}/render/film-720x1280-24fps.mp4" \
+            --frames "${{ matrix.a }}-${{ matrix.b }}" \
+            --query "${LOOK}scale=0.6666667&outfps=24&outstart=${{ matrix.outstart }}" \
+            --frames-only \
+            2>&1 | tee render-shard-${{ matrix.idx }}.log
+          ls "$PROJ/three/frames" | wc -l
+
+      - name: Convert frames to JPG（减小 artifact 体积）
+        run: |
+          PROJ="${{ needs.prep.outputs.proj }}"
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+          proj = os.environ["PROJ"]
+          for f in glob.glob(os.path.join(proj, "three/frames/f_*.png")):
+              Image.open(f).convert("RGB").save(f[:-4] + ".jpg", quality=92)
+              os.remove(f)
+          print("jpg frames:", len(glob.glob(os.path.join(proj, "three/frames/*.jpg"))))
+          PY
+        env:
+          PROJ: ${{ needs.prep.outputs.proj }}
+
+      - name: Upload shard frames
+        uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.idx }}
+          path: ${{ needs.prep.outputs.proj }}/three/frames/*.jpg
+          compression-level: 0
+          retention-days: 1
+
+  merge:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg + Pillow（字幕测宽）
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pil
+
+      - name: Prepare project layout
+        run: |
+          SRC="${{ inputs.project_path }}"
+          PROJ="${{ needs.prep.outputs.proj }}"
+          if [ "$PROJ" = "project" ]; then
+            mkdir -p project
+            cp -r "$SRC" project/three
+          fi
+          mkdir -p "$PROJ/render" "$PROJ/three/frames"
+
+      - name: Download all shard frames
+        uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: ${{ needs.prep.outputs.proj }}/three/frames
+
+      - name: Encode MP4（字幕+音频合成）
+        run: |
+          PROJ="${{ needs.prep.outputs.proj }}"
+          ls "$PROJ/three/frames" | wc -l
+          python3 skill/bang-animation-roblox/assets/scripts/render.py \
+            "$PROJ/three" \
+            --encode-only --frame-ext jpg --fps 24 --encoder cpu \
+            --out "$PROJ/render/film-720x1280-24fps.mp4" \
             2>&1 | tee render.log
 
       - name: Show result
         if: always()
         run: |
-          ls -lh "${{ steps.prep.outputs.proj }}/render/" || true
-          cat "${{ steps.prep.outputs.proj }}/render/"*.json || true
+          PROJ="${{ needs.prep.outputs.proj }}"
+          ls -lh "$PROJ/render/" || true
+          cat "$PROJ/render/"*.json || true
           ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name -show_entries format=duration,size \
-            "${{ steps.prep.outputs.proj }}/render/film-720x1280-24fps.mp4" || true
+            "$PROJ/render/film-720x1280-24fps.mp4" || true
 
       - name: Upload MP4 + render log
         if: always()
@@ -82,8 +193,8 @@ jobs:
         with:
           name: roblox-720x1280-24fps
           path: |
-            ${{ steps.prep.outputs.proj }}/render/*.mp4
-            ${{ steps.prep.outputs.proj }}/render/*.json
+            ${{ needs.prep.outputs.proj }}/render/*.mp4
+            ${{ needs.prep.outputs.proj }}/render/*.json
             render.log
           if-no-files-found: warn
           retention-days: 30

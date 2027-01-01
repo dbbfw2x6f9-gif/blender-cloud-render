@@ -41,7 +41,8 @@ export function createEngine(o = {}) {
   const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1);
   renderer.setSize(W, H, false);
-  renderer.shadowMap.enabled = true;
+  const SHADOWS = num('shadows', 1);   // cloud-render patch: ?shadows=0 disables shadow maps (speed)
+  renderer.shadowMap.enabled = SHADOWS > 0;
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.AgXToneMapping;
   renderer.toneMappingExposure = L.exp;
@@ -108,7 +109,7 @@ export function createEngine(o = {}) {
       const tgt = b2t(...target);
       l.position.copy(tgt).addScaledVector(b2t(dB.x, dB.y, dB.z), -14);
       l.target.position.copy(tgt);
-      l.castShadow = true;
+      l.castShadow = SHADOWS > 0;
       l.shadow.mapSize.set(mapSize, mapSize);
       Object.assign(l.shadow.camera, { left: -size, right: size, top: size, bottom: -size, near: 1, far: 30 });
       l.shadow.bias = -0.0003;
@@ -131,10 +132,12 @@ export function createEngine(o = {}) {
   composer.setPixelRatio(1);
   composer.setSize(W, H);
   composer.addPass(new RenderPass(scene, camera));
-  const gtao = new GTAOPass(scene, camera, W, H);
-  gtao.updateGtaoMaterial({ radius: L.aor, distanceExponent: 1, thickness: 1, scale: 1, samples: 16 });
-  gtao.blendIntensity = L.ao;
-  composer.addPass(gtao);
+  if (L.ao > 0) {   // cloud-render patch: ?ao=0 skips the GTAO pass entirely (speed), not just blends it out
+    const gtao = new GTAOPass(scene, camera, W, H);
+    gtao.updateGtaoMaterial({ radius: L.aor, distanceExponent: 1, thickness: 1, scale: 1, samples: 16 });
+    gtao.blendIntensity = L.ao;
+    composer.addPass(gtao);
+  }
   composer.addPass(new OutputPass());
   composer.addPass(new ShaderPass({            // saturation + contrast in display space ("AgX Punchy")
     uniforms: { tDiffuse: { value: null }, sat: { value: L.sat }, con: { value: L.con } },
@@ -202,7 +205,7 @@ export function createEngine(o = {}) {
   let readyRes;
   const ready = new Promise((r) => { readyRes = r; });
   // Renders frames a..b (inclusive) and POSTs each PNG to the frame server (serve.py writes frames/f_NNNN.png).
-  async function exportFrames(a = first, b = last, outFps = 0) {
+  async function exportFrames(a = first, b = last, outFps = 0, outStart = 0) {   // ?outstart=N: first output frame index (parallel shards)
     await ready;
     // cloud-render patch: ?outfps=24 resamples the 30fps frame timeline to 24fps
     // (900 timeline frames -> 720 output frames, same 30s duration, audio stays in sync)
@@ -215,12 +218,12 @@ export function createEngine(o = {}) {
       const buf = await (await new Promise((r) => cv.toBlob(r, 'image/png'))).arrayBuffer();
       let ok = false;
       for (let k = 0; k < 6 && !ok; k++) {                     // a dropped local connection is retried, not fatal
-        try { ok = (await fetch('/frame?i=' + (a + i - 1), { method: 'POST', body: buf })).ok; } catch { ok = false; }
+        try { ok = (await fetch('/frame?i=' + ((outStart || a) + i - 1), { method: 'POST', body: buf })).ok; } catch { ok = false; }
         if (!ok) await new Promise((r) => setTimeout(r, 250 * (k + 1)));
       }
-      if (!ok) return 'fail ' + (a + i - 1);
+      if (!ok) return 'fail ' + ((outStart || a) + i - 1);
     }
-    return 'ok ' + a + '-' + (a + count - 1);
+    return 'ok ' + (outStart || a) + '-' + ((outStart || a) + count - 1);
   }
   // Renders the current canvas as one PNG under an index of your choice (stills, contact sheets).
   async function saveStill(i) {
@@ -264,11 +267,12 @@ export function createEngine(o = {}) {
     const [qa, qb] = Q.get('export').split('-').map(Number);    // ?export=all, ?export=1-123, ?export=200-
     const a = Math.max(first, qa || first), b = Math.min(last, qb || last);
     const outFps = num('outfps', 0);
+    const outStart = num('outstart', 0);
     const outCount = outFps && outFps !== FPS ? Math.round((b - a + 1) * outFps / FPS) : b - a + 1;
-    await post('/status', { ...glInfo(), first: a, last: a + outCount - 1, fps: outFps || FPS });
+    await post('/status', { ...glInfo(), first: outStart || a, last: (outStart || a) + outCount - 1, fps: outFps || FPS });
     const t0 = performance.now();
     if (scale !== 1) setRenderScale(1);
-    const r = await exportFrames(a, b, outFps);
+    const r = await exportFrames(a, b, outFps, outStart);
     await post('/done', { result: r, ms: Math.round(performance.now() - t0) });
   }
 
