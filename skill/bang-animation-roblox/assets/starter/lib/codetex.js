@@ -192,7 +192,7 @@ export function jeansSneakers({ denim = '#355C99', shoe = '#F6F6F4', stripe = '#
   for (let i = -h; i < w; i += 7) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + h * 0.35, h); x.stroke(); }
   x.strokeStyle = 'rgba(0,0,0,0.06)';
   for (let i = -h + 3; i < w; i += 7) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + h * 0.35, h); x.stroke(); }
-  band(x, 0.2 * w, 0, 0.8 * w, 0, w, hem, 'rgba(255,255,255,0.14)');      // faded centre
+  band(x, 0.2 * w, 0, 0.8 * w, 0, w, hem, 'rgba(255,255,255,0.05)');      // faded centre
   const r = rng(seed);
   for (let i = 0; i < 9; i++) {                                            // creases above the ankle
     const y = hem * (0.62 + r() * 0.34), len = w * (0.25 + r() * 0.35), x0 = r() * (w - len);
@@ -246,7 +246,7 @@ export function faceSheet({ ink = '#141414', mouth = '#4A1020', tongue = '#FF6F8
   };
   const mouthLine = (fn) => { x.save(); x.translate(0, MY); stroke(x, ink, L, fn); x.restore(); };
   const SHAPE = { oval: [1, 1], round: [1.12, 0.9], wide: [1.3, 0.85], narrow: [1.1, 0.55], dot: [0.45, 0.32] }[eyes] || [1, 1];
-  const eye = (cx, cy, rx = 0.044, ry = 0.074, look = [0, 0], hi = true, under = false) => {
+  const eye = (cx, cy, rx = 0.052, ry = 0.088, look = [0, 0], hi = true, under = false) => {
     rx *= SHAPE[0] * eyeSize; ry *= SHAPE[1] * eyeSize; cy += EY; cx = gx(cx);
     fill(x, ink, (p) => p.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2));
     if (under) stroke(x, ink, L * 0.8, (p) => { p.moveTo(cx - rx * 0.95, cy + ry + 0.028); p.quadraticCurveTo(cx, cy + ry + 0.052, cx + rx * 0.95, cy + ry + 0.028); });
@@ -268,21 +268,21 @@ export function faceSheet({ ink = '#141414', mouth = '#4A1020', tongue = '#FF6F8
   // ~6% of head width), mouth centred y 0.66..0.90. Features sit centre-low with tight spacing.
   const E = [
     () => { brow(0.345, 0.315, 0.405, 0.285, 0.465, 0.31); brow(0.535, 0.31, 0.595, 0.285, 0.655, 0.315);
-      eye(0.405, 0.45); eye(0.595, 0.45);
+      eye(0.405, 0.51); eye(0.595, 0.51);
       mouthLine((p) => { p.moveTo(0.415, 0.72); p.quadraticCurveTo(0.5, 0.815, 0.585, 0.72); }); },
-    () => { brow(0.33, 0.305, 0.405, 0.265, 0.48, 0.30); brow(0.52, 0.30, 0.595, 0.265, 0.67, 0.305);
-      eye(0.405, 0.45, 0.044, 0.076, [0, 0], true, true); eye(0.595, 0.45, 0.044, 0.076, [0, 0], true, true);
+    () => { brow(0.35, 0.42, 0.405, 0.398, 0.46, 0.415); brow(0.54, 0.415, 0.595, 0.398, 0.65, 0.42);
+      eye(0.405, 0.52, 0.052, 0.09, [0, 0], true, true); eye(0.595, 0.52, 0.052, 0.09, [0, 0], true, true);
       // big D-shaped open mouth, solid black, white teeth line at the bottom (reference shocked face):
       // width ~22% of head width, height ~18% of head height
       x.save(); x.translate(0, MY);
-      fill(x, '#0A0A0A', (p) => { p.moveTo(0.34, 0.9); p.lineTo(0.66, 0.9); p.bezierCurveTo(0.66, 0.74, 0.585, 0.66, 0.5, 0.66); p.bezierCurveTo(0.415, 0.66, 0.34, 0.74, 0.34, 0.9); p.closePath(); });
-      fill(x, '#FFFFFF', (p) => p.rect(0.365, 0.862, 0.27, 0.022));
+      fill(x, '#0A0A0A', (p) => { p.moveTo(0.335, 0.96); p.lineTo(0.665, 0.96); p.bezierCurveTo(0.665, 0.78, 0.59, 0.705, 0.5, 0.705); p.bezierCurveTo(0.41, 0.705, 0.335, 0.78, 0.335, 0.96); p.closePath(); });
+      fill(x, '#FFFFFF', (p) => p.rect(0.362, 0.918, 0.276, 0.026));
       x.restore(); },
     () => { brow(0.345, 0.325, 0.405, 0.305, 0.465, 0.32); brow(0.535, 0.295, 0.595, 0.26, 0.66, 0.285);
       eye(0.405, 0.45, 0.035, 0.056); eye(0.595, 0.45, 0.035, 0.056);
       mouthLine((p) => { p.moveTo(0.405, 0.76); p.quadraticCurveTo(0.53, 0.82, 0.625, 0.71); }); },
     () => { brow(0.34, 0.30, 0.405, 0.275, 0.465, 0.27); brow(0.535, 0.27, 0.595, 0.275, 0.66, 0.30);
-      eye(0.405, 0.465, 0.034, 0.054); eye(0.595, 0.465, 0.034, 0.054);
+      eye(0.405, 0.52, 0.034, 0.054); eye(0.595, 0.52, 0.034, 0.054);
       mouthLine((p) => { p.moveTo(0.43, 0.8); p.quadraticCurveTo(0.5, 0.725, 0.57, 0.8); }); },
     () => { brow(0.345, 0.325, 0.405, 0.3, 0.465, 0.32); brow(0.535, 0.32, 0.595, 0.3, 0.655, 0.325);
       stroke(x, ink, L, (p) => { p.moveTo(0.36, 0.455); p.quadraticCurveTo(0.405, 0.505, 0.45, 0.455); p.moveTo(0.55, 0.455); p.quadraticCurveTo(0.595, 0.505, 0.64, 0.455); });

@@ -81,24 +81,24 @@ export function createAvatarKit(engine) {
     };
     const root = piv(name, [0, 0, 0], engine.SET);       // root = between the feet, on the floor
     root.scale.setScalar(o.scale);
-    const hips = piv(name + '_hips', [0, 0, 2 * S], root);
+    const hips = piv(name + '_hips', [0, 0, 1.85 * S], root);
     const P = { root, hips, scale: o.scale };
     for (const [sd, sx] of [['L', 1], ['R', -1]]) {        // L = character's left (+x when facing -y)
-      const lp = piv(name + '_leg_' + sd, [(sx * S) / 2, 0, 0], hips);
-      part(uvBlockGeo(S - 0.002, S, 2 * S), leg, [0, 0, -S], lp);
+      const lp = piv(name + '_leg_' + sd, [(sx * 1.08 * S) / 2, 0, 0], hips);
+      part(uvBlockGeo(1.08 * S - 0.002, 1.05 * S, 1.85 * S), leg, [0, 0, -0.925 * S], lp);
       P['leg_' + sd] = lp;
     }
-    part(uvBlockGeo(2 * S, S, 2 * S), [side, side, back, front, side, side], [0, 0, S], hips);
-    const aw = S;                                          // R6 arm: full 1x1 stud cross-section, right angles
+    part(uvBlockGeo(2.2 * S, 1.1 * S, 1.9 * S), [side, side, back, front, side, side], [0, 0, 0.95 * S], hips);
+    const aw = 1.28 * S;                                          // R6 arm: full 1x1 stud cross-section, right angles
     for (const [sd, sx] of [['L', 1], ['R', -1]]) {        // shoulder pivot; arm hangs down -z
-      const sp = piv(name + '_arm_' + sd, [sx * (S + aw / 2), 0, 1.5 * S], hips);
-      part(uvBlockGeo(aw - 0.002, S, 2 * S), [arm, arm, arm, arm, arm, skinM], [0, 0, -0.5 * S], sp);
+      const sp = piv(name + '_arm_' + sd, [sx * (1.1 * S + aw / 2), 0, 1.42 * S], hips);
+      part(uvBlockGeo(aw - 0.002, 1.15 * S, 1.9 * S), [arm, arm, arm, arm, arm, skinM], [0, 0, -0.45 * S], sp);
       P['arm_' + sd] = sp;
     }
-    const neck = piv(name + '_neck', [0, 0, 2 * S + 0.004], hips);
+    const neck = piv(name + '_neck', [0, 0, 1.9 * S + 0.004], hips);
     // Classic Roblox head: 0.75x torso width, 0.7x torso height, rounded corners (r ~12% of width),
     // chin softly tapered in the lower third (vertex taper, no extra geometry).
-    const hw = 1.5 * S, hh = 1.4 * S, hd = 1.25 * S, hz = hh / 2, half = hw / 2;
+    const hw = 1.7 * S, hh = 1.45 * S, hd = 1.3 * S, hz = hh / 2, half = hw / 2;
     const headGeo = new RoundedBoxGeometry(hw, hd, hh, 5, hw * 0.14);
     { const pos = headGeo.attributes.position;
       for (let i = 0; i < pos.count; i++) {
@@ -113,7 +113,7 @@ export function createAvatarKit(engine) {
     faceTex.repeat.set(0.25, 0.5);
     const faceM = ghostify(new THREE.MeshStandardMaterial({ map: faceTex, transparent: true, roughness: 0.5, depthWrite: false }), ch, { face: true });
     faceM.userData.noDepth = true;
-    const fw = hw * 0.82, fh = fw / 0.884;                // a sheet cell is 0.884 wide : 1 high; fits inside head height
+    const fw = hw * 0.95, fh = fw / 0.884;                // a sheet cell is 0.884 wide : 1 high; fits inside head height
     const fg = new THREE.BufferGeometry();
     fg.setAttribute('position', new THREE.Float32BufferAttribute([-fw / 2, 0, -fh / 2, fw / 2, 0, -fh / 2, fw / 2, 0, fh / 2, -fw / 2, 0, fh / 2], 3));
     fg.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 1], 2));
@@ -162,9 +162,9 @@ export function createAvatarKit(engine) {
     // Layered stepped hair (reference): small top block -> wider second layer -> 3-segment fringe -> side blocks.
     if (cap > 0) {
       const capH = hs * cap;                                  // total hair height above the brow line
-      part(RB(hs + 0.09, hd + 0.08, capH * 0.66, 0.03), hairM, [0, 0.012, top - capH * 0.06], neck);        // second (wide) layer
-      part(RB(hs * 0.86, hd * 0.86, capH * 0.5, 0.03), hairM, [0, 0.02, top + capH * 0.44], neck);            // top small block
-      part(RB(hs * 0.62, hd * 0.66, capH * 0.32, 0.028), hairM, [hs * 0.08, 0.03, top + capH * 0.74], neck);    // crown step
+      part(RB(hs + 0.07, hd + 0.06, capH * 0.55, 0.035), hairM, [0, 0.012, top - capH * 0.1], neck);        // second (wide) layer
+      part(RB(hs * 0.88, hd * 0.88, capH * 0.42, 0.035), hairM, [0, 0.02, top + capH * 0.38], neck);            // top small block
+      part(RB(hs * 0.64, hd * 0.68, capH * 0.26, 0.032), hairM, [hs * 0.08, 0.03, top + capH * 0.66], neck);    // crown step
     }
     // back of the head
     const backH = { short: 0.75, neck: 0.95, shoulder: 1.35, long: 1.9 }[h.back ?? 'short'];
@@ -172,15 +172,15 @@ export function createAvatarKit(engine) {
       [0, hd / 2 - hs * (backH > 1 ? 0.04 : 0.08), hz + 0.02 - ((backH * len - 0.75) * hs) / 2], neck);   // hangs from under the cap
     // sides (over the ears): flat slabs hugging the head, down to mid-face like the reference
     if (h.sides === 'short' || h.sides === 'long') {
-      const sh = h.sides === 'long' ? 1.05 * len : 0.86;
-      for (const sx of [-1, 1]) part(RB(hs * 0.27, hd * 0.96, hs * sh, 0.03), hairM, [sx * (half + 0.018), 0.012, top - hs * 0.06 - (hs * sh) / 2], neck);
+      const sh = h.sides === 'long' ? 0.95 * len : 0.62;
+      for (const sx of [-1, 1]) part(RB(hs * 0.24, hd * 0.94, hs * sh, 0.045), hairM, [sx * (half + 0.008), 0.012, top - hs * 0.04 - (hs * sh) / 2], neck);
     }
     // fringe: straight block fringe across the forehead (reference style)
     const f = h.fringe ?? 'none', fz = top - hs * 0.1;
     if (f === 'straight') {   // 3 stepped fringe blocks, centre segment protruding (reference); bottom edge above the brows
-      const fh2 = hs * 0.34 * len, fzc = top - hs * 0.01;
-      part(RB(hs * 0.4, hs * 0.2, fh2, 0.016), hairM, [0, -hd / 2 - 0.01, fzc], neck);
-      for (const sx of [-1, 1]) part(RB(hs * 0.38, hs * 0.18, fh2 * 0.96, 0.016), hairM, [sx * hs * 0.34, -hd / 2 + 0.002, fzc + hs * 0.012], neck);
+      const fh2 = hs * 0.38 * len, fzc = top - hs * 0.055;
+      part(RB(hs * 0.5, hs * 0.2, fh2, 0.045), hairM, [0, -hd / 2 - 0.008, fzc], neck);
+      for (const sx of [-1, 1]) part(RB(hs * 0.46, hs * 0.18, fh2 * 0.97, 0.045), hairM, [sx * hs * 0.33, -hd / 2 + 0.004, fzc + hs * 0.01], neck);
     }
     if (f === 'side') { const m = part(RB(hs * 0.85, hs * 0.16, hs * 0.3, 0.015), hairM, [side * 0.035, -hd / 2 + 0.008, fz - 0.01], neck); m.rotation.y = side * 0.28; }
     if (f === 'curtain') for (const sx of [-1, 1]) { const m = part(RB(hs * 0.5, hs * 0.15, hs * 0.32 * len, 0.015), hairM, [sx * hs * 0.27, -hd / 2 + 0.008, fz - 0.015], neck); m.rotation.y = -sx * 0.4; }
