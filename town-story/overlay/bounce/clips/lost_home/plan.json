@@ -94,7 +94,6 @@
    "not_shown": {
     "home": "homework follows Leo across school_front toward home"
    },
-   "bus": "w2",
    "shots": [
     {
      "at": 0,
@@ -1047,7 +1046,7 @@
    "place": {
     "leo": [
      -4,
-     1,
+     2.5,
      -90
     ],
     "mia": [
@@ -1062,7 +1061,7 @@
      "do": "run",
      "to": [
       1,
-      1
+      2.5
      ],
      "at": 0
     },
@@ -1099,9 +1098,9 @@
     {
      "at": 0,
      "on": "leo",
-     "size": "wide",
+     "size": "medium",
      "height": "chest",
-     "az": 60,
+     "az": -35,
      "follow": true
     },
     {
@@ -1109,14 +1108,14 @@
      "on": "leo",
      "size": "medium",
      "height": "chest",
-     "az": -30
+     "az": 25
     },
     {
      "at": "w12",
-     "on": "prop:homework",
-     "size": "medium",
+     "on": "leo",
+     "size": "close",
      "height": "chest",
-     "az": 0
+     "az": -15
     }
    ]
   },
