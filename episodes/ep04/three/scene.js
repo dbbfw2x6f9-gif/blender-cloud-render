@@ -34,9 +34,10 @@ B.house({ at: [9.3, 7.8, 0], floors: 2, walls: 'siding', wall: '#B8D8B0', roof: 
 B.dress({ area: [-8.5, 4.9, 8.5, 5.6], items: { bush: 5, pot: 3, bench: 2, mailbox: 2 }, seed: 4, minGap: 0.9,
           avoid: [[-4.6, 5.2, 1.6], [4.6, 5.2, 1.4], [0, 5.0, 1.4], [2.2, 5.0, 1.2]] });
 B.dress({ area: [-13, 11, 13, 13.5], items: { tree: 7, pine: 4 }, seed: 9, minGap: 1.8 });
-for (const x of [-6.5, -1.55, 2.2, 6.5]) {
-  box('post' + x, [0.12, 0.12, 3.2], [x, 3.4, 1.6], mat('iron', { color: '#2F3440', rough: 0.5 }), 0.02);
-  box('lamp' + x, [0.42, 0.42, 0.42], [x, 3.4, 3.35], mat('lamp', { color: '#FFE7A8', rough: 0.6, emit: 1.2 }), 0.05);
+const STREET_PROPS = [];
+for (const x of [-6.5, 2.2, 6.5]) {
+  STREET_PROPS.push(box('post' + x, [0.12, 0.12, 3.2], [x, 3.4, 1.6], mat('iron', { color: '#2F3440', rough: 0.5 }), 0.02));
+  STREET_PROPS.push(box('lamp' + x, [0.42, 0.42, 0.42], [x, 3.4, 3.35], mat('lamp', { color: '#FFE7A8', rough: 0.6, emit: 1.2 }), 0.05));
 }
 box('board', [1.7, 0.12, 2.3], [-1.35, 5.25, 1.7], mat('boardwood', { map: CT.woodPlanks(), tile: 1.2 }), 0.03);
 box('boardleg', [0.12, 0.12, 0.8], [-1.35, 5.3, 0.4], mat('boardwood2', { color: '#7A5230' }), 0.01);
@@ -55,7 +56,7 @@ function tree(x, y, sc = 1, c = '#4E8A4E') {
   part(g, new THREE.SphereGeometry(0.45, 12, 10), std('#5FA85E', 0.95), [-0.42, -0.1, 1.3]);
   return g;
 }
-tree(-7.6, 3.1, 1.15); tree(7.7, 3.0, 1.05, '#5FA85E'); tree(-6.2, 5.9, 0.9); tree(6.3, 5.9, 0.95);
+STREET_PROPS.push(tree(-7.6, 3.1, 1.15), tree(7.7, 3.0, 1.05, '#5FA85E'), tree(-6.2, 5.9, 0.9), tree(6.3, 5.9, 0.95));
 for (let i = 0; i < 26; i++) {
   const x = -8 + i * 0.64, c = ['#E63946', '#FFD166', '#FF8FAB', '#FFFFFF'][i % 4];
   if (Math.abs(x) < 1.3 || Math.abs(x + 4.6) < 1.4 || Math.abs(x - 4.6) < 1.4) continue;
@@ -77,12 +78,7 @@ const CLOCK = propGroup(); CLOCK.position.set(-5.55, 4.3, 0);
 part(CLOCK, new THREE.BoxGeometry(0.42, 0.16, 0.42), std('#D7263D', 0.4), [0, 0, 0.42]);
 part(CLOCK, new THREE.CylinderGeometry(0.15, 0.15, 0.04, 20), std('#FFFFFF', 0.4), [0, -0.1, 0.42], [PI / 2, 0, 0]);
 part(CLOCK, new THREE.BoxGeometry(0.5, 0.3, 0.08), std('#7A5230'), [0, 0, 0.16]);
-box('bedwall', [3.4, 0.12, 2.5], [-4.6, 5.62, 1.25], mat('bedwall', { color: '#F6E3C8', rough: 0.95 }), 0.01);
-box('bedwin', [1.05, 0.06, 1.15], [-5.35, 5.53, 1.62], mat('bedwin', { color: '#BFE3FF', rough: 0.3, emit: 0.35 }), 0.01);
-box('bedwinbar', [0.06, 0.08, 1.15], [-5.35, 5.5, 1.62], mat('winbar', { color: '#FFFFFF', rough: 0.7 }), 0);
-for (const cx of [-5.98, -4.72]) box('curtain' + cx, [0.24, 0.1, 1.3], [cx, 5.49, 1.6], mat('curtain', { color: '#E63946', rough: 0.9 }), 0.03);
-panel('starposter', CT.sign({ number: '', text: 'DREAM\nBIG', icon: 'none', bg: '#2B3A67', ink: '#FFD166' }), [0.7, 0.9], [-3.55, 5.53, 1.7]);
-const CAL = panel('calendar', CT.sign({ number: '', text: 'DAY 1', icon: 'none', bg: '#FFFFFF', ink: '#D7263D' }), [0.72, 0.92], [-4.35, 5.53, 1.72]);
+const CAL = panel('calendar', CT.sign({ number: '', text: 'DAY 1', icon: 'none', bg: '#FFFFFF', ink: '#D7263D' }), [0.72, 0.92], [-2.85, 5.86, 2.3]);
 box('rug', [2.5, 3.1, 0.03], [-4.45, 4.1, 0.045], mat('rug', { color: '#C95D7B', rough: 0.95 }), 0.01);
 box('rugin', [2.1, 2.7, 0.035], [-4.45, 4.1, 0.05], mat('rugin', { color: '#E8A2B8', rough: 0.95 }), 0.01);
 const DESK = propGroup(); DESK.position.set(-2.85, 4.55, 0);
@@ -117,7 +113,7 @@ const BIGCAL = panel('bigcal', CT.sign({ number: '', text: 'DAY 1\nDAY 1\nDAY 1'
 
 function heroNote(name, num, lines, bg = '#FFF6DF') {
   const m = panel(name, CT.sign({ number: num, text: lines, icon: 'eye', ban: false, bg, ink: '#1E1E24' }),
-    [0.92, 1.25], [-2.35, 3.1, 1.3]);
+    [0.78, 1.05], [-2.6, 3.55, 1.25]);
   m.visible = false; return m;
 }
 const NOTE1 = heroNote('note1', '1', "DON'T TRUST\nTHE NEIGHBOR");
@@ -135,11 +131,11 @@ function roomShell(cx, cy, w, d, h, wallC, floorC) {
   part(g, new THREE.BoxGeometry(w, 0.14, h), wallM, [0, d/2, h/2]);                        // back wall
   part(g, new THREE.BoxGeometry(0.14, d, h), wallM, [-w/2, 0, h/2]);                       // left wall
   part(g, new THREE.BoxGeometry(0.14, d, h), wallM, [w/2, 0, h/2]);                        // right wall
-  part(g, new THREE.BoxGeometry(w, 0.5, 0.1), std('#FFFFFF', 0.9), [0, d/2 - 0.28, h - 0.05]); // ceiling strip
+  part(g, new THREE.BoxGeometry(w, d, 0.1), std('#FFFFFF', 0.95), [0, 0, h]); // full ceiling
   part(g, new THREE.BoxGeometry(w, 0.06, 0.22), std('#FFFFFF', 0.9), [0, d/2 - 0.1, 0.11]);     // skirting
   return g;
 }
-const BEDROOM = roomShell(-4.15, 4.15, 5.4, 3.6, 4.0, '#F3E2C7', '#B98A5A');
+const BEDROOM = roomShell(-4.15, 4.15, 5.4, 3.6, 3.4, '#F3E2C7', '#B98A5A');
 { // bedroom window with curtains + morning light panel on back wall, wardrobe, shelf, lamp glow
   const g = BEDROOM;
   part(g, new THREE.BoxGeometry(1.5, 0.06, 1.7), std('#BFE3FF', 0.3), [-1.2, 1.72, 2.35]);
@@ -154,7 +150,7 @@ const BEDROOM = roomShell(-4.15, 4.15, 5.4, 3.6, 4.0, '#F3E2C7', '#B98A5A');
   part(g, new THREE.BoxGeometry(2.6, 1.9, 0.03), std('#C95D7B', 0.95), [-0.3, -0.2, 0.1]);     // rug
   part(g, new THREE.BoxGeometry(2.2, 1.55, 0.035), std('#E8A2B8', 0.95), [-0.3, -0.2, 0.105]);
 }
-const CELLAR = roomShell(5.15, 4.35, 4.6, 3.4, 3.6, '#6E6258', '#4A423A');
+const CELLAR = roomShell(5.15, 4.35, 4.6, 3.4, 3.3, '#6E6258', '#4A423A');
 { const g = CELLAR; // beams, hanging bulb, crates, pipes: basement interior
   for (let i = 0; i < 3; i++) part(g, new THREE.BoxGeometry(4.6, 0.18, 0.22), std('#4A3A2C', 0.95), [0, -1.0 + i*1.0, 3.35]);
   part(g, new THREE.CylinderGeometry(0.025, 0.025, 0.7, 8), std('#2F3440', 0.6), [0.4, 0.2, 3.0]);
@@ -267,11 +263,11 @@ walk2(L, 351, 398, [-3.95, 3.25], [1.55, 4.35], { step: 4, amp: 0.7, run: true, 
 pL.note([1.55, 4.35, 0], -0.5);
 L.pose(404, { armR: [-1.5, 0, 0.25], hips: [0.2, 0, 0] }).expr(404, EXPR.surprised);
 L.pose(420, { armL: [0, 0, -1.0], armR: [0, 0, 1.0], neck: [0.12, 0, 0] }).expr(420, EXPR.scared);
-pL.put(421, [4.35, 3.75, 0], -0.55); L.pose(421, { armL: [0.5, 0, -0.4], armR: [0.5, 0, 0.4], neck: [0.14, 0, 0] }).expr(421, EXPR.scared);
+pL.put(421, [4.55, 3.85, 0], -0.35); L.pose(421, { armL: [0.5, 0, -0.4], armR: [0.5, 0, 0.4], neck: [0.14, 0, 0] }).expr(421, EXPR.scared);
 L.pose(465, { neck: [0, 0, 0.4] }).pose(500, { neck: [0.15, 0, -0.35], armR: [-1.4, 0, 0.3] });
-pL.put(501, [3.55, 3.5, 0], 0.35); L.pose(501, { armR: [-1.9, 0, 0.15] }).expr(501, EXPR.surprised);
+pL.put(501, [4.05, 3.6, 0], 0.3); L.pose(501, { armR: [-1.9, 0, 0.15] }).expr(501, EXPR.surprised);
 L.pose(535, { neck: [0, 0, 0.3] }).pose(555, { neck: [0, 0, -0.3] }).pose(570, { armL: [-2.8, 0, -0.5], armR: [-2.8, 0, 0.5] }).expr(570, EXPR.scared);
-L.loc(570, [3.55, 3.5, 0]).rot(570, [0, 0, 0.35]); // hold: no drift into S09 bed pose
+L.loc(570, [4.05, 3.6, 0]).rot(570, [0, 0, 0.3]); // hold: no drift into S09 bed pose
 wake(571); wake(608); // ends 650 so S10 put(651) is not overridden
 L.pose(650, { armL: [0, 0, -1.1], armR: [0, 0, 1.1], neck: [0.14, 0, 0] }).expr(650, EXPR.sad);
 pL.put(651, [2.05, 2.75, 0], -0.1); L.pose(651, { neck: [0.12, 0, 0] }).expr(651, EXPR.sad);
@@ -315,17 +311,17 @@ const sun = E.lights.sun({ target: [0, 4, 1], euler: [52, 12, -32], intensity: 3
 E.lights.area([0, -7, 4.5], [0, 4, 1], 1.1, 12, 8, [0.95, 0.97, 1.0]);
 
 const cam = cameraCuts(E, [
-  { from: 1,   keys: [[1, [0.2, -5.2, 2.4, -0.5, 3.4, 1.0]], [70, [0.0, -4.6, 2.25, -0.55, 3.2, 1.0]]] },
+  { from: 1,   keys: [[1, [0.0, -4.3, 2.3, -0.7, 3.3, 1.0]], [70, [-0.1, -3.9, 2.2, -0.7, 3.2, 1.0]]] },
   { from: 71,  keys: [[71, [-4.3, 0.6, 2.3, -4.4, 4.2, 0.9]], [140, [-5.0, 0.9, 1.8, -4.1, 3.6, 0.85]]] },
-  { from: 141, keys: [[141, [-3.1, 0.7, 2.0, -3.9, 4.0, 1.15]], [210, [-3.0, 1.1, 1.9, -3.9, 4.0, 1.1]]] },
-  { from: 211, keys: [[211, [-4.3, 0.6, 2.2, -4.4, 4.2, 0.9]], [280, [-2.5, 0.5, 2.0, -2.9, 4.2, 1.1]]] },
-  { from: 281, keys: [[281, [-4.3, 0.6, 2.2, -4.4, 4.2, 0.9]], [350, [-3.2, 0.8, 1.9, -3.7, 3.7, 1.05]]] },
-  { from: 351, keys: [[351, [-1.2, -1.8, 1.8, 0.2, 3.8, 1.0]], [420, [0.9, 0.2, 1.7, 1.85, 4.7, 1.1]]] },
-  { from: 421, keys: [[421, [4.3, 1.2, 2.0, 5.0, 4.8, 1.2]], [500, [4.7, 1.5, 2.0, 5.2, 5.0, 1.25]]] },
-  { from: 501, keys: [[501, [3.6, 1.3, 2.05, 4.4, 4.6, 1.2]], [570, [3.8, 1.6, 2.0, 4.5, 4.7, 1.25]]] },
+  { from: 141, keys: [[141, [-2.9, 0.1, 2.0, -3.6, 4.0, 1.15]], [210, [-2.9, 0.5, 1.95, -3.6, 4.0, 1.1]]] },
+  { from: 211, keys: [[211, [-4.3, 0.6, 2.2, -4.4, 4.2, 0.9]], [280, [-3.0, 0.2, 2.0, -3.5, 4.1, 1.1]]] },
+  { from: 281, keys: [[281, [-4.3, 0.6, 2.2, -4.4, 4.2, 0.9]], [350, [-3.1, 0.4, 1.95, -3.6, 3.8, 1.05]]] },
+  { from: 351, keys: [[351, [-2.6, -0.6, 1.9, -1.2, 3.8, 1.0]], [420, [0.9, 0.5, 1.7, 1.9, 4.7, 1.1]]] },
+  { from: 421, keys: [[421, [4.2, 0.9, 2.0, 4.95, 4.9, 1.2]], [500, [4.5, 1.2, 2.0, 5.1, 5.0, 1.25]]] },
+  { from: 501, keys: [[501, [4.1, 0.9, 2.05, 4.95, 4.9, 1.25]], [570, [4.3, 1.2, 2.0, 5.05, 5.0, 1.3]]] },
   { from: 571, keys: [[571, [-4.3, 0.6, 2.2, -4.4, 4.2, 0.9]], [650, [-4.0, 0.9, 2.0, -4.2, 4.0, 0.95]]] },
-  { from: 651, keys: [[651, [2.7, -5.0, 2.25, 2.9, 3.7, 1.0]], [720, [2.8, -4.5, 2.15, 2.95, 3.75, 1.0]]] },
-  { from: 721, keys: [[721, [2.75, -4.7, 2.2, 2.9, 3.7, 1.0]], [790, [2.85, -4.2, 2.1, 2.95, 3.75, 1.05]]] },
+  { from: 651, keys: [[651, [2.7, -4.1, 2.2, 2.9, 3.7, 1.0]], [720, [2.8, -3.8, 2.1, 2.95, 3.75, 1.0]]] },
+  { from: 721, keys: [[721, [2.75, -4.0, 2.15, 2.9, 3.7, 1.0]], [790, [2.85, -3.7, 2.05, 2.95, 3.75, 1.05]]] },
   { from: 791, keys: [[791, [-1.9, 1.2, 2.1, -2.8, 4.2, 0.95]], [826, [-5.0, 0.9, 1.8, -4.0, 3.6, 0.85]], [850, [-4.4, 0.5, 2.4, -4.4, 4.2, 0.9]]] },
   { from: 851, keys: [[851, [-4.3, 0.6, 2.2, -4.4, 4.2, 0.95]], [900, [-3.9, 0.9, 2.0, -4.1, 3.9, 1.0]]] },
 ]);
@@ -348,8 +344,8 @@ function setFrame(f) {
   NOTE2.visible = f >= 256 && f < 281;
   NOTE3.visible = f >= 322 && f < 351;
   NOTE4.visible = f >= 800 && f < 842;
-  for (const [m, x] of [[NOTE1, -2.15], [NOTE2, -2.7], [NOTE3, -2.75], [NOTE4, -1.5]]) {
-    m.position.x = x; m.position.y = 3.05; m.position.z = 1.35 + Math.sin(f * 0.18) * 0.03;
+  for (const [m, x] of [[NOTE1, -2.55], [NOTE2, -2.95], [NOTE3, -2.9], [NOTE4, -1.65]]) {
+    m.position.x = x; m.position.y = 3.55; m.position.z = 1.25 + Math.sin(f * 0.18) * 0.03;
     m.rotation.z = Math.sin(f * 0.12) * 0.03;
   }
   DOOR.rotation.z = -1.9 * ease(seg(f, 402, 420)) * (f < 791 ? 1 : 1 - ease(seg(f, 791, 820)));
@@ -364,6 +360,7 @@ function setFrame(f) {
   const indoor = (f >= 71 && f < 351) || (f >= 571 && f < 651) || f >= 791;
   BEDROOM.visible = indoor;
   CELLAR.visible = f >= 421 && f < 571;
+  for (const m of STREET_PROPS) if (m) m.visible = !(indoor || CELLAR.visible);
   cam(f);
 }
 createCinematic(E, { sky });
