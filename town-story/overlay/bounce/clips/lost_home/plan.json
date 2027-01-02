@@ -1,0 +1,1212 @@
+{
+ "cast": {
+  "leo": "red",
+  "mia": "mia",
+  "mom": "rosa",
+  "grandma": "grandma"
+ },
+ "beats": [
+  {
+   "text": "In this town, lost things walk home by themselves. Leo lost his homework at school. It followed him home.",
+   "set": "school_front",
+   "place": {
+    "leo": [
+     -11,
+     0.5,
+     -90
+    ],
+    "mia": [
+     8,
+     -1.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "run",
+     "to": [
+      0,
+      0.5
+     ],
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w15"
+    },
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      -4,
+      0.5
+     ],
+     "at": "w16"
+    },
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "shock",
+     "at": "w15"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "props": [
+    {
+     "name": "homework",
+     "prop": "homework",
+     "pos": [
+      -8,
+      0.5,
+      0.4
+     ],
+     "path": [
+      [
+       "w9",
+       -8,
+       0.5,
+       0,
+       0.4
+      ],
+      [
+       "w15",
+       -5,
+       0.5,
+       20,
+       0.4
+      ],
+      [
+       "w18",
+       -2.2,
+       0.5,
+       0,
+       0.4
+      ]
+     ]
+    }
+   ],
+   "not_shown": {
+    "home": "homework follows Leo across school_front toward home"
+   },
+   "bus": "w2",
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": -25,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 25,
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": -25,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": 25,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "His soccer ball rolled back. Uphill. By itself.",
+   "set": "park",
+   "place": {
+    "leo": [
+     -2.5,
+     1.5,
+     0
+    ],
+    "mia": [
+     4,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w3"
+    },
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      2,
+      -2
+     ],
+     "at": "w5"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "props": [
+    {
+     "name": "ball",
+     "prop": "soccer_ball",
+     "pos": [
+      6,
+      -3,
+      0
+     ],
+     "path": [
+      [
+       "w0",
+       6,
+       -3,
+       0,
+       0
+      ],
+      [
+       "w3",
+       3,
+       -1,
+       180,
+       0
+      ],
+      [
+       "w6",
+       0.5,
+       0.8,
+       360,
+       0
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "prop:ball",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    },
+    {
+     "at": "w4",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -20
+    }
+   ]
+  },
+  {
+   "text": "Mia lost her cookie jar. It knocked on her door.",
+   "set": "driveway",
+   "place": {
+    "mia": [
+     -2.5,
+     2,
+     0
+    ],
+    "leo": [
+     3.5,
+     2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "mia",
+     "do": "face",
+     "face": "shock",
+     "at": "w6"
+    },
+    {
+     "who": "mia",
+     "do": "point",
+     "xy": [
+      0,
+      -3
+     ],
+     "at": "w7"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w6"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "props": [
+    {
+     "name": "cookie jar",
+     "prop": "cookie_jar",
+     "pos": [
+      0,
+      -6,
+      0
+     ],
+     "path": [
+      [
+       "w0",
+       0,
+       -6,
+       0,
+       0
+      ],
+      [
+       "w5",
+       0,
+       -3,
+       0,
+       0
+      ],
+      [
+       "w7",
+       0,
+       -2.6,
+       0,
+       0.5
+      ],
+      [
+       "w8",
+       0,
+       -3,
+       0,
+       0
+      ],
+      [
+       "w9",
+       0,
+       -2.6,
+       0,
+       0.5
+      ]
+     ]
+    }
+   ],
+   "not_shown": {
+    "door": "driveway house door behind jar, jar knocks at house front"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "mia",
+     "size": "close",
+     "height": "chest",
+     "az": 20,
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "mia",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "Nobody could throw anything away. Ever. Leo threw his broken toy in the trash. It came back.",
+   "set": "park",
+   "place": {
+    "leo": [
+     -2.5,
+     1,
+     0
+    ],
+    "mia": [
+     4,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "point",
+     "at": "w7"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w14"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "props": [
+    {
+     "name": "toy",
+     "prop": "controller",
+     "pos": [
+      -1,
+      2.2,
+      2.4
+     ],
+     "scale": 1.6,
+     "path": [
+      [
+       "w7",
+       -1,
+       2.2,
+       0,
+       2.4
+      ],
+      [
+       "w10",
+       2,
+       -1,
+       180,
+       3
+      ],
+      [
+       "w13",
+       4.5,
+       -3,
+       360,
+       0.3
+      ],
+      [
+       "w15",
+       2,
+       -1,
+       180,
+       0.4
+      ],
+      [
+       "w16",
+       0,
+       0.5,
+       0,
+       0.4
+      ]
+     ]
+    }
+   ],
+   "not_shown": {
+    "trash": "no trash prop; toy thrown to park edge and returns",
+    "broken": "controller as toy"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -25,
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 25,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -25,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "He buried it in the park. It dug itself out.",
+   "set": "park",
+   "place": {
+    "leo": [
+     -2.5,
+     1,
+     0
+    ],
+    "mia": [
+     4,
+     0.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "scrub",
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w7"
+    },
+    {
+     "who": "mia",
+     "do": "hop",
+     "at": "w8"
+    }
+   ],
+   "life": [
+    2,
+    1
+   ],
+   "props": [
+    {
+     "name": "mud",
+     "prop": "mud",
+     "pos": [
+      0.5,
+      -1,
+      0
+     ]
+    },
+    {
+     "name": "toy",
+     "prop": "controller",
+     "pos": [
+      0.5,
+      -1,
+      -0.6
+     ],
+     "scale": 1.6,
+     "path": [
+      [
+       "w0",
+       0.5,
+       -1,
+       0,
+       -0.6
+      ],
+      [
+       "w6",
+       0.5,
+       -1,
+       0,
+       -0.6
+      ],
+      [
+       "w8",
+       0.5,
+       -1,
+       30,
+       0.4
+      ],
+      [
+       "w9",
+       0.5,
+       -0.5,
+       0,
+       0.4
+      ]
+     ]
+    }
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "He gave it to Grandma. It walked home that night.",
+   "set": "driveway",
+   "place": {
+    "leo": [
+     -4.5,
+     1,
+     45
+    ],
+    "grandma": [
+     3.5,
+     3,
+     -45
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "give",
+     "to": "grandma",
+     "item": "controller",
+     "at": "w1"
+    },
+    {
+     "who": "grandma",
+     "do": "face",
+     "face": "happy",
+     "at": "w3"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w6"
+    },
+    {
+     "who": "grandma",
+     "do": "walk",
+     "to": [
+      2,
+      4.5
+     ],
+     "at": "w6"
+    },
+    {
+     "who": "grandma",
+     "do": "wave",
+     "at": "w8"
+    }
+   ],
+   "life": [
+    1,
+    0
+   ],
+   "props": [
+    {
+     "name": "toy",
+     "prop": "controller",
+     "pos": [
+      1,
+      2.5,
+      -2
+     ],
+     "scale": 1.6,
+     "path": [
+      [
+       "w0",
+       1,
+       2.5,
+       0,
+       -2
+      ],
+      [
+       "w5",
+       1,
+       2.5,
+       0,
+       0.4
+      ],
+      [
+       "w7",
+       -0.5,
+       3.5,
+       90,
+       0.4
+      ],
+      [
+       "w9",
+       -2,
+       4.5,
+       0,
+       0.4
+      ]
+     ]
+    }
+   ],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": 20,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -20,
+     "follow": true
+    },
+    {
+     "at": "w6",
+     "on": "grandma",
+     "size": "medium",
+     "height": "chest",
+     "az": -20
+    }
+   ]
+  },
+  {
+   "text": "Then Mom lost something important. Her wedding ring. She cried at dinner. Leo had an idea.",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     -3,
+     1,
+     30
+    ],
+    "leo": [
+     3,
+     1,
+     -30
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "cry",
+     "at": "w8"
+    },
+    {
+     "who": "mom",
+     "do": "pose",
+     "pose": "hands_on_face",
+     "at": "w9"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "sad",
+     "at": "w9"
+    },
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "think",
+     "at": "w14"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "happy",
+     "at": "w15"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "ring": "no ring prop in library; loss told, ring returns beat 8 with sign",
+    "wedding": "no prop"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": 20,
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -20,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": 20,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "He opened every door. He waited. And waited.",
+   "set": "driveway",
+   "place": {
+    "leo": [
+     -2.5,
+     2,
+     0
+    ],
+    "mom": [
+     3.5,
+     2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "pose",
+     "pose": "both_arms_up",
+     "at": "w1"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": -30,
+     "nod": 0,
+     "at": "w5"
+    },
+    {
+     "who": "leo",
+     "do": "look",
+     "turn": 30,
+     "nod": 0,
+     "at": "w7"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "sad",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "not_shown": {
+    "door": "house doors in driveway set background"
+   },
+   "look": "night",
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "At midnight, something small rolled down the street. The ring. It rolled straight to Mom's hand.",
+   "set": "driveway",
+   "place": {
+    "leo": [
+     -3,
+     2,
+     0
+    ],
+    "mom": [
+     2.5,
+     2,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      0,
+      -4
+     ],
+     "at": "w4"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "shock",
+     "at": "w9"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "joy",
+     "at": "w14"
+    },
+    {
+     "who": "leo",
+     "do": "hop",
+     "at": "w14"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "signs": [
+    {
+     "text": "RING!",
+     "over": "mom",
+     "show": "w9",
+     "hide": "w15",
+     "size": 0.6,
+     "z": 6.6,
+     "color": "#facc15"
+    }
+   ],
+   "not_shown": {
+    "ring": "no ring prop; RING! sign + sparkle",
+    "street": "driveway street",
+    "midnight": "night look",
+    "hand": "sign over Mom"
+   },
+   "look": "night",
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -25,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": 25,
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "mom",
+     "size": "medium",
+     "height": "chest",
+     "az": -25,
+     "follow": true
+    },
+    {
+     "at": "w12",
+     "on": "mom",
+     "size": "close",
+     "height": "chest",
+     "az": 25,
+     "follow": true
+    }
+   ]
+  },
+  {
+   "text": "She laughed. She cried. She hugged Leo tight.",
+   "set": "dining_room",
+   "place": {
+    "mom": [
+     -2.5,
+     1,
+     20
+    ],
+    "leo": [
+     2.5,
+     1,
+     -20
+    ]
+   },
+   "do": [
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "joy",
+     "at": "w1"
+    },
+    {
+     "who": "mom",
+     "do": "face",
+     "face": "cry",
+     "at": "w3"
+    },
+    {
+     "who": "mom",
+     "do": "walk",
+     "to": [
+      -0.8,
+      1
+     ],
+     "at": "w4"
+    },
+    {
+     "who": "leo",
+     "do": "walk",
+     "to": [
+      0.8,
+      1
+     ],
+     "at": "w4"
+    },
+    {
+     "who": "mom",
+     "do": "hug",
+     "to": "leo",
+     "at": "w5"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "happy",
+     "at": "w5"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "shots": [
+    {
+     "at": 0,
+     "on": "mom",
+     "size": "wide",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "That night, Leo lost something on purpose. His homework. Again. In the park. Far away.",
+   "set": "park",
+   "place": {
+    "leo": [
+     -4,
+     1,
+     -90
+    ],
+    "mia": [
+     8,
+     3.5,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "run",
+     "to": [
+      1,
+      1
+     ],
+     "at": 0
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "smug",
+     "at": "w6"
+    },
+    {
+     "who": "mia",
+     "do": "pose",
+     "pose": "shrug",
+     "at": "w9"
+    }
+   ],
+   "life": [
+    1,
+    1
+   ],
+   "props": [
+    {
+     "name": "homework",
+     "prop": "homework",
+     "pos": [
+      -6,
+      -2,
+      0.1
+     ]
+    }
+   ],
+   "look": "dusk",
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": 60,
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "leo",
+     "size": "medium",
+     "height": "chest",
+     "az": -30
+    },
+    {
+     "at": "w12",
+     "on": "prop:homework",
+     "size": "medium",
+     "height": "chest",
+     "az": 0
+    }
+   ]
+  },
+  {
+   "text": "In the morning, it was on his pillow. Some things always find you.",
+   "set": "bedroom",
+   "place": {
+    "leo": [
+     0,
+     1,
+     0
+    ]
+   },
+   "do": [
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "shock",
+     "at": "w4"
+    },
+    {
+     "who": "leo",
+     "do": "point",
+     "xy": [
+      -2,
+      -2
+     ],
+     "at": "w6"
+    },
+    {
+     "who": "leo",
+     "do": "face",
+     "face": "happy",
+     "at": "w10"
+    }
+   ],
+   "life": [
+    0,
+    0
+   ],
+   "props": [
+    {
+     "name": "homework",
+     "prop": "homework",
+     "pos": [
+      -2,
+      -2,
+      1.6
+     ]
+    }
+   ],
+   "signs": [
+    {
+     "text": "FOUND YOU",
+     "over": "leo",
+     "show": "w9",
+     "size": 0.55,
+     "z": 6.6,
+     "color": "#4ade80"
+    }
+   ],
+   "not_shown": {
+    "pillow": "no pillow prop; homework on bed"
+   },
+   "shots": [
+    {
+     "at": 0,
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    },
+    {
+     "at": "w4",
+     "on": "leo",
+     "size": "close",
+     "height": "chest",
+     "az": -15,
+     "follow": true
+    },
+    {
+     "at": "w8",
+     "on": "leo",
+     "size": "wide",
+     "height": "chest",
+     "az": 15,
+     "follow": true
+    }
+   ]
+  }
+ ]
+}

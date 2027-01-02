@@ -11,11 +11,11 @@ on:
     inputs:
       clip:
         description: Clip folder name under bounce/clips
-        default: fall_up
+        default: lost_home
         required: true
       segments:
         description: Segment indexes as JSON list
-        default: "[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]"
+        default: "[0,1,2,3,4,5,6,7,8,9,10,11]"
         required: true
   push:
     paths:
@@ -23,7 +23,7 @@ on:
       - ".github/workflows/town-story.yml"
 
 env:
-  CLIP: ${{ inputs.clip || 'fall_up' }}
+  CLIP: ${{ inputs.clip || 'lost_home' }}
 
 jobs:
   prepare:
@@ -55,7 +55,7 @@ jobs:
         run: python tools/make_new_cast.py
       - name: Synthesize narration and timings
         working-directory: engine
-        run: python make_video.py voice "$CLIP" --target 55
+        run: python make_video.py voice "$CLIP" --target 50
       - uses: actions/upload-artifact@v4
         with:
           name: voice-${{ env.CLIP }}
@@ -70,7 +70,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        seg: ${{ fromJSON(inputs.segments || '[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14]') }}
+        seg: ${{ fromJSON(inputs.segments || '[0,1,2,3,4,5,6,7,8,9,10,11]') }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -123,14 +123,14 @@ jobs:
       - name: Generate 12 new cast members
         working-directory: engine
         run: python tools/make_new_cast.py
-      - name: Render segment ${{ matrix.seg }} (1080x1920, final, 24fps)
+      - name: Render segment ${{ matrix.seg }} (720x1280, lean, 24fps)
         working-directory: engine
         env:
           SEG: ${{ matrix.seg }}
           BLENDER: /home/runner/blender/blender
         run: |
           python bounce/run.py bounce/clips/$CLIP/story.py \
-            --fps 24 --res 1080x1920 --samples 24 --quality final --sheet-only \
+            --fps 24 --res 720x1280 --samples 8 --lean --sheet-only \
             --out bounce/clips/$CLIP/segs/${{ matrix.seg }}
       - uses: actions/upload-artifact@v4
         with:
@@ -184,7 +184,7 @@ jobs:
       - run: pip install -r engine/requirements.txt
       - name: Composite captions, narration, SFX, music
         working-directory: engine
-        run: python bounce/tools/story_render.py bounce/clips/$CLIP --only-post --res 1080x1920
+        run: python bounce/tools/story_render.py bounce/clips/$CLIP --only-post --res 720x1280
       - uses: actions/upload-artifact@v4
         with:
           name: town-story-${{ env.CLIP }}
