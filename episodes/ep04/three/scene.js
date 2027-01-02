@@ -35,7 +35,7 @@ B.house({ at: [9.3, 7.8, 0], floors: 2, walls: 'siding', wall: '#B8D8B0', roof: 
 STREET_PROPS.push(...B.dress({ area: [-8.5, 4.9, 8.5, 5.6], items: { bush: 5, pot: 3, bench: 2, mailbox: 2 }, seed: 4, minGap: 0.9,
           avoid: [[-4.6, 5.2, 1.6], [4.6, 5.2, 1.4], [0, 5.0, 1.4], [2.2, 5.0, 1.2]] }));
 STREET_PROPS.push(...B.dress({ area: [-13, 11, 13, 13.5], items: { tree: 7, pine: 4 }, seed: 9, minGap: 1.8 }));
-for (const x of [-6.5, 2.2, 6.5]) {
+for (const x of [-6.5, 2.2]) {
   STREET_PROPS.push(box('post' + x, [0.12, 0.12, 3.2], [x, 3.4, 1.6], mat('iron', { color: '#2F3440', rough: 0.5 }), 0.02));
   STREET_PROPS.push(box('lamp' + x, [0.42, 0.42, 0.42], [x, 3.4, 3.35], mat('lamp', { color: '#FFE7A8', rough: 0.6, emit: 1.2 }), 0.05));
 }
@@ -109,7 +109,7 @@ for (let i = 0; i < 14; i++) {
   const x = 4.3 + (i % 7) * 0.42, y = 4.85 + Math.floor(i / 7) * 0.35;
   box('notepile' + i, [0.34, 0.26, 0.05 + (i % 3) * 0.03], [x, y, 0.06], mat('np' + (i % 4), { color: noteCols[i % 4], rough: 0.9 }), 0.005, false);
 }
-const BIGCAL = panel('bigcal', CT.sign({ number: '', text: 'DAY 1\nDAY 1\nDAY 1', icon: 'none', bg: '#FFFFFF', ink: '#D7263D' }), [1.45, 1.85], [5.85, 5.5, 1.8]);
+const BIGCAL = panel('bigcal', CT.sign({ number: '', text: 'DAY 1\nDAY 1\nDAY 1', icon: 'none', bg: '#FFFFFF', ink: '#D7263D' }), [1.2, 1.55], [5.6, 5.5, 1.75]);
 
 function heroNote(name, num, lines, bg = '#FFF6DF') {
   const m = panel(name, CT.sign({ number: num, text: lines, icon: 'eye', ban: false, bg, ink: '#1E1E24' }),
@@ -131,7 +131,7 @@ function roomShell(cx, cy, w, d, h, wallC, floorC) {
   part(g, new THREE.BoxGeometry(w, 0.14, h), wallM, [0, d/2, h/2]);                        // back wall
   part(g, new THREE.BoxGeometry(0.14, d, h), wallM, [-w/2, 0, h/2]);                       // left wall
   part(g, new THREE.BoxGeometry(0.14, d, h), wallM, [w/2, 0, h/2]);                        // right wall
-  part(g, new THREE.BoxGeometry(w, d + 2.6, 0.1), std('#F7EFE0', 0.95), [0, -1.3, h]); // full ceiling
+  part(g, new THREE.BoxGeometry(w, d + 2.6, 0.1), new THREE.MeshStandardMaterial({ color: new THREE.Color('#F7EFE0'), roughness: 0.95, emissive: new THREE.Color('#8A7A66'), emissiveIntensity: 0.35 }), [0, -1.3, h]); // full ceiling
   part(g, new THREE.BoxGeometry(w, 0.06, 0.22), std('#FFFFFF', 0.9), [0, d/2 - 0.1, 0.11]);     // skirting
   return g;
 }
@@ -141,23 +141,20 @@ const BEDROOM = roomShell(-4.15, 4.15, 5.4, 3.6, 3.4, '#F3E2C7', '#B98A5A');
   part(g, new THREE.BoxGeometry(1.5, 0.06, 1.7), std('#BFE3FF', 0.3), [-1.55, 1.72, 2.35]);
   part(g, new THREE.BoxGeometry(0.07, 0.08, 1.7), std('#FFFFFF', 0.8), [-1.55, 1.7, 2.35]);
   part(g, new THREE.BoxGeometry(1.5, 0.08, 0.07), std('#FFFFFF', 0.8), [-1.55, 1.7, 2.35]);
-  for (const dx of [-2.42, -0.68]) part(g, new THREE.BoxGeometry(0.24, 0.1, 1.95), std('#E63946', 0.9), [dx, 1.68, 2.3]);
   part(g, new THREE.BoxGeometry(1.0, 0.55, 2.3), std('#8A6A45', 0.85), [2.05, 1.45, 1.15]);   // wardrobe
   part(g, new THREE.BoxGeometry(0.05, 0.06, 0.5), std('#5B4632', 0.8), [1.85, 1.14, 1.2]);
   part(g, new THREE.BoxGeometry(0.05, 0.06, 0.5), std('#5B4632', 0.8), [2.25, 1.14, 1.2]);
-  part(g, new THREE.BoxGeometry(1.5, 0.3, 0.07), std('#A67C52', 0.85), [0.75, 1.62, 2.75]);   // shelf
-  for (let i = 0; i < 5; i++) part(g, new THREE.BoxGeometry(0.16, 0.2, 0.42), std(['#E63946','#2FA36B','#FFB703','#3E7CB1','#9B6BFF'][i], 0.8), [0.25 + i*0.24, 1.6, 3.0]);
   part(g, new THREE.BoxGeometry(2.6, 1.9, 0.03), std('#C95D7B', 0.95), [-0.3, -0.2, 0.1]);     // rug
   part(g, new THREE.BoxGeometry(2.2, 1.55, 0.035), std('#E8A2B8', 0.95), [-0.3, -0.2, 0.105]);
 }
 const CELLAR = roomShell(5.15, 4.35, 4.6, 3.4, 3.3, '#6E6258', '#4A423A');
 { const g = CELLAR; // beams, hanging bulb, crates, pipes: basement interior
   for (let i = 0; i < 3; i++) part(g, new THREE.BoxGeometry(4.6, 0.18, 0.22), std('#4A3A2C', 0.95), [0, -1.0 + i*1.0, 3.35]);
-  part(g, new THREE.CylinderGeometry(0.025, 0.025, 0.7, 8), std('#2F3440', 0.6), [0.4, 0.2, 3.0]);
+  part(g, new THREE.CylinderGeometry(0.025, 0.025, 0.7, 8), std('#2F3440', 0.6), [0.4, 0.2, 3.0], [PI/2, 0, 0]);
   const bulb = part(g, new THREE.SphereGeometry(0.14, 14, 10), new THREE.MeshStandardMaterial({ color: new THREE.Color('#FFE7A8'), emissive: new THREE.Color('#FFC95E'), emissiveIntensity: 1.6 }), [0.4, 0.2, 2.6]);
   part(g, new THREE.BoxGeometry(0.7, 0.7, 0.7), std('#8A6A45', 0.9), [-1.75, 1.15, 0.35]);
   part(g, new THREE.BoxGeometry(0.55, 0.55, 0.55), std('#A67C52', 0.9), [-1.7, 1.1, 0.98]);
-  part(g, new THREE.CylinderGeometry(0.09, 0.09, 4.4, 10), std('#7A828E', 0.5), [0, 1.55, 3.05], [0, 0, PI/2]);
+  part(g, new THREE.CylinderGeometry(0.09, 0.09, 4.4, 10), std('#7A828E', 0.5), [0, 1.55, 3.05], [0, PI/2, 0]);
 }
 
 const leoSpec = {
@@ -235,7 +232,7 @@ function wake(f) {
   L.loc(f, BEDPOS).rot(f, BEDROT).pose(f, LYING).expr(f, EXPR.sleep);
   L.pose(f + 10, { armL: [-0.9, 0, -0.4], armR: [-0.9, 0, 0.4], neck: [0.12, 0, 0] }).expr(f + 10, EXPR.surprised);
   L.loc(f + 16, [-4.6, 4.25, 0.55]).rot(f + 16, [-0.75, 0, 0]);
-  L.pose(f + 20, { armL: [-2.4, 0, -0.45], armR: [-2.4, 0, 0.45], neck: [-0.1, 0, 0], legL: [-1.1, 0, 0.05], legR: [-1.1, 0, -0.05] });
+  L.pose(f + 20, { armL: [-2.9, 0, -0.7], armR: [-2.9, 0, 0.7], neck: [-0.1, 0, 0], legL: [-1.1, 0, 0.05], legR: [-1.1, 0, -0.05] });
   L.loc(f + 28, [-4.3, 3.9, 0.5]).rot(f + 28, [-0.35, 0, 0.5]);
   L.pose(f + 28, { legL: [-1.2, 0, 0.1], legR: [-0.7, 0, -0.1], armL: [0.5, 0, -0.7], armR: [0.5, 0, 0.7] });
   L.loc(f + 36, [-4.05, 3.45, 0.1]).rot(f + 36, [-0.1, 0, 0.25]);
@@ -247,7 +244,7 @@ function wake(f) {
 pL.put(1, [-0.6, 2.5, 0], 0.1); L.pose(1, { armR: [-2.6, 0, 0.55], neck: [0, 0, 0.22] }).expr(1, EXPR.surprised);
 L.pose(35, { armR: [-2.6, 0, 0.95], neck: [0, 0, -0.18] }).pose(70, { armL: [0, 0, -0.9], armR: [0, 0, 0.9] }).expr(70, EXPR.sad);
 wake(71);
-L.pose(122, { hips: [0.55, 0, 0], armR: [0.9, 0, 0.3], neck: [0.16, 0, 0] }).expr(122, EXPR.surprised);
+L.pose(122, { hips: [0.45, 0, 0], armR: [0.9, 0, 0.3], neck: [-0.15, 0, 0] }).expr(122, EXPR.surprised);
 L.rot(122, [0, 0, -0.85]); L.rot(134, [0, 0, -0.3]);
 L.pose(134, { armR: [-2.2, 0, 0.3], neck: [-0.1, 0, 0] });
 pL.put(141, [-3.3, 3.1, 0], 0.35); L.pose(141, { armL: [-1.6, 0, -0.3], armR: [-1.6, 0, 0.3] }).expr(141, EXPR.scared);
@@ -316,9 +313,9 @@ const cam = cameraCuts(E, [
   { from: 141, keys: [[141, [-2.95, -0.5, 2.0, -3.35, 4.0, 1.15]], [210, [-2.95, -0.1, 1.95, -3.35, 4.0, 1.1]]] },
   { from: 211, keys: [[211, [-4.3, 0.6, 2.2, -4.4, 4.2, 0.9]], [280, [-3.0, 0.2, 2.0, -3.5, 4.1, 1.1]]] },
   { from: 281, keys: [[281, [-4.3, 0.6, 2.2, -4.4, 4.2, 0.9]], [350, [-3.05, -0.2, 1.95, -3.45, 3.9, 1.05]]] },
-  { from: 351, keys: [[351, [-2.3, -1.3, 1.9, -1.7, 3.7, 1.0]], [420, [0.9, 0.5, 1.7, 1.9, 4.7, 1.1]]] },
+  { from: 351, keys: [[351, [-2.5, -1.4, 1.9, -1.9, 3.7, 1.0]], [420, [0.9, 0.5, 1.7, 1.9, 4.7, 1.1]]] },
   { from: 421, keys: [[421, [4.2, 0.9, 2.0, 4.95, 4.9, 1.2]], [500, [4.5, 1.2, 2.0, 5.1, 5.0, 1.25]]] },
-  { from: 501, keys: [[501, [4.1, 0.9, 2.05, 4.95, 4.9, 1.25]], [570, [4.3, 1.2, 2.0, 5.05, 5.0, 1.3]]] },
+  { from: 501, keys: [[501, [4.05, 0.7, 2.05, 4.85, 4.9, 1.25]], [570, [4.25, 1.0, 2.0, 4.95, 5.0, 1.3]]] },
   { from: 571, keys: [[571, [-4.3, 0.6, 2.2, -4.4, 4.2, 0.9]], [650, [-4.0, 0.9, 2.0, -4.2, 4.0, 0.95]]] },
   { from: 651, keys: [[651, [2.7, -4.1, 2.2, 2.9, 3.7, 1.0]], [720, [2.8, -3.8, 2.1, 2.95, 3.75, 1.0]]] },
   { from: 721, keys: [[721, [2.75, -4.0, 2.15, 2.9, 3.7, 1.0]], [790, [2.85, -3.7, 2.05, 2.95, 3.75, 1.05]]] },
