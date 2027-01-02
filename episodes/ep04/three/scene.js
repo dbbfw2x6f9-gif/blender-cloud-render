@@ -34,7 +34,7 @@ B.house({ at: [9.3, 7.8, 0], floors: 2, walls: 'siding', wall: '#B8D8B0', roof: 
 B.dress({ area: [-8.5, 4.9, 8.5, 5.6], items: { bush: 5, pot: 3, bench: 2, mailbox: 2 }, seed: 4, minGap: 0.9,
           avoid: [[-4.6, 5.2, 1.6], [4.6, 5.2, 1.4], [0, 5.0, 1.4], [2.2, 5.0, 1.2]] });
 B.dress({ area: [-13, 11, 13, 13.5], items: { tree: 7, pine: 4 }, seed: 9, minGap: 1.8 });
-for (const x of [-6.5, -2.85, 2.2, 6.5]) {
+for (const x of [-6.5, -1.55, 2.2, 6.5]) {
   box('post' + x, [0.12, 0.12, 3.2], [x, 3.4, 1.6], mat('iron', { color: '#2F3440', rough: 0.5 }), 0.02);
   box('lamp' + x, [0.42, 0.42, 0.42], [x, 3.4, 3.35], mat('lamp', { color: '#FFE7A8', rough: 0.6, emit: 1.2 }), 0.05);
 }
@@ -113,7 +113,7 @@ for (let i = 0; i < 14; i++) {
   const x = 4.3 + (i % 7) * 0.42, y = 4.85 + Math.floor(i / 7) * 0.35;
   box('notepile' + i, [0.34, 0.26, 0.05 + (i % 3) * 0.03], [x, y, 0.06], mat('np' + (i % 4), { color: noteCols[i % 4], rough: 0.9 }), 0.005, false);
 }
-const BIGCAL = panel('bigcal', CT.sign({ number: '', text: 'DAY 1\nDAY 1\nDAY 1', icon: 'none', bg: '#FFFFFF', ink: '#D7263D' }), [1.05, 1.35], [0.95, 5.45, 1.6]);
+const BIGCAL = panel('bigcal', CT.sign({ number: '', text: 'DAY 1\nDAY 1\nDAY 1', icon: 'none', bg: '#FFFFFF', ink: '#D7263D' }), [1.45, 1.85], [5.9, 5.9, 1.8]);
 
 function heroNote(name, num, lines, bg = '#FFF6DF') {
   const m = panel(name, CT.sign({ number: num, text: lines, icon: 'eye', ban: false, bg, ink: '#1E1E24' }),
@@ -125,18 +125,53 @@ const NOTE2 = heroNote('note2', '2', "DON'T OPEN\nTHE BASEMENT");
 const NOTE3 = heroNote('note3', '3', "DON'T TRUST\nYESTERDAY'S ME");
 const NOTE4 = heroNote('note4', '', 'TRUST\nTHE NEIGHBOR', '#DFF5D8');
 
+
+// ---- Interior sets (2027-01-02: bedroom/basement must be indoors, not bed on street) ----
+function roomShell(cx, cy, w, d, h, wallC, floorC) {
+  const g = propGroup(); g.position.set(cx, cy, 0);
+  const wallM = std(wallC, 0.95), floorM = std(floorC, 0.9);
+  part(g, new THREE.BoxGeometry(w, d, 0.08), floorM, [0, 0, 0.04]);                       // floor
+  for (let i = 0; i < 7; i++) part(g, new THREE.BoxGeometry(w, 0.03, 0.012), std('#8A6A45', 0.9), [0, -d/2 + (i+0.5)*d/7, 0.085]);
+  part(g, new THREE.BoxGeometry(w, 0.14, h), wallM, [0, d/2, h/2]);                        // back wall
+  part(g, new THREE.BoxGeometry(0.14, d, h), wallM, [-w/2, 0, h/2]);                       // left wall
+  part(g, new THREE.BoxGeometry(0.14, d, h), wallM, [w/2, 0, h/2]);                        // right wall
+  part(g, new THREE.BoxGeometry(w, 0.5, 0.1), std('#FFFFFF', 0.9), [0, d/2 - 0.28, h - 0.05]); // ceiling strip
+  part(g, new THREE.BoxGeometry(w, 0.06, 0.22), std('#FFFFFF', 0.9), [0, d/2 - 0.1, 0.11]);     // skirting
+  return g;
+}
+const BEDROOM = roomShell(-4.15, 4.15, 5.4, 3.6, 4.0, '#F3E2C7', '#B98A5A');
+{ // bedroom window with curtains + morning light panel on back wall, wardrobe, shelf, lamp glow
+  const g = BEDROOM;
+  part(g, new THREE.BoxGeometry(1.5, 0.06, 1.7), std('#BFE3FF', 0.3), [-1.2, 1.72, 2.35]);
+  part(g, new THREE.BoxGeometry(0.07, 0.08, 1.7), std('#FFFFFF', 0.8), [-1.2, 1.7, 2.35]);
+  part(g, new THREE.BoxGeometry(1.5, 0.08, 0.07), std('#FFFFFF', 0.8), [-1.2, 1.7, 2.35]);
+  for (const dx of [-2.05, -0.35]) part(g, new THREE.BoxGeometry(0.34, 0.1, 1.95), std('#E63946', 0.9), [dx, 1.68, 2.3]);
+  part(g, new THREE.BoxGeometry(1.0, 0.55, 2.3), std('#8A6A45', 0.85), [2.05, 1.45, 1.15]);   // wardrobe
+  part(g, new THREE.BoxGeometry(0.05, 0.06, 0.5), std('#5B4632', 0.8), [1.85, 1.14, 1.2]);
+  part(g, new THREE.BoxGeometry(0.05, 0.06, 0.5), std('#5B4632', 0.8), [2.25, 1.14, 1.2]);
+  part(g, new THREE.BoxGeometry(1.5, 0.3, 0.07), std('#A67C52', 0.85), [0.75, 1.62, 2.75]);   // shelf
+  for (let i = 0; i < 5; i++) part(g, new THREE.BoxGeometry(0.16, 0.2, 0.42), std(['#E63946','#2FA36B','#FFB703','#3E7CB1','#9B6BFF'][i], 0.8), [0.25 + i*0.24, 1.6, 3.0]);
+  part(g, new THREE.BoxGeometry(2.6, 1.9, 0.03), std('#C95D7B', 0.95), [-0.3, -0.2, 0.1]);     // rug
+  part(g, new THREE.BoxGeometry(2.2, 1.55, 0.035), std('#E8A2B8', 0.95), [-0.3, -0.2, 0.105]);
+}
+const CELLAR = roomShell(5.15, 4.35, 4.6, 3.4, 3.6, '#6E6258', '#4A423A');
+{ const g = CELLAR; // beams, hanging bulb, crates, pipes: basement interior
+  for (let i = 0; i < 3; i++) part(g, new THREE.BoxGeometry(4.6, 0.18, 0.22), std('#4A3A2C', 0.95), [0, -1.0 + i*1.0, 3.35]);
+  part(g, new THREE.CylinderGeometry(0.025, 0.025, 0.7, 8), std('#2F3440', 0.6), [0.4, 0.2, 3.0]);
+  const bulb = part(g, new THREE.SphereGeometry(0.14, 14, 10), new THREE.MeshStandardMaterial({ color: new THREE.Color('#FFE7A8'), emissive: new THREE.Color('#FFC95E'), emissiveIntensity: 1.6 }), [0.4, 0.2, 2.6]);
+  part(g, new THREE.BoxGeometry(0.7, 0.7, 0.7), std('#8A6A45', 0.9), [-1.75, 1.15, 0.35]);
+  part(g, new THREE.BoxGeometry(0.55, 0.55, 0.55), std('#A67C52', 0.9), [-1.7, 1.1, 0.98]);
+  part(g, new THREE.CylinderGeometry(0.09, 0.09, 4.4, 10), std('#7A828E', 0.5), [0, 1.55, 3.05], [0, 0, PI/2]);
+}
+
 const leoSpec = {
   outfit: { front: CT.hoodieFront({ color: '#2FA36B', badge: 'star', badgeColor: '#FFD166' }), back: CT.hoodieBack({ color: '#2FA36B' }),
             sleeve: CT.sleeve({ color: '#2FA36B' }), leg: CT.jeansSneakers({ denim: '#3A3F4A', shoe: '#FFFFFF', stripe: '#2FA36B' }) },
-  faces: CT.faceSheet({ eyes: 'round', freckles: true }), skin: '#E8B48C', scale: 0.92,
-  hair: { color: '#241A12', cap: 0.18, back: 'short', sides: 'short', fringe: 'none', top: 'flat' },
+  faces: CT.faceSheet({ eyes: 'round', freckles: true }), skin: '#F2C79B', scale: 0.92,
+  hair: { color: '#74300D', cap: 0.42, back: 'short', sides: 'short', fringe: 'straight', top: 'flat' },
 };
 const LEO = AV.buildAvatar('Leo', leoSpec);
-{ const capM = std('#1F3A6E', 0.6);
-  const cap = new THREE.Mesh(new THREE.SphereGeometry(0.245, 20, 14), capM);
-  cap.scale.set(1, 1, 0.62); cap.position.set(0, 0.01, 0.335); LEO.neck.add(cap);
-  const brim = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.27, 0.03), capM);
-  brim.position.set(0, -0.30, 0.30); brim.rotation.x = 0.12; LEO.neck.add(brim); }
+// Leo: no cap/brim (2027-01-02 full-check fix: brim covered eyes when head bowed; reference layered hair only)
 const NEIGHBOR = AV.buildAvatar('Neighbor', {
   outfit: { front: CT.tshirt({ color: '#2B3A67', graphic: 'none' }), back: CT.tshirt({ color: '#2B3A67', graphic: 'none' }),
             sleeve: CT.sleeve({ color: '#2B3A67' }), leg: CT.jeansSneakers({ denim: '#23283B', shoe: '#1A1A1A', stripe: '#2B3A67' }) },
@@ -162,8 +197,8 @@ function kid(name, color, skin, hairColor, scale = 0.9) {
 const K1 = kid('Kid1', '#E63946', '#8A5A3B', '#14100C');
 const K2 = kid('Kid2', '#FFB703', '#F2C9A5', '#7A4A1E', 0.86);
 const crowd = createCrowd(E, AV, { count: 8, area: [-6.4, 5.5, 6.4, 6.4], seed: 21, minGap: 1.15, faceToward: [0, 1.5],
-  avoid: [[-4.6, 5.2, 1.7], [4.6, 5.2, 1.5], [0, 5.0, 1.4], [2.2, 5.0, 1.3], [-1.35, 5.2, 1.1], ...clearPath([[0, 4.6], [0, 2.6]], 0.9)] });
-crowd.react(20, 'look', { at: [0, 2] }); crowd.react(660, 'look', { at: [4.6, 4.2] }); crowd.react(760, 'cheer');
+  avoid: [[-4.6, 5.2, 1.7], [4.6, 5.2, 1.5], [0, 5.0, 1.4], [2.2, 5.0, 1.3], [-1.35, 5.2, 1.1], [-2.85, 4.6, 1.3], [0.75, 5.3, 1.4], [5.6, 5.4, 1.6], ...clearPath([[0, 4.6], [0, 2.6]], 0.9)] });
+crowd.react(20, 'look', { at: [0, 2] }); crowd.react(660, 'look', { at: [4.15, 4.4] }); crowd.react(760, 'cheer');
 
 function placer(A) {
   let cur = null;
@@ -202,7 +237,7 @@ const LYING = { legL: [-0.15, 0, 0], legR: [0.15, 0, 0], armL: [0.4, 0, -0.5], a
 const BEDPOS = [-4.6, 4.02, 0.68], BEDROT = [-PI / 2 + 0.1, 0, 0];
 function wake(f) {
   L.loc(f, BEDPOS).rot(f, BEDROT).pose(f, LYING).expr(f, EXPR.sleep);
-  L.pose(f + 10, { armL: [-0.9, 0, -0.4], armR: [-0.9, 0, 0.4], neck: [0.25, 0, 0] }).expr(f + 10, EXPR.surprised);
+  L.pose(f + 10, { armL: [-0.9, 0, -0.4], armR: [-0.9, 0, 0.4], neck: [0.12, 0, 0] }).expr(f + 10, EXPR.surprised);
   L.loc(f + 16, [-4.6, 4.3, 0.62]).rot(f + 16, [-1.02, 0, 0]);
   L.pose(f + 20, { armL: [-2.7, 0, -0.45], armR: [-2.7, 0, 0.45], neck: [-0.15, 0, 0] });
   L.loc(f + 28, [-4.3, 3.9, 0.5]).rot(f + 28, [-0.35, 0, 0.5]);
@@ -216,52 +251,55 @@ function wake(f) {
 pL.put(1, [-0.6, 2.5, 0], 0.1); L.pose(1, { armR: [-2.6, 0, 0.55], neck: [0, 0, 0.22] }).expr(1, EXPR.surprised);
 L.pose(35, { armR: [-2.6, 0, 0.95], neck: [0, 0, -0.18] }).pose(70, { armL: [0, 0, -0.9], armR: [0, 0, 0.9] }).expr(70, EXPR.sad);
 wake(71);
-L.pose(122, { hips: [0.55, 0, 0], armR: [0.9, 0, 0.3], neck: [0.4, 0, 0] }).expr(122, EXPR.surprised);
+L.pose(122, { hips: [0.55, 0, 0], armR: [0.9, 0, 0.3], neck: [0.16, 0, 0] }).expr(122, EXPR.surprised);
+L.rot(122, [0, 0, -0.85]); L.rot(134, [0, 0, -0.3]);
 L.pose(134, { armR: [-2.2, 0, 0.3], neck: [-0.1, 0, 0] });
 pL.put(141, [-3.3, 3.1, 0], 0.35); L.pose(141, { armL: [-1.6, 0, -0.3], armR: [-1.6, 0, 0.3] }).expr(141, EXPR.scared);
 L.loc(185, [-3.55, 2.95, 0]).pose(185, { armL: [-0.8, 0, -0.5], armR: [-0.8, 0, 0.5], hips: [0.18, 0, 0] });
-L.pose(210, { neck: [0.2, 0, 0.3] }).expr(210, EXPR.sad);
+L.pose(210, { neck: [0.1, 0, 0.3] }).expr(210, EXPR.sad); L.loc(210, [-3.55, 2.95, 0]).rot(210, [0, 0, 0.35]);
 wake(211);
 L.pose(262, { armL: [-1.6, 0, -0.3], armR: [-1.6, 0, 0.3] }).expr(262, EXPR.scared);
-L.pose(280, { neck: [0, 0, -0.45], armR: [-1.9, 0, 0.2] });
+L.pose(280, { neck: [0, 0, -0.45], armR: [-1.9, 0, 0.2] }); L.loc(280, [-3.95, 3.25, 0]).rot(280, [0, 0, 0.15]);
 wake(281);
-L.pose(332, { armL: [-2.9, 0, -0.5], armR: [-2.9, 0, 0.5], neck: [0.3, 0, 0] }).expr(332, EXPR.scared);
-L.pose(350, { armL: [-2.7, 0, -0.8], armR: [-2.7, 0, 0.8], hips: [0.15, 0, 0] });
+L.pose(332, { armL: [-2.9, 0, -0.5], armR: [-2.9, 0, 0.5], neck: [0.14, 0, 0] }).expr(332, EXPR.scared);
+L.pose(350, { armL: [-2.7, 0, -0.8], armR: [-2.7, 0, 0.8], hips: [0.15, 0, 0] }); L.loc(350, [-3.95, 3.25, 0]).rot(350, [0, 0, 0.15]);
 walk2(L, 351, 398, [-3.95, 3.25], [1.55, 4.35], { step: 4, amp: 0.7, run: true, fromRot: 0.15, toRot: -0.5 });
 pL.note([1.55, 4.35, 0], -0.5);
 L.pose(404, { armR: [-1.5, 0, 0.25], hips: [0.2, 0, 0] }).expr(404, EXPR.surprised);
-L.pose(420, { armL: [0, 0, -1.0], armR: [0, 0, 1.0], neck: [0.25, 0, 0] }).expr(420, EXPR.scared);
-pL.put(421, [4.35, 3.75, 0], -0.55); L.pose(421, { armL: [0.5, 0, -0.4], armR: [0.5, 0, 0.4], neck: [0.3, 0, 0] }).expr(421, EXPR.scared);
+L.pose(420, { armL: [0, 0, -1.0], armR: [0, 0, 1.0], neck: [0.12, 0, 0] }).expr(420, EXPR.scared);
+pL.put(421, [4.35, 3.75, 0], -0.55); L.pose(421, { armL: [0.5, 0, -0.4], armR: [0.5, 0, 0.4], neck: [0.14, 0, 0] }).expr(421, EXPR.scared);
 L.pose(465, { neck: [0, 0, 0.4] }).pose(500, { neck: [0.15, 0, -0.35], armR: [-1.4, 0, 0.3] });
-pL.put(501, [-0.7, 3.5, 0], 0.25); L.pose(501, { armR: [-1.9, 0, 0.15] }).expr(501, EXPR.surprised);
+pL.put(501, [3.55, 3.5, 0], 0.35); L.pose(501, { armR: [-1.9, 0, 0.15] }).expr(501, EXPR.surprised);
 L.pose(535, { neck: [0, 0, 0.3] }).pose(555, { neck: [0, 0, -0.3] }).pose(570, { armL: [-2.8, 0, -0.5], armR: [-2.8, 0, 0.5] }).expr(570, EXPR.scared);
-wake(571); wake(612);
-L.pose(650, { armL: [0, 0, -1.1], armR: [0, 0, 1.1], neck: [0.3, 0, 0] }).expr(650, EXPR.sad);
-pL.put(651, [1.2, 2.6, 0], -0.5); L.pose(651, { neck: [0.25, 0, 0] }).expr(651, EXPR.sad);
+L.loc(570, [3.55, 3.5, 0]).rot(570, [0, 0, 0.35]); // hold: no drift into S09 bed pose
+wake(571); wake(608); // ends 650 so S10 put(651) is not overridden
+L.pose(650, { armL: [0, 0, -1.1], armR: [0, 0, 1.1], neck: [0.14, 0, 0] }).expr(650, EXPR.sad);
+pL.put(651, [2.05, 2.75, 0], -0.1); L.pose(651, { neck: [0.12, 0, 0] }).expr(651, EXPR.sad);
 L.pose(695, { neck: [0, 0, 0.2], armR: [-0.8, 0, 0.3] }).expr(695, EXPR.surprised);
 L.pose(735, { armR: [-2.7, 0, 0.4] }).expr(735, EXPR.smile);
 L.pose(752, { armR: [-2.7, 0, 0.9], neck: [0, 0, 0.15] }).pose(770, { armR: [-2.7, 0, 0.4] });
 L.pose(790, { armL: [-2.5, 0, -0.45], armR: [-2.5, 0, 0.45], neck: [-0.1, 0, 0] }).expr(790, EXPR.laugh);
-pL.put(791, [-2.85, 3.85, 0.42], 0); L.pose(791, { legL: [-PI / 2, 0, 0], legR: [-PI / 2, 0, 0], armR: [-1.2, 0, 0.25], neck: [0.35, 0, 0] }).expr(791, EXPR.smile);
-L.pose(812, { legL: [-PI / 2, 0, 0], legR: [-PI / 2, 0, 0], armR: [-1.35, 0, 0.45], neck: [0.4, 0, 0] });
-pL.put(826, [-3.95, 3.3, 0], 0.3); L.pose(826, { hips: [0.6, 0, 0], armR: [0.95, 0, 0.3], neck: [0.4, 0, 0] });
+pL.put(791, [-2.85, 3.85, 0.42], 0); L.pose(791, { legL: [-PI / 2, 0, 0], legR: [-PI / 2, 0, 0], armR: [-1.2, 0, 0.25], neck: [0.16, 0, 0] }).expr(791, EXPR.smile);
+L.pose(812, { legL: [-PI / 2, 0, 0], legR: [-PI / 2, 0, 0], armR: [-1.35, 0, 0.45], neck: [0.16, 0, 0] });
+pL.put(826, [-3.95, 3.3, 0], -0.85); L.pose(826, { hips: [0.6, 0, 0], armR: [0.95, 0, 0.3], neck: [0.16, 0, 0] });
 pL.put(842, BEDPOS); L.pose(842, LYING).expr(842, EXPR.sleep); L.rot(842, BEDROT);
 wake(851);
-L.pose(898, { armR: [-2.7, 0, 0.5] }).expr(898, EXPR.laugh);
+L.pose(878, { armR: [-2.7, 0, 0.45], neck: [0, 0, 0.12] }).expr(878, EXPR.smile);
+L.pose(892, { armR: [-2.7, 0, 0.9], neck: [0, 0, -0.1] }).pose(900, { armR: [-2.7, 0, 0.45] }).expr(900, EXPR.smile);
 
 pN.put(1, [4.6, 4.9, 0], 0.15); N.pose(1, { armR: [-2.7, 0, 0.4] }).expr(1, EXPR.smile);
 N.pose(30, { armR: [-2.7, 0, 0.9] }).pose(55, { armR: [-2.7, 0, 0.4] });
-pN.put(141, [4.6, 4.9, 0], 0.15); N.pose(141, { armR: [-2.7, 0, 0.4] });
+pN.put(141, [-5.35, 6.6, 0], 0.15); // neighbor outside bedroom window, waving N.pose(141, { armR: [-2.7, 0, 0.4] });
 N.pose(170, { armR: [-2.7, 0, 0.9] }).pose(195, { armR: [-2.7, 0, 0.4] });
 pN.put(351, [7.6, 5.0, 0], 0.2); N.pose(351);
-pN.put(651, [4.35, 4.55, 0], 0.3); N.pose(651, { armR: [-2.7, 0, 0.4] }).expr(651, EXPR.smile);
+pN.put(651, [4.15, 4.55, 0], 0.25); N.pose(651, { armR: [-2.7, 0, 0.4] }).expr(651, EXPR.smile);
 for (let f = 665; f <= 790; f += 25) N.pose(f, { armR: [-2.7, 0, (f / 25) % 2 ? 0.95 : 0.4], neck: [0, 0, 0.12] });
 N.pose(790, { armL: [-2.5, 0, -0.45], armR: [-2.5, 0, 0.45], neck: [-0.1, 0, 0] }).expr(790, EXPR.laugh);
 pN.put(851, [4.6, 4.9, 0], 0.15); N.pose(851, { armR: [-2.7, 0, 0.4] });
 pR.put(1, [-6.3, 4.7, 0], 0.3); R.pose(1, { armR: [-2.6, 0, 0.55], neck: [0, 0, 0.2] }).expr(1, EXPR.surprised);
 R.pose(40, { armR: [-2.6, 0, 0.95], neck: [0, 0, -0.15] });
 pR.put(211, [-7.8, 5.3, 0], 0.3); R.pose(211);
-pR.put(651, [2.6, 3.3, 0], -0.3); R.pose(651, { armL: [-0.8, 0, -0.25], armR: [-0.8, 0, 0.25] }).expr(651, EXPR.surprised);
+pR.put(651, [1.45, 4.55, 0], 0.2); R.pose(651, { armL: [-0.8, 0, -0.25], armR: [-0.8, 0, 0.25] }).expr(651, EXPR.surprised);
 R.pose(760, { armL: [-2.5, 0, -0.4], armR: [-2.5, 0, 0.4] }).expr(760, EXPR.laugh);
 p1.put(1, [1.8, 3.9, 0], -0.2); A1.pose(1, { armR: [-2.6, 0, 0.55], neck: [0, 0, 0.2] }).expr(1, EXPR.surprised);
 A1.pose(45, { armL: [0, 0, -0.9], armR: [0, 0, 0.9] }).expr(45, EXPR.sad);
@@ -277,19 +315,19 @@ const sun = E.lights.sun({ target: [0, 4, 1], euler: [52, 12, -32], intensity: 3
 E.lights.area([0, -7, 4.5], [0, 4, 1], 1.1, 12, 8, [0.95, 0.97, 1.0]);
 
 const cam = cameraCuts(E, [
-  { from: 1,   keys: [[1, [0.4, -4.6, 2.4, -0.2, 3.6, 1.0]], [70, [0.1, -3.6, 2.2, -0.3, 3.4, 1.0]]] },
-  { from: 71,  keys: [[71, [-4.3, -1.3, 2.1, -4.2, 4.05, 0.9]], [140, [-3.8, -1.1, 1.9, -3.9, 3.5, 1.0]]] },
-  { from: 141, keys: [[141, [-1.5, -0.9, 1.8, -2.9, 3.3, 1.2]], [210, [-1.2, -0.2, 1.7, -2.8, 3.4, 1.15]]] },
-  { from: 211, keys: [[211, [-4.15, -0.5, 1.95, -4.2, 4.05, 0.9]], [280, [-2.6, -0.6, 1.8, -2.6, 3.8, 1.1]]] },
-  { from: 281, keys: [[281, [-4.15, -0.5, 1.95, -4.2, 4.05, 0.9]], [350, [-3.5, -0.3, 1.75, -3.8, 3.5, 1.05]]] },
-  { from: 351, keys: [[351, [-1.2, -1.8, 1.8, 0.2, 3.8, 1.0]], [420, [1.0, 0.6, 1.6, 1.9, 4.7, 1.1]]] },
-  { from: 421, keys: [[421, [3.2, 0.2, 1.9, 4.7, 4.6, 1.2]], [500, [4.6, 0.6, 2.0, 5.2, 4.9, 1.25]]] },
-  { from: 501, keys: [[501, [-0.5, 0.4, 1.7, -0.1, 4.2, 1.3]], [570, [-0.2, 1.0, 1.65, 0.1, 4.4, 1.35]]] },
-  { from: 571, keys: [[571, [-4.15, -0.5, 1.95, -4.2, 4.05, 0.9]], [650, [-3.9, -0.2, 1.85, -4.1, 3.8, 0.95]]] },
-  { from: 651, keys: [[651, [2.3, -3.8, 2.1, 2.75, 3.8, 1.0]], [720, [2.5, -3.2, 2.0, 2.85, 3.9, 1.0]]] },
-  { from: 721, keys: [[721, [2.4, -3.5, 2.05, 2.8, 3.7, 1.0]], [790, [2.6, -2.9, 2.0, 2.9, 3.8, 1.05]]] },
-  { from: 791, keys: [[791, [-1.6, 0.8, 1.9, -3.2, 4.2, 0.95]], [850, [-4.1, -0.9, 2.0, -4.2, 4.0, 0.9]]] },
-  { from: 851, keys: [[851, [-4.0, -0.7, 2.0, -4.1, 3.9, 0.95]], [900, [-3.7, -0.1, 1.9, -3.9, 3.6, 1.0]]] },
+  { from: 1,   keys: [[1, [0.2, -5.2, 2.4, -0.5, 3.4, 1.0]], [70, [0.0, -4.6, 2.25, -0.55, 3.2, 1.0]]] },
+  { from: 71,  keys: [[71, [-4.3, 0.6, 2.3, -4.4, 4.2, 0.9]], [140, [-5.0, 0.9, 1.8, -4.1, 3.6, 0.85]]] },
+  { from: 141, keys: [[141, [-3.1, 0.7, 2.0, -3.9, 4.0, 1.15]], [210, [-3.0, 1.1, 1.9, -3.9, 4.0, 1.1]]] },
+  { from: 211, keys: [[211, [-4.3, 0.6, 2.2, -4.4, 4.2, 0.9]], [280, [-2.5, 0.5, 2.0, -2.9, 4.2, 1.1]]] },
+  { from: 281, keys: [[281, [-4.3, 0.6, 2.2, -4.4, 4.2, 0.9]], [350, [-3.2, 0.8, 1.9, -3.7, 3.7, 1.05]]] },
+  { from: 351, keys: [[351, [-1.2, -1.8, 1.8, 0.2, 3.8, 1.0]], [420, [0.9, 0.2, 1.7, 1.85, 4.7, 1.1]]] },
+  { from: 421, keys: [[421, [4.3, 1.2, 2.0, 5.0, 4.8, 1.2]], [500, [4.7, 1.5, 2.0, 5.2, 5.0, 1.25]]] },
+  { from: 501, keys: [[501, [3.6, 1.3, 2.05, 4.4, 4.6, 1.2]], [570, [3.8, 1.6, 2.0, 4.5, 4.7, 1.25]]] },
+  { from: 571, keys: [[571, [-4.3, 0.6, 2.2, -4.4, 4.2, 0.9]], [650, [-4.0, 0.9, 2.0, -4.2, 4.0, 0.95]]] },
+  { from: 651, keys: [[651, [2.7, -5.0, 2.25, 2.9, 3.7, 1.0]], [720, [2.8, -4.5, 2.15, 2.95, 3.75, 1.0]]] },
+  { from: 721, keys: [[721, [2.75, -4.7, 2.2, 2.9, 3.7, 1.0]], [790, [2.85, -4.2, 2.1, 2.95, 3.75, 1.05]]] },
+  { from: 791, keys: [[791, [-1.9, 1.2, 2.1, -2.8, 4.2, 0.95]], [826, [-5.0, 0.9, 1.8, -4.0, 3.6, 0.85]], [850, [-4.4, 0.5, 2.4, -4.4, 4.2, 0.9]]] },
+  { from: 851, keys: [[851, [-4.3, 0.6, 2.2, -4.4, 4.2, 0.95]], [900, [-3.9, 0.9, 2.0, -4.1, 3.9, 1.0]]] },
 ]);
 E.setBlur((f) => (cam.whipping(f) ? 16 : null));
 const btn = CT.subscribeButton();
@@ -306,11 +344,11 @@ const ease = (t) => t * t * (3 - 2 * t);
 function setFrame(f) {
   L.apply(f, AV); N.apply(f, AV); R.apply(f, AV); A1.apply(f, AV); A2.apply(f, AV);
   crowd.apply(f);
-  NOTE1.visible = f >= 128 && f < 211;
+  NOTE1.visible = f >= 118 && f < 211;
   NOTE2.visible = f >= 256 && f < 281;
   NOTE3.visible = f >= 322 && f < 351;
   NOTE4.visible = f >= 800 && f < 842;
-  for (const [m, x] of [[NOTE1, -2.3], [NOTE2, -2.85], [NOTE3, -2.85], [NOTE4, -2.0]]) {
+  for (const [m, x] of [[NOTE1, -2.15], [NOTE2, -2.7], [NOTE3, -2.75], [NOTE4, -1.5]]) {
     m.position.x = x; m.position.y = 3.05; m.position.z = 1.35 + Math.sin(f * 0.18) * 0.03;
     m.rotation.z = Math.sin(f * 0.12) * 0.03;
   }
@@ -323,6 +361,9 @@ function setFrame(f) {
   if (f >= 791 && f < 851) { sky.setTime('night'); hemi.intensity = 0.45; sun.intensity = 0.6; }
   else if (f >= 421 && f < 571) { sky.setTime('dusk'); hemi.intensity = 0.66; sun.intensity = 1.8; }
   else { sky.setTime('day'); hemi.intensity = 0.9; sun.intensity = 3.1; }
+  const indoor = (f >= 71 && f < 351) || (f >= 571 && f < 651) || f >= 791;
+  BEDROOM.visible = indoor;
+  CELLAR.visible = f >= 421 && f < 571;
   cam(f);
 }
 createCinematic(E, { sky });
