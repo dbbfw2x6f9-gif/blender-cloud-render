@@ -1,0 +1,143 @@
+name: Roblox Shorts Render（roblox-shorts 引擎并行渲染）
+
+# 手动启动：Actions -> 本 workflow -> Run workflow。
+# 提速方案（2027-01-02 周嘉定）：GitHub 令牌渲染 / 4 路 matrix 并行分片 /
+# 720p（--res 720）/ 软件渲染 lite 60% 3D 分辨率（关贵效果等价档，字幕清晰）/ 24fps（story.json）。
+# 引擎在 shorts/engine/，项目在 shorts/projects/<name>/（story.json + scenes/ + voice/）。
+# 每分片仍跑引擎逐帧 CLIP/FRAME 检查（只查本分片帧段），merge 合成配音/音效/字幕已烧录画面。
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: 项目名（shorts/projects/ 下）
+        type: string
+        default: town-test
+      shards:
+        description: 并行分片数（1=单机）
+        type: number
+        default: 4
+      res:
+        description: 分辨率档（720 或 540；1080 全高清慢）
+        type: choice
+        options: ["720", "540", "1080"]
+        default: "720"
+
+concurrency:
+  group: roblox-shorts-render-${{ inputs.project }}
+  cancel-in-progress: false
+
+jobs:
+  prep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+      total: ${{ steps.plan.outputs.total }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Plan shards（分片计划）
+        id: plan
+        run: |
+          python3 - <<'PY'
+          import json, math, os
+          proj = "shorts/projects/${{ inputs.project }}"
+          story = json.load(open(f"{proj}/story.json"))
+          timing = json.load(open(f"{proj}/voice/timing.json"))
+          fps = story.get("fps", 30)
+          total = round(timing["duration"] * fps)
+          shards = max(1, int("${{ inputs.shards }}"))
+          size = math.ceil(total / shards)
+          plan = [{"idx": i, "a": a, "b": min(total, a + size)}
+                  for i, a in enumerate(range(0, total, size))]
+          print("fps", fps, "total frames", total, "shards", plan)
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("matrix=" + json.dumps({"include": plan}) + "\n")
+              f.write(f"total={total}\n")
+          PY
+
+  render:
+    needs: prep
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prep.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install ffmpeg + Chrome
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+      - uses: browser-actions/setup-chrome@v1
+        id: chrome
+      - name: Assemble engine + project, install deps
+        run: |
+          cp -r shorts/engine work
+          cp -r shorts/projects/${{ inputs.project }}/* work/
+          cd work
+          PUPPETEER_SKIP_DOWNLOAD=true npm install --ignore-scripts --no-audit --no-fund
+      - name: Render shard ${{ matrix.idx }} frames ${{ matrix.a }}-${{ matrix.b }}
+        run: |
+          cd work
+          RES=""
+          if [ "${{ inputs.res }}" != "1080" ]; then RES="--res ${{ inputs.res }}"; fi
+          FK_CHROME="${{ steps.chrome.outputs.chrome-path }}" FK_HISTORY="$PWD/history.json" \
+            node render.mjs video $RES --frames ${{ matrix.a }}:${{ matrix.b }} \
+            --out "$PWD/piece-$(printf %04d ${{ matrix.idx }}).mp4" 2>&1 | tee shard-${{ matrix.idx }}.log
+          ls -lh piece-*.mp4*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shorts-piece-${{ matrix.idx }}
+          path: |
+            work/piece-*.mp4
+            work/piece-*.mp4.events.json
+            work/shard-*.log
+          compression-level: 0
+          retention-days: 1
+
+  merge:
+    needs: [prep, render]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install ffmpeg
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Assemble engine + project, install deps
+        run: |
+          cp -r shorts/engine work
+          cp -r shorts/projects/${{ inputs.project }}/* work/
+          cd work
+          PUPPETEER_SKIP_DOWNLOAD=true npm install --ignore-scripts --no-audit --no-fund
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shorts-piece-*
+          merge-multiple: true
+          path: work/pieces
+      - name: Merge pieces + soundtrack（合成配音音效）
+        run: |
+          cd work
+          ls -lh pieces/
+          python3 -c "
+          import glob, json
+          ev = []
+          for f in sorted(glob.glob('pieces/*.events.json')): ev += json.load(open(f))
+          json.dump(ev, open('events.json', 'w')); print('events', len(ev))"
+          FK_HISTORY="$PWD/history.json" node render.mjs mux --pieces pieces --events events.json \
+            --out "$PWD/film-${{ inputs.project }}.mp4" 2>&1 | tee merge.log
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate,codec_name \
+            -show_entries format=duration,size "film-${{ inputs.project }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: roblox-shorts-${{ inputs.project }}
+          path: |
+            work/film-*.mp4
+            work/merge.log
+            work/out/qc-report.json
+          if-no-files-found: warn
+          retention-days: 30

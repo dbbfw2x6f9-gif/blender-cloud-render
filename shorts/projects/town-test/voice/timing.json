@@ -1,0 +1,572 @@
+{
+ "provider": "user-segments",
+ "voice": "custom",
+ "duration": 30.291,
+ "lines": [
+  {
+   "index": 0,
+   "text": "In this town, every sorry makes a door appear.",
+   "start": 0,
+   "end": 2.193,
+   "words": [
+    {
+     "word": "In",
+     "start": 0,
+     "end": 0.128
+    },
+    {
+     "word": "this",
+     "start": 0.128,
+     "end": 0.31
+    },
+    {
+     "word": "town,",
+     "start": 0.31,
+     "end": 0.63
+    },
+    {
+     "word": "every",
+     "start": 0.63,
+     "end": 0.88
+    },
+    {
+     "word": "sorry",
+     "start": 0.945,
+     "end": 1.218
+    },
+    {
+     "word": "makes",
+     "start": 1.218,
+     "end": 1.49
+    },
+    {
+     "word": "a",
+     "start": 1.492,
+     "end": 1.66
+    },
+    {
+     "word": "door",
+     "start": 1.66,
+     "end": 1.765
+    },
+    {
+     "word": "appear.",
+     "start": 1.765,
+     "end": 2.18
+    }
+   ]
+  },
+  {
+   "index": 1,
+   "text": "A fake one fits a mouse. A real one opens walls.",
+   "start": 2.293,
+   "end": 5.541,
+   "words": [
+    {
+     "word": "A",
+     "start": 2.303,
+     "end": 2.413
+    },
+    {
+     "word": "fake",
+     "start": 2.448,
+     "end": 2.781
+    },
+    {
+     "word": "one",
+     "start": 2.781,
+     "end": 3.073
+    },
+    {
+     "word": "fits",
+     "start": 3.093,
+     "end": 3.363
+    },
+    {
+     "word": "a",
+     "start": 3.363,
+     "end": 3.493
+    },
+    {
+     "word": "mouse.",
+     "start": 3.493,
+     "end": 4.023
+    },
+    {
+     "word": "A",
+     "start": 4.023,
+     "end": 4.113
+    },
+    {
+     "word": "real",
+     "start": 4.113,
+     "end": 4.323
+    },
+    {
+     "word": "one",
+     "start": 4.323,
+     "end": 4.633
+    },
+    {
+     "word": "opens",
+     "start": 4.633,
+     "end": 4.933
+    },
+    {
+     "word": "walls.",
+     "start": 4.988,
+     "end": 5.383
+    }
+   ]
+  },
+  {
+   "index": 2,
+   "text": "So nobody says it. We wear earmuffs in July.",
+   "start": 5.641,
+   "end": 8.545,
+   "words": [
+    {
+     "word": "So",
+     "start": 5.711,
+     "end": 5.887
+    },
+    {
+     "word": "nobody",
+     "start": 5.887,
+     "end": 6.451
+    },
+    {
+     "word": "says",
+     "start": 6.451,
+     "end": 6.701
+    },
+    {
+     "word": "it.",
+     "start": 6.701,
+     "end": 6.991
+    },
+    {
+     "word": "We",
+     "start": 6.991,
+     "end": 7.161
+    },
+    {
+     "word": "wear",
+     "start": 7.163,
+     "end": 7.321
+    },
+    {
+     "word": "earmuffs",
+     "start": 7.385,
+     "end": 7.831
+    },
+    {
+     "word": "in",
+     "start": 7.831,
+     "end": 8.011
+    },
+    {
+     "word": "July.",
+     "start": 8.011,
+     "end": 8.531
+    }
+   ]
+  },
+  {
+   "index": 3,
+   "text": "And me? No sorry from me in 3 years.",
+   "start": 8.645,
+   "end": 11.363,
+   "words": [
+    {
+     "word": "And",
+     "start": 8.655,
+     "end": 8.945
+    },
+    {
+     "word": "me?",
+     "start": 8.945,
+     "end": 9.285
+    },
+    {
+     "word": "No",
+     "start": 9.285,
+     "end": 9.455
+    },
+    {
+     "word": "sorry",
+     "start": 9.487,
+     "end": 9.885
+    },
+    {
+     "word": "from",
+     "start": 9.918,
+     "end": 10.225
+    },
+    {
+     "word": "me",
+     "start": 10.225,
+     "end": 10.377
+    },
+    {
+     "word": "in",
+     "start": 10.377,
+     "end": 10.579
+    },
+    {
+     "word": "3",
+     "start": 10.579,
+     "end": 10.745
+    },
+    {
+     "word": "years.",
+     "start": 10.755,
+     "end": 11.235
+    }
+   ]
+  },
+  {
+   "index": 4,
+   "text": "My sister June says it 20 times a day.",
+   "start": 11.463,
+   "end": 13.423,
+   "words": [
+    {
+     "word": "My",
+     "start": 11.463,
+     "end": 11.633
+    },
+    {
+     "word": "sister",
+     "start": 11.633,
+     "end": 11.963
+    },
+    {
+     "word": "June",
+     "start": 11.963,
+     "end": 12.273
+    },
+    {
+     "word": "says",
+     "start": 12.273,
+     "end": 12.433
+    },
+    {
+     "word": "it",
+     "start": 12.433,
+     "end": 12.583
+    },
+    {
+     "word": "20",
+     "start": 12.583,
+     "end": 12.673
+    },
+    {
+     "word": "times",
+     "start": 12.683,
+     "end": 12.933
+    },
+    {
+     "word": "a",
+     "start": 12.988,
+     "end": 13.123
+    },
+    {
+     "word": "day.",
+     "start": 13.123,
+     "end": 13.413
+    }
+   ]
+  },
+  {
+   "index": 5,
+   "text": "Then the library door jammed with June inside.",
+   "start": 13.523,
+   "end": 15.724,
+   "words": [
+    {
+     "word": "Then",
+     "start": 13.533,
+     "end": 13.703
+    },
+    {
+     "word": "the",
+     "start": 13.703,
+     "end": 13.843
+    },
+    {
+     "word": "library",
+     "start": 13.855,
+     "end": 14.303
+    },
+    {
+     "word": "door",
+     "start": 14.303,
+     "end": 14.446
+    },
+    {
+     "word": "jammed",
+     "start": 14.446,
+     "end": 14.813
+    },
+    {
+     "word": "with",
+     "start": 14.813,
+     "end": 14.983
+    },
+    {
+     "word": "June",
+     "start": 14.983,
+     "end": 15.189
+    },
+    {
+     "word": "inside.",
+     "start": 15.189,
+     "end": 15.723
+    }
+   ]
+  },
+  {
+   "index": 6,
+   "text": "I tried, \"Sorry.\" A tiny door opened for a cat.",
+   "start": 15.824,
+   "end": 18.968,
+   "words": [
+    {
+     "word": "I",
+     "start": 15.834,
+     "end": 15.964
+    },
+    {
+     "word": "tried,",
+     "start": 15.994,
+     "end": 16.414
+    },
+    {
+     "word": "\"Sorry.\"",
+     "start": 16.43,
+     "end": 16.914
+    },
+    {
+     "word": "A",
+     "start": 16.914,
+     "end": 17.054
+    },
+    {
+     "word": "tiny",
+     "start": 17.055,
+     "end": 17.424
+    },
+    {
+     "word": "door",
+     "start": 17.424,
+     "end": 17.604
+    },
+    {
+     "word": "opened",
+     "start": 17.656,
+     "end": 18.264
+    },
+    {
+     "word": "for",
+     "start": 18.264,
+     "end": 18.474
+    },
+    {
+     "word": "a",
+     "start": 18.474,
+     "end": 18.524
+    },
+    {
+     "word": "cat.",
+     "start": 18.576,
+     "end": 18.964
+    }
+   ]
+  },
+  {
+   "index": 7,
+   "text": "Then the truth: \"June, I hid your red scarf.\"",
+   "start": 19.068,
+   "end": 21.317,
+   "words": [
+    {
+     "word": "Then",
+     "start": 19.068,
+     "end": 19.328
+    },
+    {
+     "word": "the",
+     "start": 19.328,
+     "end": 19.408
+    },
+    {
+     "word": "truth:",
+     "start": 19.443,
+     "end": 19.758
+    },
+    {
+     "word": "\"June,",
+     "start": 19.814,
+     "end": 20.288
+    },
+    {
+     "word": "I",
+     "start": 20.3,
+     "end": 20.478
+    },
+    {
+     "word": "hid",
+     "start": 20.478,
+     "end": 20.618
+    },
+    {
+     "word": "your",
+     "start": 20.618,
+     "end": 20.798
+    },
+    {
+     "word": "red",
+     "start": 20.811,
+     "end": 20.938
+    },
+    {
+     "word": "scarf.\"",
+     "start": 20.988,
+     "end": 21.248
+    }
+   ]
+  },
+  {
+   "index": 8,
+   "text": "\"I'm really sorry.\" BOOM! A giant door opened the wall.",
+   "start": 21.417,
+   "end": 25.274,
+   "words": [
+    {
+     "word": "\"I'm",
+     "start": 21.417,
+     "end": 21.686
+    },
+    {
+     "word": "really",
+     "start": 21.686,
+     "end": 22.227
+    },
+    {
+     "word": "sorry.\"",
+     "start": 22.227,
+     "end": 22.707
+    },
+    {
+     "word": "BOOM!",
+     "start": 22.707,
+     "end": 23.217
+    },
+    {
+     "word": "A",
+     "start": 23.217,
+     "end": 23.357
+    },
+    {
+     "word": "giant",
+     "start": 23.357,
+     "end": 23.637
+    },
+    {
+     "word": "door",
+     "start": 23.639,
+     "end": 23.847
+    },
+    {
+     "word": "opened",
+     "start": 23.909,
+     "end": 24.607
+    },
+    {
+     "word": "the",
+     "start": 24.607,
+     "end": 24.777
+    },
+    {
+     "word": "wall.",
+     "start": 24.79,
+     "end": 25.267
+    }
+   ]
+  },
+  {
+   "index": 9,
+   "text": "June hugged me and whispered, \"Sorry.\" Now my bedroom opens into the library.",
+   "start": 25.374,
+   "end": 29.741,
+   "words": [
+    {
+     "word": "June",
+     "start": 25.394,
+     "end": 25.684
+    },
+    {
+     "word": "hugged",
+     "start": 25.716,
+     "end": 26.08
+    },
+    {
+     "word": "me",
+     "start": 26.08,
+     "end": 26.254
+    },
+    {
+     "word": "and",
+     "start": 26.254,
+     "end": 26.444
+    },
+    {
+     "word": "whispered,",
+     "start": 26.444,
+     "end": 27.083
+    },
+    {
+     "word": "\"Sorry.\"",
+     "start": 27.083,
+     "end": 27.494
+    },
+    {
+     "word": "Now",
+     "start": 27.494,
+     "end": 27.674
+    },
+    {
+     "word": "my",
+     "start": 27.674,
+     "end": 27.774
+    },
+    {
+     "word": "bedroom",
+     "start": 27.832,
+     "end": 28.254
+    },
+    {
+     "word": "opens",
+     "start": 28.254,
+     "end": 28.56
+    },
+    {
+     "word": "into",
+     "start": 28.56,
+     "end": 28.914
+    },
+    {
+     "word": "the",
+     "start": 28.914,
+     "end": 29.094
+    },
+    {
+     "word": "library.",
+     "start": 29.094,
+     "end": 29.724
+    }
+   ]
+  }
+ ]
+}
