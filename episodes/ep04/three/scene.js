@@ -242,6 +242,7 @@ function wake(f) {
 
 pL.put(1, [-0.6, 2.5, 0], 0.1); L.pose(1, { armR: [-2.6, 0, 0.55], neck: [0, 0, 0.22] }).expr(1, EXPR.surprised);
 L.pose(35, { armR: [-2.6, 0, 0.95], neck: [0, 0, -0.18] }).pose(70, { armL: [0, 0, -0.9], armR: [0, 0, 0.9] }).expr(70, EXPR.sad);
+L.loc(70, [-0.6, 2.5, 0]).rot(70, [0, 0, 0.1]); // audit fix: hold S01 end state, stop drift into wake keys
 wake(71);
 L.pose(122, { hips: [0.45, 0, 0], armR: [0.9, 0, 0.3], neck: [-0.15, 0, 0] }).expr(122, EXPR.surprised);
 L.rot(122, [0, 0, -0.85]); L.rot(134, [0, 0, -0.3]);
