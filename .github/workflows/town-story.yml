@@ -23,7 +23,7 @@ on:
       - ".github/workflows/town-story.yml"
 
 env:
-  CLIP: ${{ inputs.clip || 'memory_notes' }}
+  CLIP: ${{ inputs.clip || 'fall_up' }}
 
 jobs:
   prepare:
