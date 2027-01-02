@@ -109,7 +109,7 @@ for (let i = 0; i < 14; i++) {
   const x = 4.3 + (i % 7) * 0.42, y = 4.85 + Math.floor(i / 7) * 0.35;
   box('notepile' + i, [0.34, 0.26, 0.05 + (i % 3) * 0.03], [x, y, 0.06], mat('np' + (i % 4), { color: noteCols[i % 4], rough: 0.9 }), 0.005, false);
 }
-const BIGCAL = panel('bigcal', CT.sign({ number: '', text: 'DAY 1\nDAY 1\nDAY 1', icon: 'none', bg: '#FFFFFF', ink: '#D7263D' }), [1.2, 1.55], [5.6, 5.5, 1.75]);
+const BIGCAL = panel('bigcal', CT.sign({ number: '', text: 'DAY\n1', icon: 'none', bg: '#FFFFFF', ink: '#D7263D' }), [1.35, 1.6], [5.55, 5.5, 1.75]);
 
 function heroNote(name, num, lines, bg = '#FFF6DF') {
   const m = panel(name, CT.sign({ number: num, text: lines, icon: 'eye', ban: false, bg, ink: '#1E1E24' }),
@@ -129,8 +129,8 @@ function roomShell(cx, cy, w, d, h, wallC, floorC) {
   part(g, new THREE.BoxGeometry(w, d + 2.6, 0.08), floorM, [0, -1.3, 0.04]);              // floor (extends to camera)
   for (let i = 0; i < 7; i++) part(g, new THREE.BoxGeometry(w, 0.03, 0.012), std('#8A6A45', 0.9), [0, -d/2 + (i+0.5)*d/7, 0.085]);
   part(g, new THREE.BoxGeometry(w, 0.14, h), wallM, [0, d/2, h/2]);                        // back wall
-  part(g, new THREE.BoxGeometry(0.14, d, h), wallM, [-w/2, 0, h/2]);                       // left wall
-  part(g, new THREE.BoxGeometry(0.14, d, h), wallM, [w/2, 0, h/2]);                        // right wall
+  part(g, new THREE.BoxGeometry(0.14, d + 2.6, h), wallM, [-w/2, -1.3, h/2]);              // left wall
+  part(g, new THREE.BoxGeometry(0.14, d + 2.6, h), wallM, [w/2, -1.3, h/2]);               // right wall
   part(g, new THREE.BoxGeometry(w, d + 2.6, 0.1), new THREE.MeshStandardMaterial({ color: new THREE.Color('#F7EFE0'), roughness: 0.95, emissive: new THREE.Color('#8A7A66'), emissiveIntensity: 0.35 }), [0, -1.3, h]); // full ceiling
   part(g, new THREE.BoxGeometry(w, 0.06, 0.22), std('#FFFFFF', 0.9), [0, d/2 - 0.1, 0.11]);     // skirting
   return g;
@@ -150,8 +150,7 @@ const BEDROOM = roomShell(-4.15, 4.15, 5.4, 3.6, 3.4, '#F3E2C7', '#B98A5A');
 const CELLAR = roomShell(5.15, 4.35, 4.6, 3.4, 3.3, '#6E6258', '#4A423A');
 { const g = CELLAR; // beams, hanging bulb, crates, pipes: basement interior
   for (let i = 0; i < 3; i++) part(g, new THREE.BoxGeometry(4.6, 0.18, 0.22), std('#4A3A2C', 0.95), [0, -1.0 + i*1.0, 3.35]);
-  part(g, new THREE.CylinderGeometry(0.025, 0.025, 0.7, 8), std('#2F3440', 0.6), [0.4, 0.2, 3.0], [PI/2, 0, 0]);
-  const bulb = part(g, new THREE.SphereGeometry(0.14, 14, 10), new THREE.MeshStandardMaterial({ color: new THREE.Color('#FFE7A8'), emissive: new THREE.Color('#FFC95E'), emissiveIntensity: 1.6 }), [0.4, 0.2, 2.6]);
+  const bulb = part(g, new THREE.BoxGeometry(0.5, 0.5, 0.08), new THREE.MeshStandardMaterial({ color: new THREE.Color('#FFE7A8'), emissive: new THREE.Color('#FFC95E'), emissiveIntensity: 1.6 }), [0.4, 0.2, 3.22]);
   part(g, new THREE.BoxGeometry(0.7, 0.7, 0.7), std('#8A6A45', 0.9), [-1.75, 1.15, 0.35]);
   part(g, new THREE.BoxGeometry(0.55, 0.55, 0.55), std('#A67C52', 0.9), [-1.7, 1.1, 0.98]);
   part(g, new THREE.CylinderGeometry(0.09, 0.09, 4.4, 10), std('#7A828E', 0.5), [0, 1.55, 3.05], [0, PI/2, 0]);
